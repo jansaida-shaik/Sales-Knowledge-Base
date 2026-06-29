@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Sales Referral Program SOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css"/>
+  <style>
+    /* Premium table styling for payout slab */
+    .payout-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .payout-table th {
+      background: var(--navy-mid);
+      color: #ffffff;
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+    }
+    .payout-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+    }
+    .payout-table tr:last-child td {
+      border-bottom: none;
+    }
+    .payout-amount {
+      font-weight: 700;
+      color: var(--green);
+      font-size: 15px;
+    }
+    .payout-zero {
+      font-weight: 600;
+      color: var(--slate);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Sidebar Container -->
+  <nav id="sidebar-container"></nav>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="article-content">
+      <div class="article-header">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="../../assets/logos/codegnan-square.png" alt="Codegnan" style="width: 32px; height: 32px; object-fit: contain;">
+          <h1 class="article-title" style="margin: 0; font-size: 26px;">Sales Referral Program SOP</h1>
+        </div>
+        <p class="article-desc">Standard Operating Procedure for standardizing referral incentives, structuring source tagging, and validating payout disbursements across Codegnan initiatives.</p>
+      </div>
+
+      <!-- Section 1: Overview -->
+      <div class="section">
+        <div class="overview-hero">
+          <p style="color: var(--navy-mid); font-size: 14.5px; line-height: 1.8; margin-bottom: 0;">
+            <strong>Standard operating procedure (SOP) version v1.1</strong> outlines the standard procedures, verification checkpoints, and tagging compliance rules required to secure referral payout clearances. Payout eligibility remains strictly bound to program fee thresholds and payment clearances.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border);">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">SOP Version</div>
+              <div style="font-size: 13.5px; color: var(--navy); font-weight: 600; margin-top: 4px;">v1.1</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">Effective Date</div>
+              <div style="font-size: 13.5px; color: var(--navy); font-weight: 600; margin-top: 4px;">Immediate</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">Review Cycle</div>
+              <div style="font-size: 13.5px; color: var(--navy); font-weight: 600; margin-top: 4px;">Management Discretion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Referral Payout Slab -->
+      <div class="section">
+        <h2 class="section-title">1. Referral Payout Slab</h2>
+        <p style="color: var(--slate); font-size: 13.5px; line-height: 1.6;">
+          Incentive distribution is strictly contingent upon overall program pricing tiers and concrete payment milestones:
+        </p>
+        <table class="payout-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">Total Program Fee</th>
+              <th style="width: 25%;">Referral Payout</th>
+              <th style="width: 45%;">Payout Condition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Less than ₹44,999</td>
+              <td class="payout-zero">₹0</td>
+              <td style="color: var(--slate-lt);">No referral tag to be added.</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">₹45,000 and Above</td>
+              <td class="payout-amount">₹2,000</td>
+              <td>Payout authorized only after both/total clients' <strong>full payment</strong> is completed within the due date specified at registration.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 3: Tagging & Source Rules -->
+      <div class="section">
+        <h2 class="section-title">2. Tagging & Source Rules</h2>
+        <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 16px;">Strict CRM compliance checks must be followed when logging leads and referrals:</p>
+        
+        <div class="grid-2">
+          <div class="trouble-card">
+            <div class="trouble-card-title" style="color: #c2410c;">⚠️ &lt; ₹44,999 Programs</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              Absolutely no referral tag is to be added in the CRM. Any unauthorized addition binds the case exclusively to the Organisation’s final decision, resulting in a ₹0 payout and marking an official SOP breach.
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title">🛡️ Existing Source Integrity</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              If a lead already exists in the CRM database, the original source name remains preserved. Referral tags will not override or overwrite the original source history.
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title">🚶‍♂️ Walk-in Referrals</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              For walk-in prospects who were referred, a physical/digital Walk-in Form must be completely filled out by all parties involved. The CRM tag must be designated strictly as <code class="mono" style="font-size:11.5px; background:var(--blue-lt); color:var(--blue); padding:1px 4px; border-radius:3px;">Walk-in</code>. Referral payout eligibility remains bound to the ≥ ₹45,000 baseline fee threshold and core clearance conditions.
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title">💻 Online Payment Adjustments</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              For cases classified with No Walk-in (with Referral Applicable or Not Applicable status), the CRM tag must register as <code class="mono" style="font-size:11.5px; background:var(--border); color:var(--navy); padding:1px 4px; border-radius:3px;">Walk-in Not Visited</code>. Payout applicability directly depends on the finalized net closure amount.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Key Payout Conditions -->
+      <div class="section">
+        <h2 class="section-title">3. Key Payout Conditions</h2>
+        <div class="callout-box" style="border-left-color: var(--amber);">
+          <strong>📋 Payout Clearance Checkpoints:</strong>
+          <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8; font-size: 13.5px;">
+            <li><strong>Total Client Capital Clearance:</strong> Both the original referrer and all referred admissions must be 100% fully paid up. EMIs, partial accounts, or token payment setups do not qualify under any circumstances.</li>
+            <li><strong>Time-Bound Milestone Adherence:</strong> Final fee payments must be completed within the explicit due date committed at the time of registration. Any delay or default permanently cancels the payout.</li>
+            <li><strong>Group Dynamics:</strong> Group walk-ins will not be classified as a referral case; separate strategic benefits are subjected strictly during counseling time.</li>
+            <li><strong>Invoice Timing Rule:</strong> Same-day invoices generated for both a primary walk-in and their subsequent referral walk-in will not be considered eligible for the referral program.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 5: Payout Process Flow -->
+      <div class="section">
+        <h2 class="section-title">4. Payout Process Flow</h2>
+        <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 20px;">Operational workflow must follow these execution checkpoints sequentially:</p>
+
+        <div class="timeline" style="border-left-color: var(--blue-mid);">
+          <!-- Step 1 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">1</div>
+            <div class="timeline-content">
+              <div class="timeline-title">CRM Tagging</div>
+              <div class="timeline-body">
+                Log the exact, compliant CRM tag at the immediate time of registration as defined in Section 2.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">2</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Finance Verification</div>
+              <div class="timeline-body">
+                Finance departments audit and verify 100% absolute payment completion along with timeline/due date compliance.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">3</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Disbursal Cycle</div>
+              <div class="timeline-body">
+                Eligible payouts of ₹2,000 are processed and disbursed within 7 working days via authorized UPI or Bank channels.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Governance & Policy Compliance -->
+      <div class="section">
+        <h2 class="section-title">5. Governance & Policy Compliance</h2>
+        <div class="callout-box" style="border-left-color: var(--navy);">
+          <strong>⚖️ Strict Compliance Mandates:</strong>
+          <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8; font-size: 13.5px;">
+            <li><strong>No Ad-hoc Commitments:</strong> Admission counsellors and field executives are strictly prohibited from promising custom financial amounts outside of this document's baseline slab.</li>
+            <li><strong>No Stacking Policy:</strong> Referral incentives cannot be combined, stacked, or layered alongside special discounts, waivers, or institutional concessions.</li>
+            <li><strong>Deviations:</strong> Any operational deviation or exception is strictly bound to the Organisation’s final decision. Explicit written management approval is mandatory. Incorrect tagging or misrepresentation will be treated as an immediate policy breach.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 7: Governance Signatures -->
+      <div class="section" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">Approved By</div>
+            <div style="font-size: 14.5px; color: var(--navy); font-weight: 700; margin-top: 4px;">Codegnan Management</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">For Queries</div>
+            <div style="font-size: 14.5px; color: var(--navy); font-weight: 700; margin-top: 4px;">Head of Admissions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8: Support -->
+      <div class="section">
+        <h2 class="section-title">Need Administrative Assistance?</h2>
+        
+        <!-- Privacy Warning -->
+        <div style="background: rgba(239, 68, 68, 0.05); border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 6px; color: #b91c1c; font-size: 13px; font-weight: 600; margin-bottom: 20px;">
+          ⚠️ STRICT INTERNAL PRIVACY POLICY: This directory is strictly for internal employee reference. Do not share any of these contact numbers or email addresses with students or individuals outside the organization.
+        </div>
+
+        <div class="trouble-card" style="border-left: 4px solid var(--purple);">
+          <h3 style="font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 14.5px;">📞 Workspace Support Directory</h3>
+          <p style="color: var(--navy-mid); line-height: 1.6; font-size: 13.5px;">
+            If you require setup adjustments or override clearances, contact the system coordinator with the following diagnostic data:
+          </p>
+          <ul style="margin-top: 10px; margin-left: 20px; font-size: 13px;">
+            <li>CRM Client Lead ID.</li>
+            <li>Physical Walk-in Form copy (scanned).</li>
+            <li>Finance proof receipt of full clearance.</li>
+          </ul>
+          
+          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- General Admins -->
+              <div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Contact System Admins:</div>
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                    <div>
+                      <strong style="color: var(--navy); font-size: 13.5px;">Jan Saida Shaik</strong>
+                      <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Software Developer</span>
+                    </div>
+                    <div style="display: flex; gap: 16px; font-weight: 500;">
+                      <a href="mailto:jansaida@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">jansaida@codegnan.com</a>
+                      <a href="tel:+919705243061" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 9705243061</a>
+                    </div>
+                  </div>
+                  
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                    <div>
+                      <strong style="color: var(--navy); font-size: 13.5px;">Bhanu Satish</strong>
+                      <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Zoho CRM Developer</span>
+                    </div>
+                    <div style="display: flex; gap: 16px; font-weight: 500;">
+                      <a href="mailto:satish@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">satish@codegnan.com</a>
+                      <a href="tel:+916302595327" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 6302595327</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Higher Management & Finance -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
+                <!-- Higher Management -->
+                <div>
+                  <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Higher Management Clearances:</div>
+                  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                    <div style="background: #ffffff; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="color: var(--navy); font-size: 13.5px;">Rama Krishna Vadranam</strong>
+                        <span style="color: #b45309; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: #fef3c7; padding: 2px 6px; border-radius: 4px;">Regional Head</span>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 12px;">
+                        <a href="mailto:ramakrishna@codegnan.in" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">ramakrishna@codegnan.in</a>
+                        <a href="tel:+918977542591" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 8977542591</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Finance Queries -->
+                <div>
+                  <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Finance Queries & Escalations:</div>
+                  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                    <div style="background: #ffffff; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="color: var(--navy); font-size: 13.5px;">Jaya Sri Daram</strong>
+                        <span style="color: #047857; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: #d1fae5; padding: 2px 6px; border-radius: 4px;">Finance Head</span>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 12px;">
+                        <a href="mailto:jayasri@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">jayasri@codegnan.com</a>
+                        <a href="tel:+919912005777" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 9912005777</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>window.ROOT_PATH = "../../";</script>
+  <script src="../../sidebar.js?v=2"></script>
+</body>
+</html>

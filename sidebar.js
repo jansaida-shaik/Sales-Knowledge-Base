@@ -17,9 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const appParam = getQueryParam('app');
   const isChatrace = path.includes('/apps/chatrace/');
   const isTataTele = path.includes('/apps/tata-tele/');
+  const isSopsReferral = path.includes('/apps/sops/referral-program.html');
+  const isSopsDaily = isComingSoon && appParam === 'SOPs';
+  const isSops = isSopsReferral || isSopsDaily;
   const isAdmissions = isComingSoon && appParam === 'Admissions';
   const isPlacements = isComingSoon && appParam === 'Placements';
-  const isSops = isComingSoon && appParam === 'SOPs';
   const isBooks = isComingSoon && appParam === 'Zoho Books';
   const isMail = isComingSoon && appParam === 'Zoho Mail';
 
@@ -283,7 +285,8 @@ document.addEventListener('DOMContentLoaded', () => {
               </span>
             </div>
             <div class="mod-children">
-              <a href="${root}coming_soon.html?app=SOPs&module=Guidelines&workflow=Daily%20Operations%20SOP" class="wf-item ${isSops ? 'active' : ''}">Daily Operations SOP</a>
+              <a href="${root}apps/sops/referral-program.html" class="wf-item ${isSopsReferral ? 'active' : ''}">Referral Program SOP</a>
+              <a href="${root}coming_soon.html?app=SOPs&module=Guidelines&workflow=Daily%20Operations%20SOP" class="wf-item ${isSopsDaily ? 'active' : ''}">Daily Operations SOP</a>
             </div>
           </div>
         </div>
@@ -376,6 +379,81 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
           <img src="${root}apps/tata-tele/650X650Smartflowp.png" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Tata Tele &nbsp;·&nbsp; Operations
+        </div>
+      `;
+    } else if (isSopsReferral) {
+      pgHdr.innerHTML = `
+        <div class="pg-bc">
+          <a class="bc-link" href="${root}index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <span>SOPs</span>
+          <span class="pg-sep">/</span>
+          <span>Guidelines</span>
+          <span class="pg-sep">/</span>
+          <span>Referral Program</span>
+        </div>
+        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
+          <img src="${root}assets/logos/codegnan-square.png" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>SOPs &nbsp;·&nbsp; Referral Program
+        </div>
+      `;
+    } else if (isLeadsLa) {
+      pgHdr.innerHTML = `
+        <div class="pg-bc">
+          <a class="bc-link" href="${root}index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
+          <span class="pg-sep">/</span>
+          <span>Leads</span>
+          <span class="pg-sep">/</span>
+          <span>Lead Assignment</span>
+        </div>
+        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
+          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Leads Module
+        </div>
+      `;
+    } else if (isLeadsFax) {
+      pgHdr.innerHTML = `
+        <div class="pg-bc">
+          <a class="bc-link" href="${root}index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
+          <span class="pg-sep">/</span>
+          <span>Leads</span>
+          <span class="pg-sep">/</span>
+          <span>Fax Triggers</span>
+        </div>
+        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
+          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Leads Module
+        </div>
+      `;
+    } else if (isContactsSp) {
+      pgHdr.innerHTML = `
+        <div class="pg-bc">
+          <a class="bc-link" href="${root}index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
+          <span class="pg-sep">/</span>
+          <span>Contacts</span>
+          <span class="pg-sep">/</span>
+          <span>Student Portal Sync</span>
+        </div>
+        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
+          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Contacts Module
+        </div>
+      `;
+    } else if (isInvoicesSp) {
+      pgHdr.innerHTML = `
+        <div class="pg-bc">
+          <a class="bc-link" href="${root}index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
+          <span class="pg-sep">/</span>
+          <span>Invoices</span>
+          <span class="pg-sep">/</span>
+          <span>Invoice Sync</span>
+        </div>
+        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
+          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Invoices Module
         </div>
       `;
     } else {
@@ -487,6 +565,9 @@ function filterNav(query) {
     if (path.includes('/apps/tata-tele/')) {
       document.getElementById('ag-tata-tele')?.classList.add('open');
     }
+    if (path.includes('/apps/sops/')) {
+      document.getElementById('ag-sops')?.classList.add('open');
+    }
     const appParam = getQueryParam('app');
     if (appParam) {
       if (appParam === 'Tata Tele') document.getElementById('ag-tata-tele')?.classList.add('open');
@@ -500,6 +581,7 @@ function filterNav(query) {
     if (path.includes('/contacts/')) document.getElementById('mg-contacts')?.classList.add('open');
     if (path.includes('/invoices/')) document.getElementById('mg-invoices')?.classList.add('open');
     if (path.includes('/apps/tata-tele/')) document.getElementById('mg-tata-tele-ops')?.classList.add('open');
+    if (path.includes('/apps/sops/')) document.getElementById('mg-sops-guide')?.classList.add('open');
     
     document.querySelectorAll('.wf-item').forEach(el => el.style.display = '');
     return;
