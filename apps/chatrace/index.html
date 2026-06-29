@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chatrace - Login Guide | Codegnan Sales Knowledge Base</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css"/>
+  <style>
+    /* Premium Page Design Styles */
+    .article-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+    .article-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .article-desc {
+      font-size: 15px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+    .section {
+      margin-bottom: 56px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    
+    /* Overview Card */
+    .overview-hero {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      margin-bottom: 32px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .feature-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .feature-icon {
+      font-size: 18px;
+    }
+    .feature-title {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 13px;
+    }
+    .feature-desc {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.4;
+    }
+
+    /* Vertical Timeline Stepper */
+    .timeline {
+      position: relative;
+      margin-left: 16px;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+    }
+    .timeline-step {
+      position: relative;
+      margin-bottom: 48px;
+    }
+    .timeline-step:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-marker {
+      position: absolute;
+      left: -39px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--green);
+      box-shadow: 0 0 0 4px var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .timeline-content {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+    }
+    .timeline-content:hover {
+      border-color: var(--blue-mid);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.04);
+    }
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timeline-body {
+      font-size: 13.5px;
+      color: var(--navy-mid);
+      line-height: 1.6;
+    }
+
+    /* Screenshot Framed Cards */
+    .screenshot-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      background: var(--bg);
+    }
+    .screenshot-card-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .screenshot-card-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate-lt);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .browser-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .browser-dot.red { background: #ef4444; }
+    .browser-dot.yellow { background: #eab308; }
+    .browser-dot.green { background: #22c55e; }
+    .screenshot-card-body {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+    }
+    .screenshot-card-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      transition: transform 0.2s ease-in-out;
+    }
+    .screenshot-card-body img:hover {
+      transform: scale(1.015);
+      cursor: zoom-in;
+    }
+
+    /* Grids & Panels */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .trouble-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+      transition: all 0.15s ease;
+    }
+    .trouble-card:hover {
+      border-color: var(--slate-lt);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+    }
+    .trouble-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    /* Callout & Alert Elements */
+    .callout-box {
+      background: var(--blue-lt);
+      border-left: 4px solid var(--blue-mid);
+      padding: 18px;
+      border-radius: 8px;
+      color: var(--navy-mid);
+      margin-bottom: 24px;
+      font-size: 13.5px;
+    }
+    .callout-box strong {
+      color: var(--blue);
+    }
+    .warning-box {
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      padding: 16px;
+      border-radius: 6px;
+      color: var(--amber);
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .warning-box strong {
+      color: var(--amber);
+    }
+    
+    ol, ul {
+      margin-left: 20px;
+      line-height: 1.6;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    strong {
+      font-weight: 600;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Sidebar Container -->
+  <nav id="sidebar-container"></nav>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="article-content">
+      <div class="article-header">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="whatsapp-icon-logo-svgrepo-com.svg" alt="Chatrace" style="width: 32px; height: 32px; object-fit: contain;">
+          <h1 class="article-title" style="margin: 0; font-size: 26px;">Chatrace Login Guide</h1>
+        </div>
+        <p class="article-desc">Comprehensive reference to accessing the WhatsApp communication portal, managing your credentials, and password recovery workflows.</p>
+      </div>
+
+      <!-- Section 1: Overview -->
+      <div class="section">
+        <div class="overview-hero">
+          <p style="color: var(--navy-mid); font-size: 14.5px; line-height: 1.8; margin-bottom: 0;">
+            <strong>Chatrace</strong> is Codegnan's unified WhatsApp customer engagement platform. It operates directly over the WhatsApp Business API to manage counselor chat queues, outbound campaigns, and custom communication automation templates.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <span class="feature-icon">💬</span>
+              <span class="feature-title">Live Chat Routing</span>
+              <span class="feature-desc">Engage students in real-time via WhatsApp messenger dashboard.</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🚀</span>
+              <span class="feature-title">Outbound Campaigns</span>
+              <span class="feature-desc">Schedule and dispatch bulk marketing templates to leads.</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">⚙️</span>
+              <span class="feature-title">API Integration</span>
+              <span class="feature-desc">Automatically sync student portal leads from CRM webhooks.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Accessing Chatrace -->
+      <div class="section">
+        <h2 class="section-title">How to Access Chatrace</h2>
+        
+        <div class="timeline">
+          
+          <!-- Step 1 -->
+          <div class="timeline-step">
+            <div class="timeline-marker">1</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Navigate to Login Portal</div>
+              <div class="timeline-body">
+                <p>Open your browser and navigate to the official Rubhu Social Chatrace login page:</p>
+                <p style="margin-top: 10px;">
+                  <a href="https://automations.rubhusocial.com/en/login" target="_blank" style="color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid rgba(37,99,235,0.4); padding-bottom: 2px;">
+                    https://automations.rubhusocial.com/en/login
+                  </a>
+                </p>
+                
+                <div class="screenshot-card">
+                  <div class="screenshot-card-header">
+                    <div class="screenshot-card-title">🔗 automations.rubhusocial.com</div>
+                    <div class="browser-dots">
+                      <div class="browser-dot red"></div>
+                      <div class="browser-dot yellow"></div>
+                      <div class="browser-dot green"></div>
+                    </div>
+                  </div>
+                  <div class="screenshot-card-body">
+                    <img src="Loginpage1.png" alt="Rubhu Social Portal homepage"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-step">
+            <div class="timeline-marker">2</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Select "Sign in with Email"</div>
+              <div class="timeline-body">
+                <p>On the portal login panel, click on the **"Sign in with Email"** link option to trigger the input fields container.</p>
+                
+                <div class="screenshot-card">
+                  <div class="screenshot-card-header">
+                    <div class="screenshot-card-title">Select Sign in Method</div>
+                    <div class="browser-dots">
+                      <div class="browser-dot"></div>
+                      <div class="browser-dot"></div>
+                      <div class="browser-dot"></div>
+                    </div>
+                  </div>
+                  <div class="screenshot-card-body">
+                    <img src="Loginpage2.png" alt="Click Sign in with Email"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="timeline-marker">3</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Input Your Account Credentials</div>
+              <div class="timeline-body">
+                <p>Enter your assigned credentials precisely into the form inputs:</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                  <li><strong>Email:</strong> Your official registered email address (e.g., username@codegnan.com).</li>
+                  <li><strong>Password:</strong> Your secure account password (passwords are case-sensitive).</li>
+                </ul>
+                
+                <div class="screenshot-card">
+                  <div class="screenshot-card-header">
+                    <div class="screenshot-card-title">Enter Username & Password</div>
+                    <div class="browser-dots">
+                      <div class="browser-dot"></div>
+                      <div class="browser-dot"></div>
+                      <div class="browser-dot"></div>
+                    </div>
+                  </div>
+                  <div class="screenshot-card-body">
+                    <img src="Loginpage3.png" alt="Enter login credentials"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-step">
+            <div class="timeline-marker">4</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Execute Authentication</div>
+              <div class="timeline-body">
+                <p>Verify that your inputs are correct, then click the blue **"Sign In"** button to authenticate.</p>
+                
+                <div class="screenshot-card">
+                  <div class="screenshot-card-header">
+                    <div class="screenshot-card-title">Click Sign In</div>
+                    <div class="browser-dots">
+                      <div class="browser-dot"></div>
+                      <div class="browser-dot"></div>
+                      <div class="browser-dot"></div>
+                    </div>
+                  </div>
+                  <div class="screenshot-card-body">
+                    <img src="Loginpage4.png" alt="Authenticate Account"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="timeline-step">
+            <div class="timeline-marker">5</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Dashboard Redirection</div>
+              <div class="timeline-body">
+                <p>Once authenticated, the browser will redirect you to your Chatrace dashboard home tab, granting you full access to campaigns and messaging logs.</p>
+                
+                <div class="screenshot-card">
+                  <div class="screenshot-card-header">
+                    <div class="screenshot-card-title">Chatrace Workspace Dashboard</div>
+                    <div class="browser-dots">
+                      <div class="browser-dot red"></div>
+                      <div class="browser-dot yellow"></div>
+                      <div class="browser-dot green"></div>
+                    </div>
+                  </div>
+                  <div class="screenshot-card-body">
+                    <img src="Loginpage5.png" alt="Chatrace Dashboard Screen"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Troubleshooting -->
+      <div class="section">
+        <h2 class="section-title">Troubleshooting Common Login Issues</h2>
+        <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 8px;">Find resolutions for frequent access blocks encountered during portal login attempts:</p>
+
+        <div class="grid-2">
+          <div class="trouble-card">
+            <div class="trouble-card-title">❌ "Invalid Email or Password"</div>
+            <ul style="padding-left: 10px;">
+              <li>Double-check email spelling and domain suffixes.</li>
+              <li>Ensure Caps Lock is not active on your keyboard.</li>
+              <li>Use the password toggle (eye icon) to inspect your input.</li>
+              <li>Use the **Forgot Password** path if credentials fail repeatedly.</li>
+            </ul>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title">🔐 "Account Locked"</div>
+            <ul style="padding-left: 10px;">
+              <li>Triggered automatically after 5 consecutive failed attempts.</li>
+              <li>The lock expires automatically after 15 minutes.</li>
+              <li>Alternatively, contact your administrator to unlock immediately.</li>
+            </ul>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title">⏳ "2FA Token Expired"</div>
+            <ul style="padding-left: 10px;">
+              <li>Two-Factor Authentication tokens expire after 5 minutes.</li>
+              <li>Click **"Resend OTP"** to request a new token.</li>
+              <li>Check email spam or filter categories if OTP does not land.</li>
+            </ul>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title">🌐 "Connection Error / Timeout"</div>
+            <ul style="padding-left: 10px;">
+              <li>Clear local browser cache cookies (<code class="mono" style="font-size:11px;">Ctrl+Shift+Del</code>).</li>
+              <li>Check your network routing and verify VPN restrictions.</li>
+              <li>Attempt access from an alternative browser client (e.g., Chrome or Firefox).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Password Recovery -->
+      <div class="section">
+        <h2 class="section-title">Reset Forgotten Password</h2>
+        <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 20px;">Follow these steps to recover your access if you have forgotten your password credentials:</p>
+
+        <div class="timeline" style="border-left-color: var(--blue-mid);">
+          <!-- Step 1 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">1</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Click "Forgot Password?"</div>
+              <div class="timeline-body">
+                On the login screen form container, click the **"Forgot Password?"** link located directly under the password field.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">2</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Provide Recovery Email</div>
+              <div class="timeline-body">
+                Input your registered workspace email address in the field provided and click **"Reset Password"**.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">3</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Execute Email Validation</div>
+              <div class="timeline-body">
+                Check your inbox for a password recovery email from Rubhu Social/Chatrace.
+                <div class="warning-box">
+                  <strong>💡 Inbox Tip:</strong> The recovery link remains active for 1 hour. If it does not arrive in 2 minutes, check your spam or promotional folders.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">4</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Set New Password Security</div>
+              <div class="timeline-body">
+                Click the validation link and define your new credential set complying with the security policies:
+                <ul style="margin-top: 8px; margin-left: 20px;">
+                  <li>Minimum length of **8 characters**.</li>
+                  <li>At least **1 uppercase character** (A-Z) and **1 lowercase character** (a-z).</li>
+                  <li>At least **1 number** (0-9) and **1 special symbol** (e.g., `@`, `#`, `!`).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Security Tips -->
+      <div class="section">
+        <h2 class="section-title">Security & Account Best Practices</h2>
+        <div class="callout-box">
+          <strong>🔐 Keep Your Access Secure at All Times:</strong>
+          <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8;">
+            <li>Never distribute your portal passwords to any third parties or internal staff.</li>
+            <li>Maintain unique password profiles separate from external applications.</li>
+            <li>Always log out of the platform when completing operations on shared systems.</li>
+            <li>Clear cached cookies on public computer systems before ending sessions.</li>
+            <li>Immediately report any suspicious login flags or unknown device logs to the workspace system administrator.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 6: Contact Support -->
+      <div class="section">
+        <h2 class="section-title">Need Administrative Assistance?</h2>
+        <div class="trouble-card" style="border-left: 4px solid var(--purple);">
+          <h3 style="font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 14.5px;">📞 Workspace Support Directory</h3>
+          <p style="color: var(--navy-mid); line-height: 1.6; font-size: 13.5px;">
+            If password resets fail or you require setup adjustments, contact the system coordinator with the following diagnostic data:
+          </p>
+          <ul style="margin-top: 10px; margin-left: 20px; font-size: 13px;">
+            <li>Your registered login email.</li>
+            <li>Screenshots of the error trace messages encountered.</li>
+            <li>Client browser software name and version.</li>
+            <li>Description of steps already tried.</li>
+          </ul>
+          
+          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Contact System Admins:</div>
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                <div>
+                  <strong style="color: var(--navy); font-size: 13.5px;">Jan Saida Shaik</strong>
+                  <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Software Developer</span>
+                </div>
+                <div style="display: flex; gap: 16px; font-weight: 500;">
+                  <a href="mailto:jansaida@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">jansaida@codegnan.com</a>
+                  <a href="tel:+919705243061" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 9705243061</a>
+                </div>
+              </div>
+              
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                <div>
+                  <strong style="color: var(--navy); font-size: 13.5px;">Bhanu Satish</strong>
+                  <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Zoho CRM Developer</span>
+                </div>
+                <div style="display: flex; gap: 16px; font-weight: 500;">
+                  <a href="mailto:satish@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">satish@codegnan.com</a>
+                  <a href="tel:+916302595327" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 6302595327</a>
+                </div>
+              </div>
+              
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                <div>
+                  <strong style="color: var(--navy); font-size: 13.5px;">Anush Kumar</strong>
+                  <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Marketing Manager</span>
+                </div>
+                <div style="display: flex; gap: 16px; font-weight: 500;">
+                  <a href="mailto:anoosh@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">anoosh@codegnan.com</a>
+                  <a href="tel:+919010555952" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 9010555952</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.95); backdrop-filter: blur(4px); align-items: center; justify-content: center; cursor: zoom-out;">
+    <span style="position: absolute; top: 20px; right: 30px; color: #fff; font-size: 35px; font-weight: bold; cursor: pointer; user-select: none;">&times;</span>
+    <img id="lightbox-img" style="max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); transition: transform 0.2s ease;" src="" alt=""/>
+  </div>
+
+  <script>
+    window.ROOT_PATH = "../../";
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      
+      document.querySelectorAll('.screenshot-card-body img').forEach(img => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          modal.style.display = 'flex';
+        });
+      });
+      
+      modal.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+    });
+  </script>
+  <script src="../../sidebar.js?v=2"></script>
+</body>
+</html>

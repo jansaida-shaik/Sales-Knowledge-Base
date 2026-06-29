@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Lead Module Fax Triggers Docs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../../../styles.css"/>
+</head>
+<body>
+
+  <!-- Shared Sidebar Container -->
+  <nav id="sidebar-container"></nav>
+
+  <!-- Main Content Container -->
+  <div class="main">
+  <div id="page-crm-leads-fax" class="page active">
+
+    <!-- Breadcrumb header -->
+    <div class="pg-hdr">
+      <div class="pg-bc">
+        <a class="bc-link" href="../../../../index.html">Home</a>
+        <span class="pg-sep">/</span>
+        <a class="bc-link" href="../../index.html">Zoho CRM Overview</a>
+        <span class="pg-sep">/</span>
+        <span>Leads</span>
+        <span class="pg-sep">/</span>
+        <span>Fax Field Triggers</span>
+      </div>
+      <div class="pg-badge nav-badge nb-post" style="font-size:11px;padding:4px 12px;border-radius:99px"><img src="../../../../%20Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;" alt=""/>Zoho CRM &nbsp;·&nbsp; Leads Module</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-tag">Zoho CRM · Leads Module · Override Triggers</div>
+        <h1 class="hero-title">Fax Field<br/><em>Triggers &amp; Overrides</em></h1>
+        <p class="hero-desc">
+          Dedicated documentation for Zoho CRM Leads workflows triggered by Fax field value updates. 
+          Explains manual override codes used by administrators and counselors to force integrations.
+        </p>
+        <div class="hero-pills">
+          <span class="pill pill-green"><svg class="icon-svg-check" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"></polyline></svg>Active Triggers</span>
+          <span class="pill pill-blue">1 Override Code</span>
+          <span class="pill pill-amber">1 Target System</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ══ SECTION 01: OVERVIEW ══════════════════ -->
+      <div id="fax-overview" class="mb48">
+        <div class="sec-hdr">
+          <div class="sec-num">01 — Overview</div>
+          <h2 class="sec-title">Override Trigger Concept</h2>
+          <div class="sec-desc">How and why the Fax field is utilized as a manual integration override trigger inside Zoho CRM.</div>
+        </div>
+        <hr class="sec-rule" />
+
+        <div class="overview-card">
+          <div class="oc-header">
+            <div class="oc-title">Lead Module Fax Field Integration</div>
+            <div class="oc-meta">
+              <span class="status-badge sb-active">● Active</span>
+              <span class="status-badge sb-trigger">Fax Fields</span>
+            </div>
+          </div>
+          <div class="oc-body">
+            <div class="trigger-banner" style="background:var(--amber-bg);border-color:var(--amber-bdr);">
+              <span class="trigger-icon" style="color:var(--amber);"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1 .3 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></span>
+              <div class="trigger-text" style="color:var(--navy-mid);">
+                <strong>Manual Override Trigger:</strong> In Zoho CRM, standard workflow automations fire automatically based on creation or lead state. However, to allow counselors or administrators to force-sync leads or bypass standard delays, specific codes written into the <strong>Fax</strong> field trigger instant outbound webhooks.
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:var(--slate);line-height:1.6;margin-top:16px;">
+              By writing a recognized override code into a lead's Fax field, Zoho CRM immediately triggers the corresponding workflow rule, bypassing the usual lead filters or schedules and executing the associated webhook action instantly.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SECTION 02: VALUE MAPPINGS ════════════ -->
+      <div id="fax-values" class="mb48">
+        <div class="sec-hdr">
+          <div class="sec-num">02 — Value Mappings</div>
+          <h2 class="sec-title">Fax Code Definitions</h2>
+          <div class="sec-desc">A complete reference of recognized Fax override codes, their target workflows, and the actions they trigger.</div>
+        </div>
+        <hr class="sec-rule" />
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fax Code</th>
+              <th>Trigger Target Workflow</th>
+              <th>Target System</th>
+              <th>Trigger Action</th>
+              <th>Override Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="mono" style="font-weight:700;color:var(--blue);">007.1</code></td>
+              <td><a href="#fax-workflows" style="color:var(--blue);font-weight:500;">AI Voice Agent - Update</a></td>
+              <td>AI Voice Agent Backend</td>
+              <td><span class="tag tag-green">POST Webhook</span></td>
+              <td>Forces an instant campaign call by pushing the lead payload directly to the Voice Agent dialer campaign.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ══ SECTION 03: DETAILED WORKFLOWS ════════ -->
+      <div id="fax-workflows" class="mb48">
+        <div class="sec-hdr">
+          <div class="sec-num">03 — Actions &amp; Workflows</div>
+          <h2 class="sec-title">Detailed Workflow Behavior</h2>
+          <div class="sec-desc">Detailed configuration, criteria matching, and API request actions associated with the Fax override triggers.</div>
+        </div>
+        <hr class="sec-rule" />
+
+        <div class="endpoint-group">
+          <div class="endpoint-row open">
+            <span class="cond-badge" style="background:var(--blue-lt);color:var(--blue);">007.1 CODE</span>
+            <span class="cond-title-text">AI Voice Agent - Update (Fax Modification Rule)</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-instant"><svg class="icon-svg-zap" width="11" height="11" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Webhook Sync</span>
+              <span class="action-chip chip-scheduled" style="background:#e0f2fe;color:#0369a1;">Override Mode</span>
+            </div>
+            <span class="cond-arrow" style="transform: rotate(180deg);">▼</span>
+          </div>
+          <div class="endpoint-detail open">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'rule-criteria')">Trigger Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'rule-actions')">Webhook Action</div>
+            </div>
+            
+            <div class="dtab-content active" id-tab="rule-criteria">
+              <div class="param-label" style="margin-bottom:8px;">Evaluation Trigger: Executed when Fax field is modified to "007.1" on a Lead record</div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Fax</td>
+                    <td>IS MODIFIED TO</td>
+                    <td>007.1</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>Google Ads</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Google Ads Date</td>
+                    <td>IS NOT EMPTY</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>Meta Ads</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>Meta Ads Date</td>
+                    <td>IS NOT EMPTY</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="crit-pattern">Pattern: ( 1 AND ( ( 2 AND 3 ) OR ( 4 AND 5 ) ) )</div>
+            </div>
+            
+            <div class="dtab-content" id-tab="rule-actions">
+              <div class="action-box ab-instant">
+                <div class="ab-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                <div class="ab-info">
+                  <div class="ab-type">Immediate Outbound Webhook (POST)</div>
+                  <div class="ab-detail">URL: <code class="mono" style="font-size:12.5px;">https://voiceagent-backend.codegnan.com/api/webhooks/crm?token=qwerttyu123456</code></div>
+                  <p style="font-size:12.5px;color:var(--slate);margin-top:8px;">
+                    Sends a complete JSON payload containing 26 fields (including student name, phone, email, location, qualification, and marketing attribution data) directly to the campaign backend. 
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  </div>
+
+  <script>window.ROOT_PATH = "../../../../";</script>
+  <script src="../../../../sidebar.js?v=2"></script>
+  <script>
+    function toggleCond(row) {
+      const detail = row.nextElementSibling;
+      row.classList.toggle('open');
+      detail.classList.toggle('open');
+    }
+
+    function switchTab(tab, tabId) {
+      const tabs = tab.parentElement.querySelectorAll('.dtab');
+      const contents = tab.parentElement.nextElementSibling
+        ? tab.closest('.endpoint-detail').querySelectorAll('.dtab-content')
+        : tab.closest('.ec-body').querySelectorAll('.dtab-content');
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      contents.forEach(c => {
+        if (c.getAttribute('id-tab') === tabId) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+    }
+
+    function toggleEndpoint(head) {
+      head.classList.toggle('open');
+      head.nextElementSibling.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

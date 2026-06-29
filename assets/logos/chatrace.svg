@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="waGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#25D366;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#25D366;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#waGradient)"/>
+  <circle cx="50" cy="50" r="45" fill="white"/>
+  
+  <!-- WhatsApp logo mark inside -->
+  <path d="M50 15 C33.43 15 20 28.43 20 45 C20 51.56 21.85 57.72 25.2 62.84 L22.5 75 L35.5 71.4 C40.3 74.3 45.95 76 52 76 C68.57 76 82 62.57 82 46 C82 29.43 68.57 16 52 16 Z" fill="none" stroke="#25D366" stroke-width="2"/>
+  
+  <!-- Chat bubble -->
+  <g transform="translate(25, 30)">
+    <rect x="0" y="0" width="50" height="35" rx="3" fill="#25D366"/>
+    <polygon points="50,35 55,45 50,40" fill="#25D366"/>
+    <text x="25" y="22" font-family="Arial" font-size="20" font-weight="bold" fill="white" text-anchor="middle">✓✓</text>
+  </g>
+</svg>

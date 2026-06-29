@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoho CRM — Lead Assignment API Docs</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --navy-soft: #263148;
+      --blue: #2563eb;
+      --blue-lt: #eff6ff;
+      --blue-mid: #3b82f6;
+      --slate: #64748b;
+      --slate-lt: #94a3b8;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-bdr: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bdr: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --purple: #7c3aed;
+      --code-bg: #1e293b;
+      --code-key: #7dd3fc;
+      --code-str: #86efac;
+      --code-num: #fda4af;
+      --code-muted: #64748b;
+      --post-bg: #dcfce7;
+      --post-fg: #15803d;
+      --put-bg: #ffedd5;
+      --put-fg: #c2410c;
+      --get-bg: #dbeafe;
+      --get-fg: #1d4ed8;
+      --del-bg: #fee2e2;
+      --del-fg: #b91c1c;
+      --sidebar-w: 280px;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--navy-mid);
+      font-size: 14px;
+      line-height: 1.6
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 200
+    }
+
+    .sb-top {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      flex-shrink: 0
+    }
+
+    .sb-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .sb-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .sb-logo-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2
+    }
+
+    .sb-logo-sub {
+      font-size: 10px;
+      color: var(--slate-lt)
+    }
+
+    .sb-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, .25);
+      border: 1px solid rgba(37, 99, 235, .4);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #93c5fd
+    }
+
+    .sb-version::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80
+    }
+
+    .sb-search {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      flex-shrink: 0
+    }
+
+    .sb-search input {
+      width: 100%;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      color: #fff;
+      outline: none;
+      font-family: 'Inter', sans-serif
+    }
+
+    .sb-search input::placeholder {
+      color: rgba(255, 255, 255, .3)
+    }
+
+    .sb-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 8px 24px
+    }
+
+    .sb-nav::-webkit-scrollbar {
+      width: 3px
+    }
+
+    .sb-nav::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .12);
+      border-radius: 3px
+    }
+
+    .nav-group {
+      margin-bottom: 6px
+    }
+
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-lt);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 10px 12px 4px
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .55);
+      font-size: 12.5px;
+      transition: all .15s;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, .09);
+      color: #fff
+    }
+
+    .nav-link.active {
+      background: rgba(37, 99, 235, .25);
+      color: #93c5fd;
+      border-left: 2px solid var(--blue-mid)
+    }
+
+    .nav-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap
+    }
+
+    .nb-post {
+      background: var(--post-bg);
+      color: var(--post-fg)
+    }
+
+    .nb-put {
+      background: var(--put-bg);
+      color: var(--put-fg)
+    }
+
+    .nb-get {
+      background: var(--get-bg);
+      color: var(--get-fg)
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 0
+    }
+
+    .hero-inner {
+      padding: 48px 56px 40px;
+      max-width: 900px
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-mid);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 12px
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--blue-mid)
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 32px
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid
+    }
+
+    .pill-green {
+      background: rgba(22, 163, 74, .15);
+      border-color: rgba(22, 163, 74, .3);
+      color: #4ade80
+    }
+
+    .pill-blue {
+      background: rgba(37, 99, 235, .15);
+      border-color: rgba(37, 99, 235, .3);
+      color: #93c5fd
+    }
+
+    .pill-amber {
+      background: rgba(180, 83, 9, .15);
+      border-color: rgba(180, 83, 9, .3);
+      color: #fbbf24
+    }
+
+    .hero-tabs {
+      display: flex;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      margin-top: 32px
+    }
+
+    .hero-tab {
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .45);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .15s
+    }
+
+    .hero-tab.active {
+      color: #fff;
+      border-bottom-color: var(--blue-mid)
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      padding: 40px 56px;
+      max-width: 960px
+    }
+
+    /* ── SECTION HEADER ── */
+    .sec-hdr {
+      margin-bottom: 28px
+    }
+
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px
+    }
+
+    .sec-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px
+    }
+
+    .sec-desc {
+      font-size: 13px;
+      color: var(--slate);
+      max-width: 640px
+    }
+
+    .sec-rule {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 16px 0 28px
+    }
+
+    /* ── INFO TABLE ── */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 32px
+    }
+
+    .info-table tr:nth-child(even) td:last-child {
+      background: #f9fafb
+    }
+
+    .info-table td:first-child {
+      background: #f1f5f9;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      padding: 11px 16px;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+      width: 180px
+    }
+
+    .info-table td:last-child {
+      padding: 11px 16px;
+      font-size: 13px;
+      color: var(--navy-mid);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .info-table tr:last-child td {
+      border-bottom: none
+    }
+
+    /* ── OVERVIEW CARD ── */
+    .overview-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .06)
+    }
+
+    .oc-header {
+      background: var(--navy-mid);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .oc-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .oc-meta {
+      display: flex;
+      gap: 8px
+    }
+
+    .status-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .sb-active {
+      background: #dcfce7;
+      color: #15803d
+    }
+
+    .sb-trigger {
+      background: var(--blue-lt);
+      color: var(--blue)
+    }
+
+    .oc-body {
+      padding: 20px 24px
+    }
+
+    /* ── WORKFLOW TRIGGER BANNER ── */
+    .trigger-banner {
+      background: var(--blue-lt);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .trigger-icon {
+      font-size: 20px
+    }
+
+    .trigger-text {
+      font-size: 13px;
+      color: var(--navy-mid)
+    }
+
+    .trigger-text strong {
+      color: var(--blue)
+    }
+
+    /* ── CONDITION BLOCK (Swagger-style expand) ── */
+    .endpoint-group {
+      margin-bottom: 8px
+    }
+
+    .endpoint-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+      user-select: none
+    }
+
+    .endpoint-row:hover {
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .06)
+    }
+
+    .endpoint-row.open {
+      border-color: var(--blue-mid);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      background: var(--blue-lt)
+    }
+
+    .cond-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--navy);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 4px;
+      white-space: nowrap
+    }
+
+    .cond-title-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      flex: 1
+    }
+
+    .cond-desc-short {
+      font-size: 12px;
+      color: var(--slate);
+      flex: 1
+    }
+
+    .cond-arrow {
+      color: var(--slate-lt);
+      font-size: 12px;
+      transition: transform .2s
+    }
+
+    .endpoint-row.open .cond-arrow {
+      transform: rotate(180deg)
+    }
+
+    .cond-actions-preview {
+      display: flex;
+      gap: 6px
+    }
+
+    .action-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap
+    }
+
+    .chip-instant {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-bdr)
+    }
+
+    .chip-scheduled {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-bdr)
+    }
+
+    .chip-none {
+      background: var(--bg);
+      color: var(--slate);
+      border: 1px solid var(--border)
+    }
+
+    .endpoint-detail {
+      border: 1px solid var(--blue-mid);
+      border-top: none;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      background: var(--white);
+      overflow: hidden;
+      display: none
+    }
+
+    .endpoint-detail.open {
+      display: block
+    }
+
+    .detail-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc
+    }
+
+    .dtab {
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .15s
+    }
+
+    .dtab.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue)
+    }
+
+    .dtab-content {
+      padding: 20px 24px;
+      display: none
+    }
+
+    .dtab-content.active {
+      display: block
+    }
+
+    /* ── DATA TABLE ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .data-table thead tr {
+      background: var(--navy)
+    }
+
+    .data-table thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: #f9fafb
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--blue-lt)
+    }
+
+    .data-table tbody td {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--navy-mid);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none
+    }
+
+    /* ── WEBHOOK ENDPOINT (Swagger style) ── */
+    .webhook-section {
+      margin-bottom: 48px
+    }
+
+    .ws-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-lt);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px
+    }
+
+    .endpoint-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+      margin-bottom: 16px
+    }
+
+    .ec-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+      cursor: pointer;
+      background: var(--white);
+      transition: background .15s
+    }
+
+    .ec-head:hover {
+      background: #f8fafc
+    }
+
+    .ec-head.open {
+      background: var(--white)
+    }
+
+    .method-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 18px 16px;
+      min-width: 80px;
+      text-align: center;
+      text-transform: uppercase
+    }
+
+    .mp-post {
+      background: var(--post-bg);
+      color: var(--post-fg)
+    }
+
+    .mp-put {
+      background: var(--put-bg);
+      color: var(--put-fg)
+    }
+
+    .mp-get {
+      background: var(--get-bg);
+      color: var(--get-fg)
+    }
+
+    .ec-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 500;
+      flex: 1
+    }
+
+    .ec-desc {
+      font-size: 12px;
+      color: var(--slate);
+      padding-right: 16px
+    }
+
+    .ec-toggle {
+      padding: 0 20px;
+      color: var(--slate-lt);
+      font-size: 13px;
+      transition: transform .2s
+    }
+
+    .ec-head.open .ec-toggle {
+      transform: rotate(180deg)
+    }
+
+    .ec-body {
+      border-top: 1px solid var(--border);
+      display: none
+    }
+
+    .ec-body.open {
+      display: block
+    }
+
+    /* ── PARAMS TABLE ── */
+    .params-section {
+      padding: 24px
+    }
+
+    .param-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .param-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border)
+    }
+
+    .param-row {
+      display: grid;
+      grid-template-columns: 180px 80px 80px 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .param-row.header {
+      background: #f1f5f9;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .param-row:last-child {
+      border-bottom: none
+    }
+
+    .param-cell {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--navy-mid)
+    }
+
+    .param-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 500
+    }
+
+    .param-type {
+      font-size: 11px;
+      color: var(--slate);
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .req-badge {
+      font-size: 9px;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px
+    }
+
+    .opt-badge {
+      font-size: 9px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--slate);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px
+    }
+
+    /* ── REQUEST BODY ── */
+    .body-section {
+      padding: 0 24px 24px
+    }
+
+    .schema-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .schema-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      color: var(--slate);
+      transition: all .15s
+    }
+
+    .schema-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy)
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-block {
+      background: var(--code-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .07)
+    }
+
+    .code-lang {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px
+    }
+
+    .code-copy {
+      font-size: 11px;
+      color: #64748b;
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: none;
+      transition: all .15s
+    }
+
+    .code-copy:hover {
+      background: rgba(255, 255, 255, .08);
+      color: #94a3b8
+    }
+
+    pre {
+      padding: 20px;
+      overflow-x: auto;
+      margin: 0
+    }
+
+    pre code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.9
+    }
+
+    .jk {
+      color: var(--code-key)
+    }
+
+    /* json key   */
+    .jv {
+      color: var(--code-str)
+    }
+
+    /* json value */
+    .jp {
+      color: #64748b
+    }
+
+    /* punctuation */
+    .jn {
+      color: var(--code-num)
+    }
+
+    /* number / bool */
+    .jc {
+      color: #475569;
+      font-style: italic
+    }
+
+    /* comment */
+
+    /* ── RESPONSE ── */
+    .response-section {
+      padding: 0 24px 24px
+    }
+
+    .res-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .res-row:last-child {
+      border-bottom: none
+    }
+
+    .res-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center
+    }
+
+    .code-2xx {
+      color: var(--green)
+    }
+
+    .code-4xx {
+      color: var(--red)
+    }
+
+    .code-5xx {
+      color: #7c3aed
+    }
+
+    .res-desc {
+      font-size: 12.5px;
+      color: var(--slate)
+    }
+
+    /* ── SCHEMA TABLE ── */
+    .schema-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .schema-table th {
+      background: #1e293b;
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .schema-table td {
+      padding: 9px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .schema-table tr:last-child td {
+      border-bottom: none
+    }
+
+    .schema-table tr:nth-child(even) {
+      background: #f9fafb
+    }
+
+    .schema-table td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--navy)
+    }
+
+    .schema-table td:nth-child(2) {
+      color: var(--blue);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px
+    }
+
+    .schema-table td:nth-child(3) {
+      color: var(--slate);
+      font-style: italic
+    }
+
+    /* ── ACTION BOX ── */
+    .action-box {
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px
+    }
+
+    .ab-instant {
+      background: var(--green-bg);
+      border: 1px solid var(--green-bdr)
+    }
+
+    .ab-scheduled {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bdr)
+    }
+
+    .ab-none {
+      background: var(--bg);
+      border: 1px solid var(--border)
+    }
+
+    .ab-icon {
+      font-size: 16px;
+      margin-top: 1px
+    }
+
+    .ab-type {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 2px
+    }
+
+    .ab-instant .ab-type {
+      color: var(--green)
+    }
+
+    .ab-scheduled .ab-type {
+      color: var(--amber)
+    }
+
+    .ab-none .ab-type {
+      color: var(--slate)
+    }
+
+    .ab-detail {
+      font-size: 13px;
+      color: var(--navy-mid)
+    }
+
+    .ab-timing {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 4px
+    }
+
+    .ab-note {
+      font-size: 11.5px;
+      color: var(--slate);
+      margin-top: 4px
+    }
+
+    /* ── CRITERIA PATTERN ── */
+    .crit-pattern {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-lt);
+      border: 1px solid #bfdbfe;
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-top: 10px
+    }
+
+    /* ── FIELD MAPPING ── */
+    .field-map {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .field-map th {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .field-map td {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .field-map tr:last-child td {
+      border-bottom: none
+    }
+
+    .field-map tr:nth-child(even) {
+      background: #f9fafb
+    }
+
+    .field-map td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--navy)
+    }
+
+    .field-map td:nth-child(2) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--green)
+    }
+
+    /* ── UTIL ── */
+    .mt8 {
+      margin-top: 8px
+    }
+
+    .mt12 {
+      margin-top: 12px
+    }
+
+    .mt16 {
+      margin-top: 16px
+    }
+
+    .mt24 {
+      margin-top: 24px
+    }
+
+    .mt32 {
+      margin-top: 32px
+    }
+
+    .mb16 {
+      margin-bottom: 16px
+    }
+
+    .mb24 {
+      margin-bottom: 24px
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--navy)
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .tag-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-bdr)
+    }
+
+    .tag-blue {
+      background: var(--blue-lt);
+      color: var(--blue);
+      border: 1px solid #bfdbfe
+    }
+
+    @media print {
+      .sidebar {
+        display: none
+      }
+
+      .main {
+        margin-left: 0
+      }
+
+      .hero-inner,
+      .content {
+        padding: 32px
+      }
+
+      .endpoint-detail,
+      .ec-body {
+        display: block !important
+      }
+
+      .dtab-content {
+        display: block !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ SIDEBAR ══════════════════════════════════ -->
+  <nav class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="sb-logo-icon">Z</div>
+        <div>
+          <div class="sb-logo-text">Zoho CRM Docs</div>
+          <div class="sb-logo-sub">Leads Module</div>
+        </div>
+      </div>
+      <div class="sb-version">v1.0 · Lead Assignment</div>
+    </div>
+
+    <div class="sb-search">
+      <input type="text" placeholder="Search endpoints…" oninput="filterNav(this.value)" />
+    </div>
+
+    <div class="sb-nav" id="sbnav">
+      <div class="nav-group">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-link active" onclick="scrollTo('overview')">📋 Workflow Overview</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Conditions (8)</div>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #01 — Social</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #02 — Suman TV</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #03 — Google Map</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #04 — Hyd Hoardings</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #05 — Paid Ads</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #06 — Direct Inbound</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #07 — College Data</button>
+        <button class="nav-link" onclick="scrollTo('conditions')">⚡ Condition #08 — Web CTA</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Webhook Endpoints</div>
+        <button class="nav-link" onclick="scrollTo('webhooks')">
+          <span class="nav-badge nb-post">POST</span>
+          /api/chatrace/users
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN ══════════════════════════════════════ -->
+  <div class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-tag">Zoho CRM · Leads Module · Workflow API Reference</div>
+        <div class="hero-title">Lead Assignment<br /><em>Workflow Documentation</em></div>
+        <div class="hero-desc">
+          Complete developer reference for the Lead Assignment workflow —
+          covering all trigger conditions, owner assignment logic, scheduled actions,
+          and webhook endpoint specifications with full request schemas.
+        </div>
+        <div class="hero-pills">
+          <span class="pill pill-green">✓ Active Workflow</span>
+          <span class="pill pill-blue">8 Conditions</span>
+          <span class="pill pill-amber">1 Webhook Endpoint</span>
+          <span class="pill pill-blue">Trigger: Lead Created</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ══ SECTION 01: OVERVIEW ══════════════════ -->
+      <div id="overview" class="mb24 mt32">
+        <div class="sec-hdr">
+          <div class="sec-num">01 — Overview</div>
+          <div class="sec-title">Workflow Overview</div>
+          <div class="sec-desc">High-level summary of the Lead Assignment workflow, its trigger, and how conditions are
+            evaluated.</div>
+        </div>
+        <hr class="sec-rule" />
+
+        <div class="overview-card">
+          <div class="oc-header">
+            <div class="oc-title">Lead Assignment</div>
+            <div class="oc-meta">
+              <span class="status-badge sb-active">● Active</span>
+              <span class="status-badge sb-trigger">Leads Module</span>
+            </div>
+          </div>
+          <div class="oc-body">
+            <div class="trigger-banner">
+              <span class="trigger-icon">⚡</span>
+              <div class="trigger-text">
+                <strong>Trigger:</strong> This workflow executes automatically whenever a
+                <strong>new Lead is CREATED</strong> in Zoho CRM.
+              </div>
+            </div>
+            <table class="info-table">
+              <tr>
+                <td>Workflow Name</td>
+                <td>Lead Assignment</td>
+              </tr>
+              <tr>
+                <td>Module</td>
+                <td>Leads</td>
+              </tr>
+              <tr>
+                <td>Total Conditions</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>Evaluation Order</td>
+                <td>Top-down — first matching condition executes its actions</td>
+              </tr>
+              <tr>
+                <td>Status</td>
+                <td><span class="tag tag-green">Active</span></td>
+              </tr>
+              <tr>
+                <td>Purpose</td>
+                <td>Automatically assigns a lead owner based on lead source (Lead Origin, Skype ID, Tag). Each condition
+                  targets a specific channel and routes the lead to the correct sales user or group — instantly or after
+                  a delay.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SECTION 02: CONDITIONS ══════════════ -->
+      <div id="conditions" class="mb24 mt32">
+        <div class="sec-hdr">
+          <div class="sec-num">02 — Conditions</div>
+          <div class="sec-title">All Conditions</div>
+          <div class="sec-desc">Click any condition to expand and view full criteria, instant actions, and scheduled
+            actions.</div>
+        </div>
+        <hr class="sec-rule" />
+
+        <!-- CONDITION 01 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #01</span>
+            <span class="cond-title-text">Social &amp; Organic Leads</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-instant">⚡ Assign Owner</span>
+              <span class="action-chip chip-scheduled">⏱ Webhook (2 min)</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>Instagram, Instagram Bio, Just Dail, Parent's Meet, Suman TV CTA, Webinar Attendees, WhatsApp
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="margin-top:10px;font-size:12px;color:var(--slate);">No criteria pattern — single condition.
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-instant">
+                <div class="ab-icon">⚡</div>
+                <div class="ab-info">
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Yaram Darahas &amp; 2 more</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-scheduled">
+                <div class="ab-icon">⏱</div>
+                <div class="ab-info">
+                  <div class="ab-timing">Execute 2 Minutes after Rule Trigger Time</div>
+                  <div class="ab-type">Webhook</div>
+                  <div class="ab-detail">→ <strong>Chatrace Lead Updated</strong>
+                    — <a href="#webhooks" style="color:var(--blue);">Full spec in Section 03 ↓</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 02 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #02</span>
+            <span class="cond-title-text">Suman TV Automation Lead</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-none">No Instant Action</span>
+              <span class="action-chip chip-scheduled">⏱ Assign Owner (20 min)</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Skype ID</td>
+                    <td>IS</td>
+                    <td>Suman TV Automation Lead</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Total Calls</td>
+                    <td>IS EMPTY</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="crit-pattern">Pattern: ( 1 AND 2 )</div>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No instant actions</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-scheduled">
+                <div class="ab-icon">⏱</div>
+                <div class="ab-info">
+                  <div class="ab-timing">Execute 20 Minutes after Rule Trigger Time</div>
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Deva Anil Pedda &amp; 2 more</div>
+                  <div class="ab-note">Delayed — ensures lead is uncontacted before assignment.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 03 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #03</span>
+            <span class="cond-title-text">Google Map Leads</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-none">No Instant Action</span>
+              <span class="action-chip chip-scheduled">⏱ Assign Owner (20 min)</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Skype ID</td>
+                    <td>CONTAINS</td>
+                    <td>Google Map</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Total Calls</td>
+                    <td>IS EMPTY</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="crit-pattern">Pattern: ( 1 AND 2 )</div>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No instant actions</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-scheduled">
+                <div class="ab-icon">⏱</div>
+                <div class="ab-info">
+                  <div class="ab-timing">Execute 20 Minutes after Rule Trigger Time</div>
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Deva Anil Pedda &amp; 2 more</div>
+                  <div class="ab-note">Delayed — ensures lead is uncontacted before assignment.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 04 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #04</span>
+            <span class="cond-title-text">Hyderabad Local Hoardings</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-none">No Instant Action</span>
+              <span class="action-chip chip-scheduled">⏱ Assign Owner (20 min)</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Skype ID</td>
+                    <td>IS</td>
+                    <td>Hyderabad Local Hoardings</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Total Calls</td>
+                    <td>IS EMPTY</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="crit-pattern">Pattern: ( 1 AND 2 )</div>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No instant actions</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-scheduled">
+                <div class="ab-icon">⏱</div>
+                <div class="ab-info">
+                  <div class="ab-timing">Execute 20 Minutes after Rule Trigger Time</div>
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Deva Anil Pedda &amp; 2 more</div>
+                  <div class="ab-note">Delayed — ensures lead is uncontacted before assignment.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 05 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #05</span>
+            <span class="cond-title-text">Paid Ads Leads</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-instant">⚡ Assign Owner</span>
+              <span class="action-chip chip-none">No Scheduled</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>Google Ads, Google AdWords, Meta Ads</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-instant">
+                <div class="ab-icon">⚡</div>
+                <div class="ab-info">
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Maha Lakshmi Pusapati &amp; more</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No scheduled actions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 06 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #06</span>
+            <span class="cond-title-text">Direct Inbound (Front Desk)</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-instant">⚡ Assign Owner</span>
+              <span class="action-chip chip-none">No Scheduled</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>Direct Inbound</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Social Lead ID</td>
+                    <td>IS</td>
+                    <td>Front Dest Lead Creation</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="crit-pattern">Pattern: ( 1 AND 2 )</div>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-instant">
+                <div class="ab-icon">⚡</div>
+                <div class="ab-info">
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Yaram Darahas &amp; 2 more</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No scheduled actions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 07 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #07</span>
+            <span class="cond-title-text">2026 College Data</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-instant">⚡ Assign Group</span>
+              <span class="action-chip chip-none">No Scheduled</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>2026 College Data</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Tag</td>
+                    <td>IS</td>
+                    <td>IVR Blast Interested</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="crit-pattern">Pattern: ( 1 AND 2 )</div>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-instant">
+                <div class="ab-icon">⚡</div>
+                <div class="ab-info">
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">To group: Counsellors</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No scheduled actions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDITION 08 -->
+        <div class="endpoint-group">
+          <div class="endpoint-row" onclick="toggleCond(this)">
+            <span class="cond-badge">COND #08</span>
+            <span class="cond-title-text">Web &amp; Web CTA Leads</span>
+            <div class="cond-actions-preview">
+              <span class="action-chip chip-instant">⚡ Assign Owner</span>
+              <span class="action-chip chip-none">No Scheduled</span>
+            </div>
+            <span class="cond-arrow">▼</span>
+          </div>
+          <div class="endpoint-detail">
+            <div class="detail-tabs">
+              <div class="dtab active" onclick="switchTab(this,'criteria')">Criteria</div>
+              <div class="dtab" onclick="switchTab(this,'instant')">Instant Actions</div>
+              <div class="dtab" onclick="switchTab(this,'scheduled')">Scheduled Actions</div>
+            </div>
+            <div class="dtab-content active" id-tab="criteria">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Field</th>
+                    <th>Operator</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Lead Origin</td>
+                    <td>IS</td>
+                    <td>Web, Web CTA</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="dtab-content" id-tab="instant">
+              <div class="action-box ab-instant">
+                <div class="ab-icon">⚡</div>
+                <div class="ab-info">
+                  <div class="ab-type">Assign Owner</div>
+                  <div class="ab-detail">Indu Gorajana</div>
+                </div>
+              </div>
+            </div>
+            <div class="dtab-content" id-tab="scheduled">
+              <div class="action-box ab-none">
+                <div class="ab-info">
+                  <div class="ab-type">No scheduled actions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SECTION 03: WEBHOOK ENDPOINTS ═══════ -->
+      <div id="webhooks" class="mt32 mb24">
+        <div class="sec-hdr">
+          <div class="sec-num">03 — Webhook Endpoints</div>
+          <div class="sec-title">Webhook Reference</div>
+          <div class="sec-desc">Full technical specification for every outbound webhook endpoint. Use this to integrate
+            or replicate the webhook call from your own system.</div>
+        </div>
+        <hr class="sec-rule" />
+
+        <!-- BASE URL -->
+        <div
+          style="background:var(--navy-mid);border-radius:8px;padding:14px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px;">
+          <span
+            style="font-size:11px;font-weight:700;color:var(--slate-lt);text-transform:uppercase;letter-spacing:1px;">Base
+            URL</span>
+          <code
+            style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#7dd3fc;">https://api.chatrace.com</code>
+        </div>
+
+        <!-- ENDPOINT CARD: Chatrace Lead Updated -->
+        <div class="endpoint-card">
+          <div class="ec-head open" onclick="toggleEndpoint(this)">
+            <div class="method-pill mp-post">POST</div>
+            <div class="ec-url">/api/v1/users</div>
+            <div class="ec-desc">Chatrace Lead Updated — Sync lead data on creation</div>
+            <div class="ec-toggle">▼</div>
+          </div>
+          <div class="ec-body open">
+
+            <!-- TABS -->
+            <div style="display:flex;border-bottom:1px solid var(--border);background:#f8fafc;padding:0 24px;">
+              <div class="dtab active" onclick="switchEndpointTab(this,'ep-info')">Info</div>
+              <div class="dtab" onclick="switchEndpointTab(this,'ep-headers')">Headers</div>
+              <div class="dtab" onclick="switchEndpointTab(this,'ep-body')">Request Body</div>
+              <div class="dtab" onclick="switchEndpointTab(this,'ep-schema')">Schema</div>
+              <div class="dtab" onclick="switchEndpointTab(this,'ep-mapping')">Field Mapping</div>
+              <div class="dtab" onclick="switchEndpointTab(this,'ep-response')">Responses</div>
+            </div>
+
+            <!-- TAB: INFO -->
+            <div class="dtab-content active" id="ep-info" style="padding:24px;">
+              <table class="info-table">
+                <tr>
+                  <td>Webhook Name</td>
+                  <td>Chatrace Lead Updated</td>
+                </tr>
+                <tr>
+                  <td>Triggered By</td>
+                  <td>Lead Assignment — Condition #01 (Scheduled Action)</td>
+                </tr>
+                <tr>
+                  <td>Method</td>
+                  <td><span class="tag tag-green">POST</span></td>
+                </tr>
+                <tr>
+                  <td>Full URL</td>
+                  <td><code class="mono">https://api.chatrace.com/users</code></td>
+                </tr>
+                <tr>
+                  <td>Authorization</td>
+                  <td>General — via <code class="mono">X-ACCESS-TOKEN</code> header</td>
+                </tr>
+                <tr>
+                  <td>Content Type</td>
+                  <td><code class="mono">application/json</code></td>
+                </tr>
+                <tr>
+                  <td>Date Format</td>
+                  <td><code class="mono">yyyy-mm-dd</code></td>
+                </tr>
+                <tr>
+                  <td>Execution Delay</td>
+                  <td>2 minutes after Lead is CREATED</td>
+                </tr>
+                <tr>
+                  <td>Purpose</td>
+                  <td>
+                    Pushes the newly created lead's data from Zoho CRM to Chatrace.
+                    Tags the subscriber as <code class="mono">Zoho_Updated</code> and sets 15 custom fields
+                    including lead owner, location, course, status, ad attribution, and Zoho Lead ID.
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- TAB: HEADERS -->
+            <div class="dtab-content" id="ep-headers" style="padding:24px;">
+              <div class="param-label">Request Headers</div>
+              <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+                <div class="param-row header">
+                  <div class="param-cell">Name</div>
+                  <div class="param-cell">Type</div>
+                  <div class="param-cell">Required</div>
+                  <div class="param-cell">Value / Description</div>
+                </div>
+                <div class="param-row">
+                  <div class="param-cell"><span class="param-name">X-ACCESS-TOKEN</span><span
+                      class="req-badge">required</span></div>
+                  <div class="param-cell"><span class="param-type">string</span></div>
+                  <div class="param-cell"><span style="color:var(--red);font-size:12px;font-weight:700;">Yes</span>
+                  </div>
+                  <div class="param-cell"
+                    style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate);">
+                    1853853.I5E5YR7qRbx2iDJu6xO1sEx8lRN3mzsU7ryZ<br /><span
+                      style="font-family:'Inter',sans-serif;font-size:11px;">API access token for Chatrace
+                      authentication</span></div>
+                </div>
+                <div class="param-row">
+                  <div class="param-cell"><span class="param-name">Content-Type</span><span
+                      class="req-badge">required</span></div>
+                  <div class="param-cell"><span class="param-type">string</span></div>
+                  <div class="param-cell"><span style="color:var(--red);font-size:12px;font-weight:700;">Yes</span>
+                  </div>
+                  <div class="param-cell"><code class="mono">application/json</code></div>
+                </div>
+                <div class="param-row">
+                  <div class="param-cell"><span class="param-name">accept</span><span class="opt-badge">required</span>
+                  </div>
+                  <div class="param-cell"><span class="param-type">string</span></div>
+                  <div class="param-cell"><span style="color:var(--red);font-size:12px;font-weight:700;">Yes</span>
+                  </div>
+                  <div class="param-cell"><code class="mono">application/json</code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: BODY -->
+            <div class="dtab-content" id="ep-body" style="padding:24px;">
+              <div class="param-label">Request Body</div>
+              <p style="font-size:12.5px;color:var(--slate);margin-bottom:14px;">
+                Content-Type: <code class="mono">application/json</code> &nbsp;·&nbsp; Body Type: Raw JSON
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JSON</span>
+                  <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code><span class="jp">{</span>
+  <span class="jk">"phone"</span><span class="jp">:</span>      <span class="jv">"${Leads.Phone}"</span><span class="jp">,</span>
+  <span class="jk">"first_name"</span><span class="jp">:</span> <span class="jv">"${Leads.Lead Name}"</span><span class="jp">,</span>
+
+  <span class="jk">"actions"</span><span class="jp">: [</span>
+
+    <span class="jc">/* Tag subscriber as Zoho-synced */</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"add_tag"</span><span class="jp">,</span>  <span class="jk">"tag_name"</span><span class="jp">:</span> <span class="jv">"Zoho_Updated"</span> <span class="jp">},</span>
+
+    <span class="jc">/* Core contact fields */</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"email"</span><span class="jp">,</span>          <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Email}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_LeadOwner"</span><span class="jp">,</span>  <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Lead Owner}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_Location"</span><span class="jp">,</span>   <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Batch Location}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Parent_phone"</span><span class="jp">,</span>    <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Mobile}"</span> <span class="jp">},</span>
+
+    <span class="jc">/* Academic / Course fields */</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_Course"</span><span class="jp">,</span>     <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Course Name}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_Status"</span><span class="jp">,</span>     <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Lead Status}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_PassoutYr"</span><span class="jp">,</span>  <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Passed Out Year}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_Source"</span><span class="jp">,</span>     <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Lead Source}"</span> <span class="jp">},</span>
+
+    <span class="jc">/* Ad Attribution fields */</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Meta Ad Agency"</span><span class="jp">,</span>     <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Meta Ad Agency}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Google Ads Agency"</span><span class="jp">,</span>  <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Google Ads Agency}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"First_Touch_Point"</span><span class="jp">,</span> <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.First Touch Point}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Meta_Ad_Date"</span><span class="jp">,</span>       <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Meta Ads Date}"</span> <span class="jp">},</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Google_Ad_Date"</span><span class="jp">,</span>     <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Google Ads Date}"</span> <span class="jp">},</span>
+
+    <span class="jc">/* CRM Reference */</span>
+    <span class="jp">{</span> <span class="jk">"action"</span><span class="jp">:</span> <span class="jv">"set_field_value"</span><span class="jp">,</span> <span class="jk">"field_name"</span><span class="jp">:</span> <span class="jv">"Zoho_Lead_ID"</span><span class="jp">,</span>      <span class="jk">"value"</span><span class="jp">:</span> <span class="jv">"${Leads.Lead Id}"</span> <span class="jp">}</span>
+
+  <span class="jp">]</span>
+<span class="jp">}</span></code></pre>
+              </div>
+            </div>
+
+            <!-- TAB: SCHEMA -->
+            <div class="dtab-content" id="ep-schema" style="padding:24px;">
+              <div class="param-label">Request Body Schema</div>
+              <table class="schema-table">
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>phone</td>
+                    <td>string</td>
+                    <td><span style="color:var(--red);font-weight:700;">Yes</span></td>
+                    <td>Student primary phone — used as identifier in Chatrace</td>
+                  </tr>
+                  <tr>
+                    <td>first_name</td>
+                    <td>string</td>
+                    <td><span style="color:var(--red);font-weight:700;">Yes</span></td>
+                    <td>Full name of the lead</td>
+                  </tr>
+                  <tr>
+                    <td>actions</td>
+                    <td>array</td>
+                    <td><span style="color:var(--red);font-weight:700;">Yes</span></td>
+                    <td>Array of action objects to execute on the Chatrace subscriber</td>
+                  </tr>
+                  <tr>
+                    <td>actions[].action</td>
+                    <td>enum</td>
+                    <td><span style="color:var(--red);font-weight:700;">Yes</span></td>
+                    <td><code class="mono">add_tag</code> or <code class="mono">set_field_value</code></td>
+                  </tr>
+                  <tr>
+                    <td>actions[].tag_name</td>
+                    <td>string</td>
+                    <td>If add_tag</td>
+                    <td>Tag to apply to the subscriber (e.g. <code class="mono">Zoho_Updated</code>)</td>
+                  </tr>
+                  <tr>
+                    <td>actions[].field_name</td>
+                    <td>string</td>
+                    <td>If set_field_value</td>
+                    <td>Name of the custom field in Chatrace to update</td>
+                  </tr>
+                  <tr>
+                    <td>actions[].value</td>
+                    <td>string</td>
+                    <td>If set_field_value</td>
+                    <td>Value to set — uses Zoho merge fields e.g. <code class="mono">${Leads.Email}</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- TAB: FIELD MAPPING -->
+            <div class="dtab-content" id="ep-mapping" style="padding:24px;">
+              <div class="param-label">Field Mapping — Zoho CRM → Chatrace</div>
+              <table class="field-map">
+                <thead>
+                  <tr>
+                    <th>Chatrace Field / Action</th>
+                    <th>Zoho CRM Merge Field</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>phone</td>
+                    <td>${Leads.Phone}</td>
+                    <td>Student primary phone number</td>
+                  </tr>
+                  <tr>
+                    <td>first_name</td>
+                    <td>${Leads.Lead Name}</td>
+                    <td>Full name of the lead</td>
+                  </tr>
+                  <tr>
+                    <td>tag → Zoho_Updated</td>
+                    <td>—</td>
+                    <td>Tags subscriber as synced from Zoho CRM</td>
+                  </tr>
+                  <tr>
+                    <td>email</td>
+                    <td>${Leads.Email}</td>
+                    <td>Lead email address</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_LeadOwner</td>
+                    <td>${Leads.Lead Owner}</td>
+                    <td>CRM-assigned owner name</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_Location</td>
+                    <td>${Leads.Batch Location}</td>
+                    <td>Student batch / city location</td>
+                  </tr>
+                  <tr>
+                    <td>Parent_phone</td>
+                    <td>${Leads.Mobile}</td>
+                    <td>Parent or alternate contact number</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_Course</td>
+                    <td>${Leads.Course Name}</td>
+                    <td>Course the lead is interested in</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_Status</td>
+                    <td>${Leads.Lead Status}</td>
+                    <td>Current lead status in CRM</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_PassoutYr</td>
+                    <td>${Leads.Passed Out Year}</td>
+                    <td>Graduation / passout year</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_Source</td>
+                    <td>${Leads.Lead Source}</td>
+                    <td>Lead source channel</td>
+                  </tr>
+                  <tr>
+                    <td>Meta Ad Agency</td>
+                    <td>${Leads.Meta Ad Agency}</td>
+                    <td>Meta ads agency name</td>
+                  </tr>
+                  <tr>
+                    <td>Google Ads Agency</td>
+                    <td>${Leads.Google Ads Agency}</td>
+                    <td>Google ads agency name</td>
+                  </tr>
+                  <tr>
+                    <td>First_Touch_Point</td>
+                    <td>${Leads.First Touch Point}</td>
+                    <td>First recorded marketing touch point</td>
+                  </tr>
+                  <tr>
+                    <td>Meta_Ad_Date</td>
+                    <td>${Leads.Meta Ads Date}</td>
+                    <td>Date of Meta ad interaction (yyyy-mm-dd)</td>
+                  </tr>
+                  <tr>
+                    <td>Google_Ad_Date</td>
+                    <td>${Leads.Google Ads Date}</td>
+                    <td>Date of Google ad interaction (yyyy-mm-dd)</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho_Lead_ID</td>
+                    <td>${Leads.Lead Id}</td>
+                    <td>Unique Zoho CRM Lead record ID</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- TAB: RESPONSES -->
+            <div class="dtab-content" id="ep-response" style="padding:24px;">
+              <div class="param-label">Responses</div>
+              <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+                <div class="res-row" style="padding:14px 16px;">
+                  <div class="res-code code-2xx">200</div>
+                  <div class="res-desc"><strong>OK</strong> — Subscriber updated successfully in Chatrace. All field
+                    values and tags applied.</div>
+                </div>
+                <div class="res-row" style="padding:14px 16px;">
+                  <div class="res-code code-2xx">201</div>
+                  <div class="res-desc"><strong>Created</strong> — New subscriber created in Chatrace if phone number
+                    did not exist.</div>
+                </div>
+                <div class="res-row" style="padding:14px 16px;">
+                  <div class="res-code code-4xx">401</div>
+                  <div class="res-desc"><strong>Unauthorized</strong> — Invalid or missing <code
+                      class="mono">X-ACCESS-TOKEN</code> header.</div>
+                </div>
+                <div class="res-row" style="padding:14px 16px;border-bottom:none;">
+                  <div class="res-code code-4xx">422</div>
+                  <div class="res-desc"><strong>Unprocessable</strong> — Missing required field (<code
+                      class="mono">phone</code>) or malformed JSON body.</div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /ec-body -->
+        </div><!-- /endpoint-card -->
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+
+  <script>
+    function toggleCond(row) {
+      const detail = row.nextElementSibling;
+      row.classList.toggle('open');
+      detail.classList.toggle('open');
+    }
+
+    function switchTab(tab, tabId) {
+      const tabs = tab.parentElement.querySelectorAll('.dtab');
+      const contents = tab.parentElement.nextElementSibling
+        ? tab.closest('.endpoint-detail').querySelectorAll('.dtab-content')
+        : tab.closest('.ec-body').querySelectorAll('.dtab-content');
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      contents.forEach(c => {
+        if (c.getAttribute('id-tab') === tabId) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+    }
+
+    function switchEndpointTab(tab, targetId) {
+      const allTabs = tab.parentElement.querySelectorAll('.dtab');
+      allTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const body = tab.closest('.ec-body');
+      body.querySelectorAll('.dtab-content').forEach(c => {
+        c.classList.toggle('active', c.id === targetId);
+      });
+    }
+
+    function toggleEndpoint(head) {
+      head.classList.toggle('open');
+      head.nextElementSibling.classList.toggle('open');
+    }
+
+    function copyCode(btn) {
+      const code = btn.closest('.code-block').querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    function filterNav(val) {
+      document.querySelectorAll('.nav-link').forEach(l => {
+        l.style.display = l.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+      });
+    }
+
+    function scrollTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+
+</html>

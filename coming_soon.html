@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- Shared Sidebar Container -->
+  <nav id="sidebar-container"></nav>
+
+  <!-- Main Content Container -->
+  <div class="main">
+    <div id="page-coming-soon" class="page active">
+      <!-- Dynamic Breadcrumb -->
+      <div class="pg-hdr">
+        <div class="pg-bc">
+          <a class="bc-link" href="index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <span id="bc-app">Zoho App</span>
+          <span class="pg-sep">/</span>
+          <span id="bc-module">Module</span>
+          <span class="pg-sep">/</span>
+          <span id="bc-wf">Workflow</span>
+        </div>
+        <div class="pg-badge nav-badge nb-put" id="badge-top" style="font-size:11px;padding:4px 12px;border-radius:99px">Planned Workflow</div>
+      </div>
+
+      <div class="coming-soon">
+        <div class="cs-em" style="display: flex; justify-content: center; align-items: center; height: 60px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 48px; height: 48px; color: var(--slate-lt);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="11" y2="17"></line></svg>
+        </div>
+        <div class="cs-title" id="title-wf">Documentation Coming Soon</div>
+        <div class="cs-desc" id="desc-wf">
+          This section is planned. Share the workflow details and I'll add the full
+          Swagger-style documentation immediately in the same format.
+        </div>
+        <div class="cs-badge" id="badge-wf"><svg class="icon-svg-clock" style="width:12px;height:12px;vertical-align:middle;margin-right:6px;display:inline-block;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Documentation Coming Soon</div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.ROOT_PATH = "";</script>
+  <script src="sidebar.js?v=2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const app = params.get('app') || 'Zoho Apps';
+      const module = params.get('module') || 'Modules';
+      const workflow = params.get('workflow') || 'Planned Workflows';
+
+      document.title = 'Codegnan — ' + workflow;
+      document.getElementById('bc-app').textContent = app;
+      document.getElementById('bc-module').textContent = module;
+      document.getElementById('bc-wf').textContent = workflow;
+      
+      let logoSrc = '';
+      const appLower = app.toLowerCase();
+      if (appLower.includes('crm')) {
+        logoSrc = 'Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg';
+      } else if (appLower.includes('books')) {
+        logoSrc = 'Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/books.svg';
+      } else if (appLower.includes('forms')) {
+        logoSrc = 'Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/forms.svg';
+      } else if (appLower.includes('flow')) {
+        logoSrc = 'Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/flow.svg';
+      }
+
+      let badgeTopHTML = '';
+      if (logoSrc) {
+        badgeTopHTML = `<img src="${logoSrc}" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>`;
+      } else {
+        badgeTopHTML = `<svg class="icon-svg-clock" style="width:12px;height:12px;vertical-align:middle;margin-right:6px;display:inline-block;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+      }
+      badgeTopHTML += app + ' &middot; Planned';
+      document.getElementById('badge-top').innerHTML = badgeTopHTML;
+
+      document.getElementById('title-wf').textContent = workflow;
+      document.getElementById('desc-wf').innerHTML = 'The API reference for <strong>' + workflow + '</strong> is planned. Once the workflow specs are defined, the Swagger-style documentation will be added here instantly.';
+      
+      const svgClock = `<svg class="icon-svg-clock" style="width:12px;height:12px;vertical-align:middle;margin-right:6px;display:inline-block;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+      document.getElementById('badge-wf').innerHTML = svgClock + 'Coming Soon &middot; ' + workflow;
+    });
+  </script>
+</body>
+</html>
