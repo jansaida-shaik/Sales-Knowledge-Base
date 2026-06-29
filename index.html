@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Codegnan — Sales Knowledge Base</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="styles.css?v=4"/>
 </head>
 <body>
 
@@ -32,6 +32,8 @@
         </div>
       </div>
       <div class="app-grid">
+
+        <!-- 1. Zoho CRM -->
         <a class="app-card" href="apps/crm/index.html" style="text-decoration: none; color: inherit;">
           <div class="ac-em"><img src="assets/logos/zoho-crm.svg" alt="Zoho CRM" style="width:40px;height:40px;object-fit:contain;"></div>
           <div class="ac-name">Zoho CRM</div>
@@ -39,41 +41,7 @@
           <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
         </a>
 
-        <a class="app-card" href="apps/chatrace/index.html" style="text-decoration: none; color: inherit;">
-          <div class="ac-em"><img src="apps/chatrace/whatsapp-icon-logo-svgrepo-com.svg" alt="Chatrace" style="width:40px;height:40px;object-fit:contain;"></div>
-          <div class="ac-name">Chatrace</div>
-          <div class="ac-desc">WhatsApp conversations, templates, campaigns and student communication.</div>
-          <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
-        </a>
-
-        <a class="app-card" href="apps/tata-tele/index.html" style="text-decoration: none; color: inherit;">
-          <div class="ac-em"><img src="apps/tata-tele/650X650Smartflowp.png" alt="Tata Tele" style="width:40px;height:40px;object-fit:contain;"></div>
-          <div class="ac-name">Tata Tele</div>
-          <div class="ac-desc">Calling, recordings, agent management, reports and troubleshooting.</div>
-          <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
-        </a>
-
-        <a class="app-card" href="coming_soon.html?app=Admissions&module=Operations&workflow=Student%20Admissions%20Flow" style="text-decoration: none; color: inherit;">
-          <div class="ac-em"><img src="assets/logos/codegnan-square.png" alt="Admissions" style="width:50px;height:50px;object-fit:contain;"></div>
-          <div class="ac-name">Admissions</div>
-          <div class="ac-desc">Student admission process from inquiry to batch allocation.</div>
-          <div class="ac-badges"><span class="ac-tag ac-soon">Coming Soon</span></div>
-        </a>
-
-        <a class="app-card" href="coming_soon.html?app=Placements&module=Placements&workflow=Placement%20Tracking%20Flow" style="text-decoration: none; color: inherit;">
-          <div class="ac-em"><img src="assets/logos/codegnan-square.png" alt="Placements" style="width:50px;height:50px;object-fit:contain;"></div>
-          <div class="ac-name">Placements Portal</div>
-          <div class="ac-desc">Placement tracking, student status, interviews and reports.</div>
-          <div class="ac-badges"><span class="ac-tag ac-soon">Coming Soon</span></div>
-        </a>
-
-        <a class="app-card" href="apps/sops/referral-program.html" style="text-decoration: none; color: inherit;">
-          <div class="ac-em"><img src="assets/logos/codegnan-square.png" alt="SOPs" style="width:50px;height:50px;object-fit:contain;"></div>
-          <div class="ac-name">SOPs</div>
-          <div class="ac-desc">Daily procedures, escalation matrix, counselor and operations guidelines.</div>
-          <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
-        </a>
-
+        <!-- 2. Zoho Books -->
         <a class="app-card" href="coming_soon.html?app=Zoho%20Books&module=Finance&workflow=Invoicing%20&%20Expenses" style="text-decoration: none; color: inherit;">
           <div class="ac-em"><img src="assets/logos/zoho-books.svg" alt="Zoho Books" style="width:40px;height:40px;object-fit:contain;"></div>
           <div class="ac-name">Zoho Books</div>
@@ -81,17 +49,59 @@
           <div class="ac-badges"><span class="ac-tag ac-soon">Coming Soon</span></div>
         </a>
 
+        <!-- 3. Zoho Mail -->
         <a class="app-card" href="coming_soon.html?app=Zoho%20Mail&module=Communications&workflow=Unified%20Mail%20Flow" style="text-decoration: none; color: inherit;">
           <div class="ac-em"><img src="assets/logos/zoho-mail.svg" alt="Zoho Mail" style="width:40px;height:40px;object-fit:contain;"></div>
           <div class="ac-name">Zoho Mail</div>
           <div class="ac-desc">Email communication, collaboration and unified messaging.</div>
           <div class="ac-badges"><span class="ac-tag ac-soon">Coming Soon</span></div>
         </a>
+
+        <!-- 4. Chatrace -->
+        <a class="app-card" href="apps/chatrace/index.html" style="text-decoration: none; color: inherit;">
+          <div class="ac-em"><img src="apps/chatrace/whatsapp-icon-logo-svgrepo-com.svg" alt="Chatrace" style="width:40px;height:40px;object-fit:contain;"></div>
+          <div class="ac-name">Chatrace</div>
+          <div class="ac-desc">WhatsApp conversations, templates, campaigns and student communication.</div>
+          <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
+        </a>
+
+        <!-- 5. Tata Tele -->
+        <a class="app-card" href="apps/tata-tele/index.html" style="text-decoration: none; color: inherit;">
+          <div class="ac-em"><img src="apps/tata-tele/650X650Smartflowp.png" alt="Tata Tele" style="width:40px;height:40px;object-fit:contain;"></div>
+          <div class="ac-name">Tata Tele</div>
+          <div class="ac-desc">Calling, recordings, agent management, reports and troubleshooting.</div>
+          <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
+        </a>
+
+        <!-- 6. Admissions -->
+        <a class="app-card" href="coming_soon.html?app=Admissions&module=Operations&workflow=Student%20Admissions%20Flow" style="text-decoration: none; color: inherit;">
+          <div class="ac-em"><img src="assets/logos/codegnan-square.png" alt="Admissions" style="width:50px;height:50px;object-fit:contain;"></div>
+          <div class="ac-name">Admissions</div>
+          <div class="ac-desc">Student admission process from inquiry to batch allocation.</div>
+          <div class="ac-badges"><span class="ac-tag ac-soon">Coming Soon</span></div>
+        </a>
+
+        <!-- 7. Placements Portal -->
+        <a class="app-card" href="coming_soon.html?app=Placements&module=Placements&workflow=Placement%20Tracking%20Flow" style="text-decoration: none; color: inherit;">
+          <div class="ac-em"><img src="assets/logos/codegnan-square.png" alt="Placements" style="width:50px;height:50px;object-fit:contain;"></div>
+          <div class="ac-name">Placements Portal</div>
+          <div class="ac-desc">Placement tracking, student status, interviews and reports.</div>
+          <div class="ac-badges"><span class="ac-tag ac-soon">Coming Soon</span></div>
+        </a>
+
+        <!-- 8. SOPs -->
+        <a class="app-card" href="apps/sops/referral-program.html" style="text-decoration: none; color: inherit;">
+          <div class="ac-em"><img src="assets/logos/codegnan-square.png" alt="SOPs" style="width:50px;height:50px;object-fit:contain;"></div>
+          <div class="ac-name">SOPs</div>
+          <div class="ac-desc">Daily procedures, escalation matrix, counselor and operations guidelines.</div>
+          <div class="ac-badges"><span class="ac-tag ac-done">Active</span></div>
+        </a>
+
       </div>
     </div>
   </div>
 
   <script>window.ROOT_PATH = "";</script>
-  <script src="sidebar.js?v=2"></script>
+  <script src="sidebar.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Walk-in Sheet Management SOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    /* Slab style card for compliance */
+    .compliance-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .compliance-matrix th {
+      background: var(--navy-mid);
+      color: #ffffff;
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+    }
+    .compliance-matrix td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+    }
+    .compliance-matrix tr:last-child td {
+      border-bottom: none;
+    }
+    .matrix-badge {
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 13.5px;
+      background: var(--blue-lt);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Sidebar Container -->
+  <nav id="sidebar-container"></nav>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="article-content">
+      <div class="article-header">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="../../assets/logos/codegnan-square.png" alt="Codegnan" style="width: 32px; height: 32px; object-fit: contain;">
+          <h1 class="article-title" style="margin: 0; font-size: 26px;">Walk-in Sheet Management SOP</h1>
+        </div>
+        <p class="article-desc">Standard Operating Procedure for ensuring complete data integrity, eliminating lead manipulation, enforcing fair counsellor allocation, and regulating cross-branch enrollments.</p>
+      </div>
+
+      <!-- Critical Mandate Alert -->
+      <div class="section" style="margin-bottom: 32px;">
+        <div style="background: rgba(239, 68, 68, 0.05); border-left: 4px solid #ef4444; padding: 16px; border-radius: 8px; color: #b91c1c; font-size: 14px; font-weight: 700;">
+          🚨 CRITICAL MANDATE: NO EDITS ALLOWED AFTER ENTRY • ROUND ROBIN PROCESS ONLY
+        </div>
+      </div>
+
+      <!-- Section 1: Overview -->
+      <div class="section">
+        <div class="overview-hero">
+          <p style="color: var(--navy-mid); font-size: 14.5px; line-height: 1.8; margin-bottom: 0;">
+            <strong>Standard operating procedure (SOP) version v1.2</strong> establishes controlled guidelines for logging walks-ins, allocating leads fairly, and processing cross-branch campus enrollments. Enforcing these procedures is mandatory for all front office and counselling personnel.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border);">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">SOP ID & Version</div>
+              <div style="font-size: 13.5px; color: var(--navy); font-weight: 600; margin-top: 4px;">CG-SOP-WM-1.2</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">Effective Date</div>
+              <div style="font-size: 13.5px; color: var(--navy); font-weight: 600; margin-top: 4px;">Immediate</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--slate); font-weight: 600; letter-spacing: 0.5px;">Approved By</div>
+              <div style="font-size: 13.5px; color: var(--navy); font-weight: 600; margin-top: 4px;">Codegnan Management</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Purpose -->
+      <div class="section">
+        <h2 class="section-title">1. Purpose & Scope</h2>
+        <div class="callout-box" style="border-left-color: var(--blue-mid);">
+          <strong>🎯 Core Objectives:</strong>
+          <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--navy-mid);">
+            To ensure complete data integrity, eliminate lead manipulation, enforce fair client allocation among counseling staff, and establish controlled handling for cross-branch student enrollments.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 3: Access, Edit & Escalation Protocol -->
+      <div class="section">
+        <h2 class="section-title">2. Access, Edit & Escalation Protocol</h2>
+        <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 16px;">Strict authorization levels are established for walk-in sheets:</p>
+        
+        <div class="grid-2">
+          <div class="trouble-card">
+            <div class="trouble-card-title" style="color: #6b21a8;">🔒 Restricted Access</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              Walk-in Sheet access is strictly confined to the Front Desk Team only. Counsellors and other staff members are restricted from direct access.
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <div class="trouble-card-title" style="color: #c2410c;">🚫 Zero Modifications</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              Once a lead entry is logged, no changes, edits, or overrides are allowed by any individual under any circumstances.
+            </p>
+          </div>
+
+          <div class="trouble-card" style="grid-column: span 2;">
+            <div class="trouble-card-title" style="color: var(--blue-mid);">🛠️ Correction Protocol</div>
+            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
+              Any required data correction must strictly follow the official authorization chain: <strong>CEO → RSH → CRM Team only</strong>. The CRM team will execute updates solely after receiving formal, written management approval.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Front Desk & Allocation Rules -->
+      <div class="section">
+        <h2 class="section-title">3. Front Desk & Allocation Rules</h2>
+        <div class="callout-box" style="border-left-color: var(--amber);">
+          <strong>📋 Rules of Engagement:</strong>
+          <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8; font-size: 13.5px;">
+            <li><strong>Entry First:</strong> Every single walk-in must be logged into the sheet before a counsellor is officially assigned.</li>
+            <li><strong>Guidance & Direction:</strong> Walk-ins will be managed and assigned to counsellors solely by the Front Desk Team. Counsellors have no right to converse with clients at the front desk before the Walk-in Form is fully filled.</li>
+            <li><strong>Round Robin Mandatory:</strong> Counselor allocation must strictly follow the sequential Round Robin process. No skipping, picking, or self-allotment is permitted.</li>
+            <li><strong>Scanner Ban:</strong> Walk-in QR codes or links cannot be sent directly to clients via WhatsApp/text by Counsellors or Front Desk. This is a direct breach of SOP.</li>
+            <li><strong>Technical Issues:</strong> If a lead already exists in the system but scanning fails, inform the CRM Team immediately. Proceed only after explicit system resolution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 5: Cross-Enrollment Agreement -->
+      <div class="section">
+        <h2 class="section-title">4. Cross-Branch Enrollment Agreement</h2>
+        <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 20px;">Temporary exception clauses for processing multi-branch students:</p>
+
+        <div class="timeline" style="border-left-color: var(--blue-mid);">
+          <!-- Step 1 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">1</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Multi-Branch Payments</div>
+              <div class="timeline-body">
+                Enrollment payments for any Codegnan branch can be processed at any physical campus location.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">2</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Payment Declaration</div>
+              <div class="timeline-body">
+                The client must explicitly declare details to the Front Desk Team only, specifying the Counsellor's name and the campus where original counselling occurred.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">3</div>
+            <div class="timeline-content">
+              <div class="timeline-title">No Counsellor Mention at Walk-in</div>
+              <div class="timeline-body">
+                If a client scans and fills the form without declaring a primary counsellor:
+                <ul style="margin-top: 8px; margin-left: 20px; font-size: 12.5px; line-height: 1.6;">
+                  <li>The assignment goes strictly via Round Robin.</li>
+                  <li>The walk-in count credits to the current campus bucket.</li>
+                  <li>Enrollment credits go to the counselling counsellor of the current batch.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">4</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Counsellor Communication & Pre-Intimation</div>
+              <div class="timeline-body">
+                Counsellors bear full responsibility for end-to-end communication and formal closure of their self-generated enrollments processing at other branches.
+                <div style="margin-top: 10px; font-weight: 600; color: var(--navy);">Pre-Intimation Mandate:</div>
+                Counsellors must officially share the student's full name and walk-in details in the formal group prior to the client's arrival at the target branch, and directly coordinate with the target campus Front Desk member.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="timeline-step">
+            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">5</div>
+            <div class="timeline-content">
+              <div class="timeline-title">No Re-Fill Pressure</div>
+              <div class="timeline-body">
+                Staff must never force a client to fill out a walk-in form a second time if they have already formally declared their primary counsellor.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Compliance & Disciplinary Action -->
+      <div class="section">
+        <h2 class="section-title">5. Compliance & Disciplinary Actions</h2>
+        <p style="color: var(--slate); font-size: 13.5px; line-height: 1.6;">
+          Any direct or indirect violation of Access restrictions, Round Robin sequencing, Scanner sharing, or Cross-Enrollment protocols will be treated as an immediate Policy Breach and subject to strict disciplinary actions by Codegnan Management.
+        </p>
+
+        <div class="table-responsive"><table class="compliance-matrix">
+          <thead>
+            <tr>
+              <th style="width: 25%;">Escalation Level</th>
+              <th style="width: 35%;">Escalation Owner</th>
+              <th style="width: 40%;">Escalation Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="matrix-badge">Level 1</span></td>
+              <td><strong>CRM Team</strong></td>
+              <td>Ops / System Issues</td>
+            </tr>
+            <tr>
+              <td><span class="matrix-badge">Level 2</span></td>
+              <td><strong>Regional Sales Head (RSH)</strong></td>
+              <td>Process & Disciplinary Issues</td>
+            </tr>
+            <tr>
+              <td><span class="matrix-badge">Level 3</span></td>
+              <td><strong>Chief Executive Officer (CEO)</strong></td>
+              <td>Severe Policy Breaches</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- Section 7: Support -->
+      <div class="section">
+        <h2 class="section-title">Need Administrative Assistance?</h2>
+        
+        <!-- Privacy Warning -->
+        <div style="background: rgba(239, 68, 68, 0.05); border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 6px; color: #b91c1c; font-size: 13px; font-weight: 600; margin-bottom: 20px;">
+          ⚠️ STRICT INTERNAL PRIVACY POLICY: This directory is strictly for internal employee reference. Do not share any of these contact numbers or email addresses with students or individuals outside the organization.
+        </div>
+
+        <div class="trouble-card" style="border-left: 4px solid var(--purple);">
+          <h3 style="font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 14.5px;">📞 Workspace Support Directory</h3>
+          <p style="color: var(--navy-mid); line-height: 1.6; font-size: 13.5px;">
+            If you require entry corrections, report round-robin overrides, or need system clearance assistance, contact:
+          </p>
+          
+          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- General Admins -->
+              <div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Contact System Admins:</div>
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                    <div>
+                      <strong style="color: var(--navy); font-size: 13.5px;">Jan Saida Shaik</strong>
+                      <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Software Developer</span>
+                    </div>
+                    <div style="display: flex; gap: 16px; font-weight: 500;">
+                      <a href="mailto:jansaida@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">jansaida@codegnan.com</a>
+                      <a href="tel:+919705243061" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 9705243061</a>
+                    </div>
+                  </div>
+                  
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                    <div>
+                      <strong style="color: var(--navy); font-size: 13.5px;">Bhanu Satish</strong>
+                      <span style="color: var(--blue-mid); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px; background: var(--blue-lt); padding: 2px 6px; border-radius: 4px;">Zoho CRM Developer</span>
+                    </div>
+                    <div style="display: flex; gap: 16px; font-weight: 500;">
+                      <a href="mailto:satish@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">satish@codegnan.com</a>
+                      <a href="tel:+916302595327" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 6302595327</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Higher Management & Finance -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
+                <!-- Higher Management -->
+                <div>
+                  <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Higher Management Clearances:</div>
+                  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                    <div style="background: #ffffff; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="color: var(--navy); font-size: 13.5px;">Rama Krishna Vadranam</strong>
+                        <span style="color: #b45309; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: #fef3c7; padding: 2px 6px; border-radius: 4px;">Regional Head</span>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 12px;">
+                        <a href="mailto:ramakrishna@codegnan.in" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">ramakrishna@codegnan.in</a>
+                        <a href="tel:+918977542591" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 8977542591</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Finance Queries -->
+                <div>
+                  <div style="font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 12px;">Finance Queries & Escalations:</div>
+                  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                    <div style="background: #ffffff; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="color: var(--navy); font-size: 13.5px;">Jaya Sri Daram</strong>
+                        <span style="color: #047857; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; background: #d1fae5; padding: 2px 6px; border-radius: 4px;">Finance Head</span>
+                      </div>
+                      <div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 12px;">
+                        <a href="mailto:jayasri@codegnan.com" style="color: var(--blue); text-decoration: none; border-bottom: 1px dashed var(--blue);">jayasri@codegnan.com</a>
+                        <a href="tel:+919912005777" style="color: var(--navy); text-decoration: none; font-weight: 600;">+91 9912005777</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>window.ROOT_PATH = "../../";</script>
+  <script src="../../sidebar.js?v=4"></script>
+</body>
+</html>

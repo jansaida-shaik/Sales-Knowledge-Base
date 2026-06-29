@@ -13,13 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const isContactsSp = path.includes('/contacts/student-portal-sync.html');
   const isInvoicesSp = path.includes('/invoices/invoice-sync.html');
   const isComingSoon = path.includes('coming_soon.html');
-
   const appParam = getQueryParam('app');
   const isChatrace = path.includes('/apps/chatrace/');
   const isTataTele = path.includes('/apps/tata-tele/');
   const isSopsReferral = path.includes('/apps/sops/referral-program.html');
+  const isSopsWalkin = path.includes('/apps/sops/walk-in-sheet.html');
   const isSopsDaily = isComingSoon && appParam === 'SOPs';
-  const isSops = isSopsReferral || isSopsDaily;
+  const isSops = isSopsReferral || isSopsWalkin || isSopsDaily;
   const isAdmissions = isComingSoon && appParam === 'Admissions';
   const isPlacements = isComingSoon && appParam === 'Placements';
   const isBooks = isComingSoon && appParam === 'Zoho Books';
@@ -36,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const svgSops = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sb-icon-svg"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`;
   const svgBooks = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sb-icon-svg"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>`;
   const svgMail = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sb-icon-svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`;
-
   const svgOverview = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sb-subicon-svg"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="11" y2="17"></line></svg>`;
   const svgZap = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sb-subicon-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
   const svgKey = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sb-subicon-svg"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3"></path><path d="m14 8.6 2 2"></path></svg>`;
@@ -170,7 +169,58 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- ── CHATRACE ── -->
+      <!-- ── ZOHO BOOKS ── -->
+      <div class="app-group ${isBooks ? 'open' : ''}" id="ag-zoho-books">
+        <div class="app-header" onclick="toggleApp('ag-zoho-books')">
+          <div class="app-icon-wrapper">
+            <img src="${root}assets/logos/zoho-books.svg" style="width:14px;height:14px;object-fit:contain;" alt="Zoho Books"/>
+          </div>
+          <span class="app-name">Zoho Books</span>
+          <span class="app-arrow">
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </div>
+        <div class="app-children">
+          <div class="mod-group ${isBooks ? 'open' : ''}" id="mg-books-finance">
+            <div class="mod-hdr ${isBooks ? 'active' : ''}" onclick="toggleMod('mg-books-finance')">
+              <span class="sb-mod-label">${svgBooks}Finance</span>
+              <span class="mod-arrow">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </div>
+            <div class="mod-children">
+              <a href="${root}coming_soon.html?app=Zoho%20Books&module=Finance&workflow=Invoicing%20&%20Expenses" class="wf-item ${isBooks ? 'active' : ''}">Invoicing & Expenses</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ZOHO MAIL ── -->
+      <div class="app-group ${isMail ? 'open' : ''}" id="ag-zoho-mail">
+        <div class="app-header" onclick="toggleApp('ag-zoho-mail')">
+          <div class="app-icon-wrapper">
+            <img src="${root}assets/logos/zoho-mail.svg" style="width:14px;height:14px;object-fit:contain;" alt="Zoho Mail"/>
+          </div>
+          <span class="app-name">Zoho Mail</span>
+          <span class="app-arrow">
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </div>
+        <div class="app-children">
+          <div class="mod-group ${isMail ? 'open' : ''}" id="mg-mail-comms">
+            <div class="mod-hdr ${isMail ? 'active' : ''}" onclick="toggleMod('mg-mail-comms')">
+              <span class="sb-mod-label">${svgMail}Communications</span>
+              <span class="mod-arrow">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </div>
+            <div class="mod-children">
+              <a href="${root}coming_soon.html?app=Zoho%20Mail&module=Communications&workflow=Unified%20Mail%20Flow" class="wf-item ${isMail ? 'active' : ''}">Unified Mail Flow</a>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- ── CHATRACE ── -->
       <div class="app-group ${isChatrace ? 'open' : ''}" id="ag-chatrace">
         <div class="app-header" onclick="toggleApp('ag-chatrace')">
           <div class="app-icon-wrapper">
@@ -276,74 +326,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </span>
         </div>
-        <div class="app-children">
-          <div class="mod-group ${isSops ? 'open' : ''}" id="mg-sops-guide">
-            <div class="mod-hdr ${isSops ? 'active' : ''}" onclick="toggleMod('mg-sops-guide')">
-              <span class="sb-mod-label">${svgSops}Guidelines</span>
-              <span class="mod-arrow">
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </span>
-            </div>
-            <div class="mod-children">
-              <a href="${root}apps/sops/referral-program.html" class="wf-item ${isSopsReferral ? 'active' : ''}">Referral Program SOP</a>
-              <a href="${root}coming_soon.html?app=SOPs&module=Guidelines&workflow=Daily%20Operations%20SOP" class="wf-item ${isSopsDaily ? 'active' : ''}">Daily Operations SOP</a>
-            </div>
-          </div>
+        <div class="app-children" style="margin-left: 36px; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, 0.1);">
+          <a href="${root}apps/sops/referral-program.html" class="wf-item ${isSopsReferral ? 'active' : ''}">Referral Program SOP</a>
+          <a href="${root}apps/sops/walk-in-sheet.html" class="wf-item ${isSopsWalkin ? 'active' : ''}">Walk-in Sheet SOP</a>
+          <a href="${root}coming_soon.html?app=SOPs&module=SOPs&workflow=Daily%20Operations%20SOP" class="wf-item ${isSopsDaily ? 'active' : ''}">Daily Operations SOP</a>
         </div>
       </div>
 
-      <!-- ── ZOHO BOOKS ── -->
-      <div class="app-group ${isBooks ? 'open' : ''}" id="ag-zoho-books">
-        <div class="app-header" onclick="toggleApp('ag-zoho-books')">
-          <div class="app-icon-wrapper">
-            <img src="${root}assets/logos/zoho-books.svg" style="width:14px;height:14px;object-fit:contain;" alt="Zoho Books"/>
-          </div>
-          <span class="app-name">Zoho Books</span>
-          <span class="app-arrow">
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </span>
-        </div>
-        <div class="app-children">
-          <div class="mod-group ${isBooks ? 'open' : ''}" id="mg-books-finance">
-            <div class="mod-hdr ${isBooks ? 'active' : ''}" onclick="toggleMod('mg-books-finance')">
-              <span class="sb-mod-label">${svgBooks}Finance</span>
-              <span class="mod-arrow">
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </span>
-            </div>
-            <div class="mod-children">
-              <a href="${root}coming_soon.html?app=Zoho%20Books&module=Finance&workflow=Invoicing%20&%20Expenses" class="wf-item ${isBooks ? 'active' : ''}">Invoicing & Expenses</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── ZOHO MAIL ── -->
-      <div class="app-group ${isMail ? 'open' : ''}" id="ag-zoho-mail">
-        <div class="app-header" onclick="toggleApp('ag-zoho-mail')">
-          <div class="app-icon-wrapper">
-            <img src="${root}assets/logos/zoho-mail.svg" style="width:14px;height:14px;object-fit:contain;" alt="Zoho Mail"/>
-          </div>
-          <span class="app-name">Zoho Mail</span>
-          <span class="app-arrow">
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </span>
-        </div>
-        <div class="app-children">
-          <div class="mod-group ${isMail ? 'open' : ''}" id="mg-mail-comms">
-            <div class="mod-hdr ${isMail ? 'active' : ''}" onclick="toggleMod('mg-mail-comms')">
-              <span class="sb-mod-label">${svgMail}Communications</span>
-              <span class="mod-arrow">
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </span>
-            </div>
-            <div class="mod-children">
-              <a href="${root}coming_soon.html?app=Zoho%20Mail&module=Communications&workflow=Unified%20Mail%20Flow" class="wf-item ${isMail ? 'active' : ''}">Unified Mail Flow</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      
     </div>
   `;
 
@@ -388,12 +378,23 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="pg-sep">/</span>
           <span>SOPs</span>
           <span class="pg-sep">/</span>
-          <span>Guidelines</span>
-          <span class="pg-sep">/</span>
           <span>Referral Program</span>
         </div>
         <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
           <img src="${root}assets/logos/codegnan-square.png" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>SOPs &nbsp;·&nbsp; Referral Program
+        </div>
+      `;
+    } else if (isSopsWalkin) {
+      pgHdr.innerHTML = `
+        <div class="pg-bc">
+          <a class="bc-link" href="${root}index.html">Home</a>
+          <span class="pg-sep">/</span>
+          <span>SOPs</span>
+          <span class="pg-sep">/</span>
+          <span>Walk-in Sheet</span>
+        </div>
+        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
+          <img src="${root}assets/logos/codegnan-square.png" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>SOPs &nbsp;·&nbsp; Walk-in Sheet
         </div>
       `;
     } else if (isLeadsLa) {
@@ -581,7 +582,7 @@ function filterNav(query) {
     if (path.includes('/contacts/')) document.getElementById('mg-contacts')?.classList.add('open');
     if (path.includes('/invoices/')) document.getElementById('mg-invoices')?.classList.add('open');
     if (path.includes('/apps/tata-tele/')) document.getElementById('mg-tata-tele-ops')?.classList.add('open');
-    if (path.includes('/apps/sops/')) document.getElementById('mg-sops-guide')?.classList.add('open');
+    if (path.includes('/apps/sops/')) document.getElementById('ag-sops')?.classList.add('open');
     
     document.querySelectorAll('.wf-item').forEach(el => el.style.display = '');
     return;
