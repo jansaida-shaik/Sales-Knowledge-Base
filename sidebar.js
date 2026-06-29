@@ -179,18 +179,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </span>
         </div>
-        <div class="app-children">
-          <div class="mod-group ${isChatrace ? 'open' : ''}" id="mg-chatrace-wa">
-            <div class="mod-hdr ${isChatrace ? 'active' : ''}" onclick="toggleMod('mg-chatrace-wa')">
-              <span class="sb-mod-label">${svgChatrace}WhatsApp Chat</span>
-              <span class="mod-arrow">
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </span>
-            </div>
-            <div class="mod-children">
-              <a href="${root}apps/chatrace/index.html" class="wf-item ${isChatrace ? 'active' : ''}">Login Guide</a>
-            </div>
-          </div>
+        <div class="app-children" style="margin-left: 36px; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, 0.1);">
+          <a href="${root}apps/chatrace/index.html" class="wf-item ${isChatrace ? 'active' : ''}">How to Login</a>
         </div>
       </div>
 
@@ -367,12 +357,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="pg-sep">/</span>
           <span>Chatrace</span>
           <span class="pg-sep">/</span>
-          <span>WhatsApp Chat</span>
-          <span class="pg-sep">/</span>
-          <span>Login Guide</span>
+          <span>How to Login</span>
         </div>
         <div class="pg-badge nav-badge nb-post" style="font-size:11px;padding:4px 12px;border-radius:99px">
-          <img src="${root}apps/chatrace/whatsapp-icon-logo-svgrepo-com.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Chatrace &nbsp;·&nbsp; WhatsApp Chat
+          <img src="${root}apps/chatrace/whatsapp-icon-logo-svgrepo-com.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Chatrace &nbsp;·&nbsp; How to Login
         </div>
       `;
     } else if (isTataTele) {
