@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Helpers to determine active pages/paths in deep directory structures
   const isHome = path.endsWith('/index.html') && !path.includes('/apps/') || path.endsWith('/') && !path.includes('/apps/');
   const isCrmOverview = path.includes('/apps/crm/index.html') || path.endsWith('/apps/crm/');
-  const isLeadsLa = path.includes('/leads/lead-assignment.html');
   const isLeadsFax = path.includes('/leads/fax-triggers.html');
   const isContactsSp = path.includes('/contacts/student-portal-sync.html');
   const isInvoicesSp = path.includes('/invoices/invoice-sync.html');
@@ -72,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <!-- ── ZOHO CRM ── -->
-      <div class="app-group ${(isCrmOverview || isLeadsLa || isLeadsFax || isContactsSp || isInvoicesSp) ? 'open' : ''}" id="ag-crm">
+      <div class="app-group ${(isCrmOverview || isLeadsFax || isContactsSp || isInvoicesSp) ? 'open' : ''}" id="ag-crm">
         <div class="app-header" onclick="toggleApp('ag-crm')">
           <div class="app-icon-wrapper">
             <img src="${root}assets/logos/zoho-crm.svg" style="width:14px;height:14px;object-fit:contain;" alt="CRM"/>
@@ -85,28 +84,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="app-children">
           
           <!-- Leads module -->
-          <div class="mod-group ${(isLeadsLa || isLeadsFax) ? 'open' : ''}" id="mg-leads">
-            <div class="mod-hdr ${(isLeadsLa || isLeadsFax) ? 'active' : ''}" onclick="toggleMod('mg-leads')">
+          <div class="mod-group ${isLeadsFax ? 'open' : ''}" id="mg-leads">
+            <div class="mod-hdr ${isLeadsFax ? 'active' : ''}" onclick="toggleMod('mg-leads')">
               <span class="sb-mod-label">${svgLeads}Leads</span>
               <span class="mod-arrow">
                 <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </span>
             </div>
             <div class="mod-children">
-              <a href="${root}apps/crm/modules/leads/lead-assignment.html" class="wf-item ${isLeadsLa ? 'active' : ''}">
-                Lead Assignment
-              </a>
-              
-              ${isLeadsLa ? `
-              <div class="wf-sub-nav" id="sub-crm-leads-la" style="display: block;">
-                <button class="wf-sub-item active" onclick="scrollToSec('overview')">${svgOverview}Overview</button>
-                <button class="wf-sub-item" onclick="scrollToSec('conditions')">${svgZap}Conditions (8)</button>
-                <button class="wf-sub-item" onclick="scrollToSec('webhooks')">
-                  <span class="nav-badge nb-post" style="font-size: 8px; padding: 1px 4px; margin-right: 4px; line-height: 1;">POST</span> /api/chatrace/users
-                </button>
-              </div>
-              ` : ''}
-
               <!-- Fax Triggers link -->
               <a href="${root}apps/crm/modules/leads/fax-triggers.html" class="wf-item ${isLeadsFax ? 'active' : ''}">
                 Fax Field Triggers
@@ -397,21 +382,6 @@ document.addEventListener('DOMContentLoaded', () => {
           <img src="${root}assets/logos/codegnan-square.png" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>SOPs &nbsp;·&nbsp; Walk-in Sheet
         </div>
       `;
-    } else if (isLeadsLa) {
-      pgHdr.innerHTML = `
-        <div class="pg-bc">
-          <a class="bc-link" href="${root}index.html">Home</a>
-          <span class="pg-sep">/</span>
-          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
-          <span class="pg-sep">/</span>
-          <span>Leads</span>
-          <span class="pg-sep">/</span>
-          <span>Lead Assignment</span>
-        </div>
-        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
-          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Leads Module
-        </div>
-      `;
     } else if (isLeadsFax) {
       pgHdr.innerHTML = `
         <div class="pg-bc">
@@ -507,9 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Classify overview cards by HTTP method for color coding
   document.querySelectorAll('.overview-card').forEach(card => {
-    if (path.includes('lead-assignment.html')) {
-      card.classList.add('post-method');
-    } else if (path.includes('student-portal-sync.html')) {
+    if (path.includes('student-portal-sync.html')) {
       card.classList.add('post-method');
     } else if (path.includes('invoice-sync.html')) {
       card.classList.add('put-method');
@@ -517,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Set active scroll spy highlighting
-  initScrollSpy(isLeadsLa, isContactsSp, isInvoicesSp, isLeadsFax);
+  initScrollSpy(isContactsSp, isInvoicesSp, isLeadsFax);
 
   // Focus search input when pressing "/" key
   document.addEventListener('keydown', (e) => {
@@ -631,29 +599,9 @@ function filterNav(query) {
   });
 }
 
-function initScrollSpy(isLeadsLa, isContactsSp, isInvoicesSp, isLeadsFax) {
+function initScrollSpy(isContactsSp, isInvoicesSp, isLeadsFax) {
   window.addEventListener('scroll', () => {
-    if (isLeadsLa) {
-      const sections = ['overview', 'conditions', 'webhooks'];
-      let currentSection = '';
-      const scrollPos = window.scrollY || document.documentElement.scrollTop;
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop - 120;
-          if (scrollPos >= top) currentSection = section;
-        }
-      }
-      if (currentSection) {
-        document.querySelectorAll('#sub-crm-leads-la .wf-sub-item').forEach(item => {
-          const clickAttr = item.getAttribute('onclick');
-          if (clickAttr) {
-            const isTarget = clickAttr.includes("'" + currentSection + "'");
-            item.classList.toggle('active', isTarget);
-          }
-        });
-      }
-    } else if (isContactsSp) {
+    if (isContactsSp) {
       const sections = ['sp-overview', 'sp-webhooks-list'];
       let currentSection = '';
       const scrollPos = window.scrollY || document.documentElement.scrollTop;
