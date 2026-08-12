@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Helpers to determine active pages/paths in deep directory structures
   const isHome = path.endsWith('/index.html') && !path.includes('/apps/') || path.endsWith('/') && !path.includes('/apps/');
   const isCrmOverview = path.includes('/apps/crm/index.html') || path.endsWith('/apps/crm/');
-  const isLeadsFax = path.includes('/leads/fax-triggers.html');
+  const isCrmLogin = path.includes('/apps/crm/how-to-login.html');
   const isContactsSp = path.includes('/contacts/student-portal-sync.html');
   const isInvoicesSp = path.includes('/invoices/invoice-sync.html');
   const isComingSoon = path.includes('coming_soon.html');
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <!-- ── ZOHO CRM ── -->
-      <div class="app-group ${(isCrmOverview || isLeadsFax || isContactsSp || isInvoicesSp) ? 'open' : ''}" id="ag-crm">
+      <div class="app-group ${(isCrmOverview || isCrmLogin || isContactsSp || isInvoicesSp) ? 'open' : ''}" id="ag-crm">
         <div class="app-header" onclick="toggleApp('ag-crm')">
           <div class="app-icon-wrapper">
             <img src="${root}assets/logos/zoho-crm.svg" style="width:14px;height:14px;object-fit:contain;" alt="CRM"/>
@@ -82,28 +82,17 @@ document.addEventListener('DOMContentLoaded', () => {
           </span>
         </div>
         <div class="app-children">
+          <a href="${root}apps/crm/how-to-login.html" class="wf-item ${isCrmLogin ? 'active' : ''}">How to Login</a>
           
           <!-- Leads module -->
-          <div class="mod-group ${isLeadsFax ? 'open' : ''}" id="mg-leads">
-            <div class="mod-hdr ${isLeadsFax ? 'active' : ''}" onclick="toggleMod('mg-leads')">
+          <div class="mod-group" id="mg-leads">
+            <div class="mod-hdr" onclick="toggleMod('mg-leads')">
               <span class="sb-mod-label">${svgLeads}Leads</span>
               <span class="mod-arrow">
                 <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </span>
             </div>
             <div class="mod-children">
-              <!-- Fax Triggers link -->
-              <a href="${root}apps/crm/modules/leads/fax-triggers.html" class="wf-item ${isLeadsFax ? 'active' : ''}">
-                Fax Field Triggers
-              </a>
-              
-              ${isLeadsFax ? `
-              <div class="wf-sub-nav" id="sub-crm-leads-fax" style="display: block;">
-                <button class="wf-sub-item active" onclick="scrollToSec('fax-overview')">${svgOverview}Overview</button>
-                <button class="wf-sub-item" onclick="scrollToSec('fax-values')">${svgKey}Value Mappings</button>
-                <button class="wf-sub-item" onclick="scrollToSec('fax-workflows')">${svgGear}Actions &amp; Workflows</button>
-              </div>
-              ` : ''}
             </div>
           </div>
 
@@ -382,19 +371,17 @@ document.addEventListener('DOMContentLoaded', () => {
           <img src="${root}assets/logos/codegnan-square.png" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>SOPs &nbsp;·&nbsp; Walk-in Sheet
         </div>
       `;
-    } else if (isLeadsFax) {
+    } else if (isCrmLogin) {
       pgHdr.innerHTML = `
         <div class="pg-bc">
           <a class="bc-link" href="${root}index.html">Home</a>
           <span class="pg-sep">/</span>
           <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
           <span class="pg-sep">/</span>
-          <span>Leads</span>
-          <span class="pg-sep">/</span>
-          <span>Fax Triggers</span>
+          <span>How to Login</span>
         </div>
         <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
-          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Leads Module
+          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM
         </div>
       `;
     } else if (isContactsSp) {
@@ -485,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Set active scroll spy highlighting
-  initScrollSpy(isContactsSp, isInvoicesSp, isLeadsFax);
+  initScrollSpy(isContactsSp, isInvoicesSp);
 
   // Focus search input when pressing "/" key
   document.addEventListener('keydown', (e) => {
@@ -599,7 +586,7 @@ function filterNav(query) {
   });
 }
 
-function initScrollSpy(isContactsSp, isInvoicesSp, isLeadsFax) {
+function initScrollSpy(isContactsSp, isInvoicesSp) {
   window.addEventListener('scroll', () => {
     if (isContactsSp) {
       const sections = ['sp-overview', 'sp-webhooks-list'];
@@ -634,26 +621,6 @@ function initScrollSpy(isContactsSp, isInvoicesSp, isLeadsFax) {
       }
       if (currentSection) {
         document.querySelectorAll('#sub-crm-invoices-sp .wf-sub-item').forEach(item => {
-          const clickAttr = item.getAttribute('onclick');
-          if (clickAttr) {
-            const isTarget = clickAttr.includes("'" + currentSection + "'");
-            item.classList.toggle('active', isTarget);
-          }
-        });
-      }
-    } else if (isLeadsFax) {
-      const sections = ['fax-overview', 'fax-values', 'fax-workflows'];
-      let currentSection = '';
-      const scrollPos = window.scrollY || document.documentElement.scrollTop;
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop - 120;
-          if (scrollPos >= top) currentSection = section;
-        }
-      }
-      if (currentSection) {
-        document.querySelectorAll('#sub-crm-leads-fax .wf-sub-item').forEach(item => {
           const clickAttr = item.getAttribute('onclick');
           if (clickAttr) {
             const isTarget = clickAttr.includes("'" + currentSection + "'");

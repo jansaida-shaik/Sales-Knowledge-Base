@@ -18,7 +18,7 @@
     <div class="article-content">
       <div class="article-header">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-          <img src="../../Zoho Branding Kit/Product Icons - SVG/crm.svg" alt="Zoho CRM" style="width: 32px; height: 32px; object-fit: contain;">
+          <img src="../../Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" alt="Zoho CRM" style="width: 32px; height: 32px; object-fit: contain;">
           <h1 class="article-title" style="margin: 0; font-size: 26px;">Zoho CRM Modules</h1>
         </div>
         <p class="article-desc">Select a module below to view its active and planned integration workflows.</p>
@@ -38,10 +38,7 @@
           <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">Lead capture, assignment, and messaging alerts.</div>
           
           <div class="workflow-drawer" style="display: none; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; flex-direction: column; gap: 8px;" onclick="event.stopPropagation()">
-            <a href="modules/leads/fax-triggers.html" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
-              <span style="font-size: 12.5px; font-weight: 600; color: var(--navy-mid);">Fax Field Triggers</span>
-              <span class="status-badge sb-active" style="font-size: 8px; padding: 2px 6px;">Active</span>
-            </a>
+
             <a href="../../coming_soon.html?app=Zoho%20CRM&module=Leads&workflow=Lead%20Notification" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
               <span style="font-size: 12.5px; font-weight: 500; color: var(--navy-mid);">Lead Notification</span>
               <span class="ac-tag ac-soon" style="font-size: 8px; padding: 2px 6px; border: 1px solid var(--border); background: #fff; color: var(--slate); border-radius: 99px; line-height: 1;">Soon</span>
@@ -68,25 +65,6 @@
           </div>
         </div>
 
-        <!-- Deals Module Card -->
-        <div class="module-card" id="card-deals" onclick="toggleModuleGridCard(this)">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-            <div class="mc-icon-wrapper mc-deals">
-              <svg viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-            </div>
-            <span class="mod-card-arrow" style="font-size: 11px; color: var(--slate-lt); transition: transform 0.2s; display: inline-block;">▶</span>
-          </div>
-          <div style="font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Deals Module</div>
-          <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">Sales pipeline automation and closed-won alerts.</div>
-          
-          <div class="workflow-drawer" style="display: none; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; flex-direction: column; gap: 8px;" onclick="event.stopPropagation()">
-            <a href="../../coming_soon.html?app=Zoho%20CRM&module=Deals&workflow=Deal%20Workflows" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
-              <span style="font-size: 12.5px; font-weight: 500; color: var(--navy-mid);">Deal Workflows</span>
-              <span class="ac-tag ac-soon" style="font-size: 8px; padding: 2px 6px; border: 1px solid var(--border); background: #fff; color: var(--slate); border-radius: 99px; line-height: 1;">Soon</span>
-            </a>
-          </div>
-        </div>
-
         <!-- Accounts Module Card -->
         <div class="module-card" id="card-accounts" onclick="toggleModuleGridCard(this)">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
@@ -102,25 +80,6 @@
             <a href="../../coming_soon.html?app=Zoho%20CRM&module=Accounts&workflow=Account%20Workflows" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
               <span style="font-size: 12.5px; font-weight: 500; color: var(--navy-mid);">Account Workflows</span>
               <span class="ac-tag ac-soon" style="font-size: 8px; padding: 2px 6px; border: 1px solid var(--border); background: #fff; color: var(--slate); border-radius: 99px; line-height: 1;">Soon</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Invoices Module Card -->
-        <div class="module-card" id="card-invoices" onclick="toggleModuleGridCard(this)">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-            <div class="mc-icon-wrapper mc-invoices">
-              <svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"></path><path d="M16 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg>
-            </div>
-            <span class="mod-card-arrow" style="font-size: 11px; color: var(--slate-lt); transition: transform 0.2s; display: inline-block;">▶</span>
-          </div>
-          <div style="font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Invoices Module</div>
-          <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">Synchronize payment due dates and remaining invoice balances to placements portal.</div>
-          
-          <div class="workflow-drawer" style="display: none; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; flex-direction: column; gap: 8px;" onclick="event.stopPropagation()">
-            <a href="modules/invoices/invoice-sync.html" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
-              <span style="font-size: 12.5px; font-weight: 600; color: var(--navy-mid);">Student Portal Invoice Sync</span>
-              <span class="status-badge sb-active" style="font-size: 8px; padding: 2px 6px;">Active</span>
             </a>
           </div>
         </div>
