@@ -4,9 +4,149 @@
   <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Codegnan — Zoho CRM Modules</title>
+  <title>Codegnan — Zoho CRM</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .crm-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      margin: 24px 56px 0;
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .crm-hero-inner {
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .crm-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .crm-hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .crm-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 540px;
+      line-height: 1.5;
+    }
+    .crm-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .crm-hero-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .crm-section {
+      padding: 36px 56px;
+      max-width: 1056px;
+    }
+    .crm-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--slate);
+      margin: 0 0 16px 0;
+    }
+    .crm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .crm-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .crm-card:hover {
+      border-color: var(--blue-mid);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+    .crm-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .crm-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+    .crm-card-desc {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.5;
+      margin: 0;
+      flex: 1;
+    }
+    .crm-card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-mid);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .crm-card-link:hover {
+      border-color: var(--blue-mid);
+      background: #fff;
+    }
+    .crm-badge-soon {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--slate);
+    }
+  </style>
 </head>
 <body>
 
@@ -15,111 +155,80 @@
 
   <!-- Main Content Container -->
   <div class="main">
-    <div class="article-content">
-      <div class="article-header">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-          <img src="../../Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" alt="Zoho CRM" style="width: 32px; height: 32px; object-fit: contain;">
-          <h1 class="article-title" style="margin: 0; font-size: 26px;">Zoho CRM Modules</h1>
+    <div class="crm-hero">
+      <div class="crm-hero-inner">
+        <div>
+          <div class="crm-hero-badge">
+            <img src="../../Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" alt="Zoho CRM" style="width: 14px; height: 14px; object-fit: contain;"/>
+            Zoho CRM
+          </div>
+          <h1>Zoho CRM Modules</h1>
+          <p>Explore lead management, student conversion workflows, and billing integrations for Codegnan's sales operations.</p>
         </div>
-        <p class="article-desc">Select a module below to view its active and planned integration workflows.</p>
+        <a href="how-to-login.html" class="crm-hero-btn">
+          How to Login →
+        </a>
       </div>
-      
-      <div class="app-grid" style="padding: 40px 56px; background: var(--bg);">
-        
-        <!-- Leads Module Card -->
-        <div class="module-card" id="card-leads" onclick="toggleModuleGridCard(this)">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+    </div>
+
+    <div class="crm-section">
+      <h2 class="crm-section-title">Core Modules</h2>
+      <div class="crm-grid">
+
+        <!-- Leads Module -->
+        <div class="crm-card">
+          <div class="crm-card-top">
             <div class="mc-icon-wrapper mc-leads">
               <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </div>
-            <span class="mod-card-arrow" style="font-size: 11px; color: var(--slate-lt); transition: transform 0.2s; display: inline-block;">▶</span>
+            <span class="crm-badge-soon">Planned</span>
           </div>
-          <div style="font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Leads Module</div>
-          <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">Lead capture, assignment, and messaging alerts.</div>
-          
-          <div class="workflow-drawer" style="display: none; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; flex-direction: column; gap: 8px;" onclick="event.stopPropagation()">
-
-            <a href="../../coming_soon.html?app=Zoho%20CRM&module=Leads&workflow=Lead%20Notification" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
-              <span style="font-size: 12.5px; font-weight: 500; color: var(--navy-mid);">Lead Notification</span>
-              <span class="ac-tag ac-soon" style="font-size: 8px; padding: 2px 6px; border: 1px solid var(--border); background: #fff; color: var(--slate); border-radius: 99px; line-height: 1;">Soon</span>
-            </a>
-          </div>
+          <h3 class="crm-card-title">Leads</h3>
+          <p class="crm-card-desc">Lead capture, counselor assignment, and automated messaging alerts.</p>
+          <a href="../../coming_soon.html?app=Zoho%20CRM&module=Leads&workflow=Lead%20Notification" class="crm-card-link">
+            <span>Lead Notification</span>
+            <span>→</span>
+          </a>
         </div>
 
-        <!-- Converted Leads Module Card -->
-        <div class="module-card" id="card-contacts" onclick="toggleModuleGridCard(this)">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <!-- Converted Leads -->
+        <div class="crm-card">
+          <div class="crm-card-top">
             <div class="mc-icon-wrapper mc-contacts">
               <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             </div>
-            <span class="mod-card-arrow" style="font-size: 11px; color: var(--slate-lt); transition: transform 0.2s; display: inline-block;">▶</span>
+            <span class="crm-badge-soon">Coming Soon</span>
           </div>
-          <div style="font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Converted Leads</div>
-          <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">Sync student placement profile details, batch ID and location to placements portal.</div>
-          
-          <div class="workflow-drawer" style="display: none; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; flex-direction: column; gap: 8px;" onclick="event.stopPropagation()">
-            <a href="modules/contacts/student-portal-sync.html" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
-              <span style="font-size: 12.5px; font-weight: 600; color: var(--navy-mid);">Student Portal Sync</span>
-              <span class="status-badge sb-active" style="font-size: 8px; padding: 2px 6px;">Active</span>
-            </a>
-          </div>
+          <h3 class="crm-card-title">Converted Leads</h3>
+          <p class="crm-card-desc">Manage converted student records, batch assignments, and enrollment handoffs.</p>
+          <a href="../../coming_soon.html?app=Zoho%20CRM&module=Converted%20Leads" class="crm-card-link">
+            <span>View Workflows</span>
+            <span>→</span>
+          </a>
         </div>
 
-        <!-- Accounts Module Card -->
-        <div class="module-card" id="card-accounts" onclick="toggleModuleGridCard(this)">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <!-- Invoices -->
+        <div class="crm-card">
+          <div class="crm-card-top">
             <div class="mc-icon-wrapper mc-accounts">
               <svg viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M8 10h.01"></path><path d="M16 10h.01"></path><path d="M8 14h.01"></path><path d="M16 14h.01"></path></svg>
             </div>
-            <span class="mod-card-arrow" style="font-size: 11px; color: var(--slate-lt); transition: transform 0.2s; display: inline-block;">▶</span>
+            <span class="crm-badge-soon">Coming Soon</span>
           </div>
-          <div style="font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Accounts Module</div>
-          <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">Billing setup, accounts integration, and sync rules.</div>
-          
-          <div class="workflow-drawer" style="display: none; border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; flex-direction: column; gap: 8px;" onclick="event.stopPropagation()">
-            <a href="../../coming_soon.html?app=Zoho%20CRM&module=Accounts&workflow=Account%20Workflows" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='var(--blue-mid)'; this.style.backgroundColor='#fff'" onmouseout="this.style.borderColor='var(--border)'; this.style.backgroundColor='var(--bg)'">
-              <span style="font-size: 12.5px; font-weight: 500; color: var(--navy-mid);">Account Workflows</span>
-              <span class="ac-tag ac-soon" style="font-size: 8px; padding: 2px 6px; border: 1px solid var(--border); background: #fff; color: var(--slate); border-radius: 99px; line-height: 1;">Soon</span>
-            </a>
-          </div>
+          <h3 class="crm-card-title">Invoices</h3>
+          <p class="crm-card-desc">Billing setup, fee tracking, and payment synchronization rules.</p>
+          <a href="../../coming_soon.html?app=Zoho%20CRM&module=Invoices" class="crm-card-link">
+            <span>View Workflows</span>
+            <span>→</span>
+          </a>
         </div>
 
       </div>
     </div>
   </div>
 
-  <script>window.ROOT_PATH = "../../";</script>
-  <script src="../../sidebar.js?v=4"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const leadsCard = document.getElementById('card-leads');
-      if (leadsCard) {
-        // Pre-open the Leads card drawer
-        toggleModuleGridCard(leadsCard);
-      }
-    });
-
-    function toggleModuleGridCard(card) {
-      const drawer = card.querySelector('.workflow-drawer');
-      const arrow = card.querySelector('.mod-card-arrow');
-      const isOpen = drawer.style.display === 'flex';
-
-      // Close all drawers
-      document.querySelectorAll('.module-card').forEach(c => {
-        c.querySelector('.workflow-drawer').style.display = 'none';
-        const a = c.querySelector('.mod-card-arrow');
-        if (a) a.style.transform = 'rotate(0deg)';
-        c.style.borderColor = 'var(--border)';
-        c.style.boxShadow = '0 1px 4px rgba(0,0,0,.06)';
-      });
-
-      if (!isOpen) {
-        drawer.style.display = 'flex';
-        if (arrow) arrow.style.transform = 'rotate(90deg)';
-        card.style.borderColor = 'var(--blue-mid)';
-        card.style.boxShadow = '0 4px 16px rgba(37,99,235,.1)';
-      }
-    }
-  </script>
+  <!-- Shared Sidebar JS -->
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
 </body>
 </html>

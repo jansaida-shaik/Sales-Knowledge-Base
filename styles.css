@@ -2478,3 +2478,279 @@
 .warning-box strong {
   color: var(--amber);
 }
+
+/* Desktop Sidebar Collapse */
+.desktop-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  margin-right: 12px;
+  font-size: 16px;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s;
+}
+.desktop-toggle-btn:hover {
+  background: var(--bg);
+  border-color: var(--blue-mid);
+}
+@media (max-width: 900px) {
+  .desktop-toggle-btn {
+    display: none;
+  }
+}
+body.sb-collapsed .sidebar {
+  width: 76px;
+  overflow: visible;
+}
+body.sb-collapsed .sb-nav {
+  overflow: visible;
+}
+body.sb-collapsed .main {
+  margin-left: 76px;
+}
+body.sb-collapsed .sb-top {
+  padding: 18px 0 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body.sb-collapsed .sb-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+body.sb-collapsed .sb-logo img:not(.sb-logo-square) {
+  display: none !important;
+}
+body.sb-collapsed .sb-logo .sb-logo-square {
+  display: block !important;
+  margin: 0 auto;
+}
+body.sb-collapsed .pg-hdr {
+  left: 76px !important;
+  transition: left 0.2s ease;
+}
+body.sb-collapsed .sb-logo-sub,
+body.sb-collapsed .sb-search,
+body.sb-collapsed .nav-group-label,
+body.sb-collapsed .app-chevron,
+body.sb-collapsed .app-arrow {
+  display: none !important;
+}
+body.sb-collapsed .nav-link {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  margin: 6px auto !important;
+  border-radius: 10px !important;
+  border-left: none !important;
+  font-size: 0 !important;
+  gap: 0 !important;
+}
+body.sb-collapsed .nav-link svg {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+}
+body.sb-collapsed .app-group {
+  position: relative;
+}
+body.sb-collapsed .app-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  margin: 6px auto !important;
+  border-radius: 10px !important;
+  gap: 0 !important;
+}
+body.sb-collapsed .app-name {
+  display: none !important;
+}
+body.sb-collapsed .app-children {
+  display: none !important;
+}
+body.sb-collapsed .nav-link,
+body.sb-collapsed .app-header {
+  position: relative;
+}
+body.sb-collapsed .nav-link:hover::after,
+body.sb-collapsed .app-header:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  z-index: 300;
+}
+body.sb-collapsed .app-icon-wrapper {
+  margin-right: 0;
+}
+
+/* Sidebar Edge Round Toggle */
+body.sb-no-transition .sidebar,
+body.sb-no-transition .main,
+body.sb-no-transition .pg-hdr,
+body.sb-no-transition .sidebar-edge-toggle {
+  transition: none !important;
+}
+.sidebar, .main {
+  transition: width 0.2s ease, margin-left 0.2s ease;
+}
+.sidebar-edge-toggle {
+  position: fixed;
+  top: 28px;
+  left: var(--sidebar-w);
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #dde3ec;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 250;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  transition: left 0.2s ease, transform 0.2s ease, background 0.15s, border-color 0.15s;
+  padding: 0;
+}
+.sidebar-edge-toggle:hover {
+  background: var(--bg);
+  border-color: var(--blue-mid);
+  color: var(--blue);
+}
+body.sb-collapsed .sidebar-edge-toggle {
+  left: 76px;
+  transform: translateX(-50%) rotate(180deg);
+}
+@media (max-width: 900px) {
+  .sidebar-edge-toggle {
+    display: none;
+  }
+}
+
+/* Hide nested app options in expanded sidebar */
+body:not(.sb-collapsed) .app-children {
+  display: none !important;
+}
+
+/* Hide app arrows and tighten expanded sidebar width */
+:root {
+  --sidebar-w: 220px;
+}
+.app-chevron,
+.app-arrow {
+  display: none !important;
+}
+
+/* Align Home item spacing with app items in expanded sidebar */
+body:not(.sb-collapsed) .nav-group {
+  margin-bottom: 2px;
+  padding-bottom: 0;
+}
+body:not(.sb-collapsed) .nav-link {
+  padding: 7px 14px;
+  gap: 12px;
+}
+body:not(.sb-collapsed) .app-header {
+  padding: 7px 14px;
+}
+
+/* Highlight active app-header just like Home (both expanded and collapsed) */
+.nav-link.active,
+.app-group.open .app-header {
+  background: #dbeafe !important;
+  color: var(--blue) !important;
+  border-radius: 8px;
+}
+body:not(.sb-collapsed) .app-group.open .app-header {
+  border-left: 3px solid var(--blue);
+}
+
+/* Clean borderless app icons matching Home icon style */
+.app-icon-wrapper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+}
+.app-icon-wrapper img {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Responsive overrides for mobile & tablet */
+@media (max-width: 900px) {
+  body.sb-collapsed .main {
+    margin-left: 0 !important;
+  }
+  body.sb-collapsed .pg-hdr {
+    left: 0 !important;
+  }
+  .home-hero,
+  .crm-hero {
+    margin: 16px 20px 0 !important;
+    padding: 24px 20px !important;
+  }
+  .app-grid,
+  .crm-section {
+    padding: 24px 20px !important;
+  }
+}
+
+/* Larger icons when sidebar is collapsed */
+body.sb-collapsed .sb-logo .sb-logo-square {
+  width: 40px !important;
+  height: 40px !important;
+}
+body.sb-collapsed .nav-link svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+body.sb-collapsed .app-icon-wrapper {
+  width: 24px !important;
+  height: 24px !important;
+}
+body.sb-collapsed .app-icon-wrapper img {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* Add vertical gaps between apps without changing highlight pill size */
+body:not(.sb-collapsed) .nav-group {
+  margin-bottom: 6px !important;
+}
+body:not(.sb-collapsed) .app-group {
+  margin-bottom: 6px !important;
+}

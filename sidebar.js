@@ -1,3 +1,12 @@
+if (localStorage.getItem('sb-collapsed') === 'true') {
+  document.body.classList.add('sb-no-transition', 'sb-collapsed');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.body.classList.remove('sb-no-transition');
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('sidebar-container');
   if (!container) return;
@@ -9,8 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const isHome = path.endsWith('/index.html') && !path.includes('/apps/') || path.endsWith('/') && !path.includes('/apps/');
   const isCrmOverview = path.includes('/apps/crm/index.html') || path.endsWith('/apps/crm/');
   const isCrmLogin = path.includes('/apps/crm/how-to-login.html');
-  const isContactsSp = path.includes('/contacts/student-portal-sync.html');
-  const isInvoicesSp = path.includes('/invoices/invoice-sync.html');
   const isComingSoon = path.includes('coming_soon.html');
   const appParam = getQueryParam('app');
   const isChatrace = path.includes('/apps/chatrace/');
@@ -46,10 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
   container.innerHTML = `
     <div class="sb-top">
       <div class="sb-logo">
-        <img src="${root}Logo%20Transparent.png" alt="Codegnan"/>
+        <img src="${root}Logo%20Transparent.png" alt="Codegnan" style="height: 36px; width: auto; object-fit: contain;"/>
+        <img class="sb-logo-square" src="${root}assets/logos/codegnan-square.png" alt="Codegnan" style="display: none; width: 34px; height: 34px; object-fit: contain; border-radius: 8px;"/>
         <span class="sb-logo-sub">Sales Knowledge Base</span>
       </div>
-      <div class="sb-version">v1.0  ·  Internal Knowledge Base</div>
     </div>
 
     <div class="sb-search">
@@ -66,12 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="nav-group">
         <div class="nav-group-label">Navigation</div>
         <a href="${root}index.html" class="nav-link ${isHome ? 'active' : ''}">
-          ${svgHome}Knowledge Base Home
+          ${svgHome}Home
         </a>
       </div>
 
       <!-- ── ZOHO CRM ── -->
-      <div class="app-group ${(isCrmOverview || isCrmLogin || isContactsSp || isInvoicesSp) ? 'open' : ''}" id="ag-crm">
+      <div class="app-group ${(isCrmOverview || isCrmLogin) ? 'open' : ''}" id="ag-crm">
         <div class="app-header" onclick="toggleApp('ag-crm')">
           <div class="app-icon-wrapper">
             <img src="${root}assets/logos/zoho-crm.svg" style="width:14px;height:14px;object-fit:contain;" alt="CRM"/>
@@ -97,46 +104,26 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <!-- Converted Leads module -->
-          <div class="mod-group ${isContactsSp ? 'open' : ''}" id="mg-contacts">
-            <div class="mod-hdr ${isContactsSp ? 'active' : ''}" onclick="toggleMod('mg-contacts')">
+          <div class="mod-group" id="mg-contacts">
+            <div class="mod-hdr" onclick="toggleMod('mg-contacts')">
               <span class="sb-mod-label">${svgContacts}Converted Leads</span>
               <span class="mod-arrow">
                 <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </span>
             </div>
             <div class="mod-children">
-              <a href="${root}apps/crm/modules/contacts/student-portal-sync.html" class="wf-item ${isContactsSp ? 'active' : ''}">
-                Student Portal Sync
-              </a>
-              
-              ${isContactsSp ? `
-              <div class="wf-sub-nav" id="sub-crm-contacts-sp" style="display: block;">
-                <button class="wf-sub-item active" onclick="scrollToSec('sp-overview')">${svgOverview}Overview</button>
-                <button class="wf-sub-item" onclick="scrollToSec('sp-webhooks-list')">${svgPlug}Webhooks (5)</button>
-              </div>
-              ` : ''}
             </div>
           </div>
 
           <!-- Invoices module -->
-          <div class="mod-group ${isInvoicesSp ? 'open' : ''}" id="mg-invoices">
-            <div class="mod-hdr ${isInvoicesSp ? 'active' : ''}" onclick="toggleMod('mg-invoices')">
+          <div class="mod-group" id="mg-invoices">
+            <div class="mod-hdr" onclick="toggleMod('mg-invoices')">
               <span class="sb-mod-label">${svgInvoices}Invoices</span>
               <span class="mod-arrow">
                 <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </span>
             </div>
             <div class="mod-children">
-              <a href="${root}apps/crm/modules/invoices/invoice-sync.html" class="wf-item ${isInvoicesSp ? 'active' : ''}">
-                Invoice Sync
-              </a>
-              
-              ${isInvoicesSp ? `
-              <div class="wf-sub-nav" id="sub-crm-invoices-sp" style="display: block;">
-                <button class="wf-sub-item active" onclick="scrollToSec('inv-overview')">${svgOverview}Overview</button>
-                <button class="wf-sub-item" onclick="scrollToSec('inv-webhooks-list')">${svgPlug}Webhooks (1)</button>
-              </div>
-              ` : ''}
             </div>
           </div>
 
@@ -384,40 +371,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM
         </div>
       `;
-    } else if (isContactsSp) {
-      pgHdr.innerHTML = `
-        <div class="pg-bc">
-          <a class="bc-link" href="${root}index.html">Home</a>
-          <span class="pg-sep">/</span>
-          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
-          <span class="pg-sep">/</span>
-          <span>Contacts</span>
-          <span class="pg-sep">/</span>
-          <span>Student Portal Sync</span>
-        </div>
-        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
-          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Contacts Module
-        </div>
-      `;
-    } else if (isInvoicesSp) {
-      pgHdr.innerHTML = `
-        <div class="pg-bc">
-          <a class="bc-link" href="${root}index.html">Home</a>
-          <span class="pg-sep">/</span>
-          <a class="bc-link" href="${root}apps/crm/index.html">Zoho CRM</a>
-          <span class="pg-sep">/</span>
-          <span>Invoices</span>
-          <span class="pg-sep">/</span>
-          <span>Invoice Sync</span>
-        </div>
-        <div class="pg-badge nav-badge nb-done" style="font-size:11px;padding:4px 12px;border-radius:99px">
-          <img src="${root}Zoho%20Branding%20Kit/Product%20Icons%20-%20SVG/crm.svg" style="width:12px;height:12px;object-fit:contain;margin-right:6px;vertical-align:middle;" alt=""/>Zoho CRM &nbsp;·&nbsp; Invoices Module
-        </div>
-      `;
     } else {
       pgHdr.innerHTML = `
         <div class="pg-bc">
-          <span style="font-weight: 700; color: var(--navy); font-size: 13px;">Codegnan Sales Knowledge Base</span>
+          <span style="font-weight: 700; color: var(--navy); font-size: 13px;">Home</span>
         </div>
       `;
     }
@@ -435,6 +392,26 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleBtn.setAttribute('onclick', 'window.toggleMobileSidebar()');
     toggleBtn.innerHTML = '☰';
     pgHdr.insertBefore(toggleBtn, pgHdr.firstChild);
+  }
+
+  // Set tooltips for collapsed sidebar items
+  document.querySelectorAll('.nav-link').forEach(el => {
+    el.setAttribute('data-tooltip', el.textContent.trim());
+  });
+  document.querySelectorAll('.app-header').forEach(el => {
+    const nameEl = el.querySelector('.app-name');
+    if (nameEl) el.setAttribute('data-tooltip', nameEl.textContent.trim());
+  });
+
+  // Create desktop edge toggle button on the sidebar border line
+  if (!document.querySelector('.sidebar-edge-toggle')) {
+    const edgeBtn = document.createElement('button');
+    edgeBtn.className = 'sidebar-edge-toggle';
+    edgeBtn.setAttribute('aria-label', 'Toggle Sidebar');
+    edgeBtn.setAttribute('title', 'Toggle Sidebar');
+    edgeBtn.setAttribute('onclick', 'window.toggleDesktopSidebar()');
+    edgeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+    document.body.appendChild(edgeBtn);
   }
 
   // Create Overlay dynamically
@@ -462,17 +439,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Classify overview cards by HTTP method for color coding
-  document.querySelectorAll('.overview-card').forEach(card => {
-    if (path.includes('student-portal-sync.html')) {
-      card.classList.add('post-method');
-    } else if (path.includes('invoice-sync.html')) {
-      card.classList.add('put-method');
-    }
-  });
-
   // Set active scroll spy highlighting
-  initScrollSpy(isContactsSp, isInvoicesSp);
+  initScrollSpy(false, false);
 
   // Focus search input when pressing "/" key
   document.addEventListener('keydown', (e) => {
@@ -494,8 +462,20 @@ function getQueryParam(name) {
 }
 
 function toggleApp(id) {
-  const g = document.getElementById(id);
-  if (g) g.classList.toggle('open');
+  const root = window.ROOT_PATH || '';
+  const appUrls = {
+    'ag-crm': `${root}apps/crm/index.html`,
+    'ag-zoho-books': `${root}coming_soon.html?app=Zoho%20Books`,
+    'ag-zoho-mail': `${root}coming_soon.html?app=Zoho%20Mail`,
+    'ag-chatrace': `${root}apps/chatrace/index.html`,
+    'ag-tata-tele': `${root}apps/tata-tele/index.html`,
+    'ag-admissions': `${root}coming_soon.html?app=Admissions`,
+    'ag-placements': `${root}coming_soon.html?app=Placements`,
+    'ag-sops': `${root}apps/sops/referral-program.html`
+  };
+  if (appUrls[id]) {
+    window.location.href = appUrls[id];
+  }
 }
 
 function toggleMod(id) {
@@ -643,3 +623,8 @@ function scrollToSec(id) {
     window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
   }
 }
+
+window.toggleDesktopSidebar = function() {
+  document.body.classList.toggle('sb-collapsed');
+  localStorage.setItem('sb-collapsed', document.body.classList.contains('sb-collapsed'));
+};
