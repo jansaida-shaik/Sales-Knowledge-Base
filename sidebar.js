@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const isSops = isSopsReferral || isSopsWalkin || isSopsDaily;
   const isAdmissions = isComingSoon && appParam === 'Admissions';
   const isPlacements = isComingSoon && appParam === 'Placements';
+  const isTestimonials = path.includes('/apps/testimonials/') || (isComingSoon && appParam === 'Testimonials');
   const isBooks = isComingSoon && appParam === 'Zoho Books';
   const isMail = isComingSoon && appParam === 'Zoho Mail';
 
@@ -294,7 +295,16 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      
+      <!-- ── TESTIMONIALS ── -->
+      <div class="app-group ${isTestimonials ? 'open' : ''}" id="ag-testimonials">
+        <div class="app-header" onclick="toggleApp('ag-testimonials')">
+          <div class="app-icon-wrapper">
+            <img src="${root}assets/logos/codegnan-square.png" style="width:16px;height:16px;object-fit:contain;" alt="Testimonials"/>
+          </div>
+          <span class="app-name">Testimonials</span>
+        </div>
+      </div>
+
     </div>
   `;
 
@@ -471,7 +481,8 @@ function toggleApp(id) {
     'ag-tata-tele': `${root}apps/tata-tele/index.html`,
     'ag-admissions': `${root}coming_soon.html?app=Admissions`,
     'ag-placements': `${root}coming_soon.html?app=Placements`,
-    'ag-sops': `${root}apps/sops/referral-program.html`
+    'ag-sops': `${root}apps/sops/index.html`,
+    'ag-testimonials': `${root}apps/testimonials/index.html`
   };
   if (appUrls[id]) {
     window.location.href = appUrls[id];

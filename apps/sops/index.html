@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Sales SOPs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .sops-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      margin: 24px 56px 0;
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .sops-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .sops-hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sops-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .sops-section {
+      padding: 36px 56px;
+      max-width: 1056px;
+    }
+    .sops-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--slate);
+      margin: 0 0 16px 0;
+    }
+    .sops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .sops-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .sops-card:hover {
+      border-color: var(--blue-mid);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+    .sops-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sops-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+    .sops-card-desc {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.5;
+      margin: 0;
+      flex: 1;
+    }
+    .sops-card-footer {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 900px) {
+      .sops-hero {
+        margin: 16px 20px 0 !important;
+        padding: 24px 20px !important;
+      }
+      .sops-section {
+        padding: 24px 20px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Sidebar Container -->
+  <nav id="sidebar-container"></nav>
+
+  <!-- Main Content Container -->
+  <div class="main">
+    <div class="sops-hero">
+      <div class="sops-hero-badge">
+        <img src="../../assets/logos/codegnan-square.png" alt="SOPs" style="width: 14px; height: 14px; object-fit: contain;"/>
+        Standard Operating Procedures
+      </div>
+      <h1>Sales &amp; Operations SOPs</h1>
+      <p>Standardized guidelines, verification checkpoints, and daily operating procedures for Codegnan's sales and counselling teams.</p>
+    </div>
+
+    <div class="sops-section">
+      <h2 class="sops-section-title">All SOPs</h2>
+      <div class="sops-grid">
+
+        <!-- Referral Program SOP -->
+        <a href="referral-program.html" class="sops-card">
+          <div class="sops-card-top">
+            <img src="../../assets/logos/codegnan-square.png" alt="SOP" style="width: 34px; height: 34px; object-fit: contain; border-radius: 8px;"/>
+            <span class="ac-tag ac-done">Active</span>
+          </div>
+          <h3 class="sops-card-title">Sales Referral Program SOP</h3>
+          <p class="sops-card-desc">Referral incentives, source tagging compliance, and payout clearance rules.</p>
+          <div class="sops-card-footer">
+            <span>Open SOP</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Walk-in Sheet Management SOP -->
+        <a href="walk-in-sheet.html" class="sops-card">
+          <div class="sops-card-top">
+            <img src="../../assets/logos/codegnan-square.png" alt="SOP" style="width: 34px; height: 34px; object-fit: contain; border-radius: 8px;"/>
+            <span class="ac-tag ac-done">Active</span>
+          </div>
+          <h3 class="sops-card-title">Walk-in Sheet Management SOP</h3>
+          <p class="sops-card-desc">Walk-in logging, round-robin counsellor allocation, and cross-branch enrollment rules.</p>
+          <div class="sops-card-footer">
+            <span>Open SOP</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Daily Operations SOP -->
+        <a href="../../coming_soon.html?app=SOPs&module=SOPs&workflow=Daily%20Operations%20SOP" class="sops-card">
+          <div class="sops-card-top">
+            <img src="../../assets/logos/codegnan-square.png" alt="SOP" style="width: 34px; height: 34px; object-fit: contain; border-radius: 8px;"/>
+            <span class="ac-tag ac-soon">Coming Soon</span>
+          </div>
+          <h3 class="sops-card-title">Daily Operations SOP</h3>
+          <p class="sops-card-desc">Daily checklists, escalation matrix, and counselor reporting guidelines.</p>
+          <div class="sops-card-footer">
+            <span>View Status</span>
+            <span>→</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Sidebar JS -->
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>
