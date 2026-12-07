@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const isSops = isSopsReferral || isSopsWalkin || isSopsDaily;
   const isAdmissions = isComingSoon && appParam === 'Admissions';
   const isPlacements = isComingSoon && appParam === 'Placements';
-  const isTestimonials = path.includes('/apps/testimonials/') || (isComingSoon && appParam === 'Testimonials');
+  const isCounsellorDesk = path.includes('/apps/counsellor-desk/');
   const isBooks = isComingSoon && appParam === 'Zoho Books';
   const isMail = isComingSoon && appParam === 'Zoho Mail';
 
@@ -295,13 +295,13 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- ── TESTIMONIALS ── -->
-      <div class="app-group ${isTestimonials ? 'open' : ''}" id="ag-testimonials">
-        <div class="app-header" onclick="toggleApp('ag-testimonials')">
+      <!-- ── COUNSELLOR DESK ── -->
+      <div class="app-group ${isCounsellorDesk ? 'open' : ''}" id="ag-counsellor-desk">
+        <div class="app-header" onclick="toggleApp('ag-counsellor-desk')">
           <div class="app-icon-wrapper">
-            <img src="${root}assets/logos/codegnan-square.png" style="width:16px;height:16px;object-fit:contain;" alt="Testimonials"/>
+            <img src="${root}assets/logos/codegnan-square.png" style="width:16px;height:16px;object-fit:contain;" alt="Counsellor Desk"/>
           </div>
-          <span class="app-name">Testimonials</span>
+          <span class="app-name">Counsellor Desk</span>
         </div>
       </div>
 
@@ -482,7 +482,7 @@ function toggleApp(id) {
     'ag-admissions': `${root}coming_soon.html?app=Admissions`,
     'ag-placements': `${root}coming_soon.html?app=Placements`,
     'ag-sops': `${root}apps/sops/index.html`,
-    'ag-testimonials': `${root}apps/testimonials/index.html`
+    'ag-counsellor-desk': `${root}apps/counsellor-desk/index.html`
   };
   if (appUrls[id]) {
     window.location.href = appUrls[id];

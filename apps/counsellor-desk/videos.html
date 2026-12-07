@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Demo Videos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .cd-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      margin: 24px 56px 0;
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cd-hero h1 { margin: 0 0 8px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .cd-hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); max-width: 560px; line-height: 1.5; }
+    .cd-back-btn {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--navy);
+      padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    }
+    .cd-section { padding: 28px 56px 8px; max-width: 1200px; }
+    .cd-section:last-child { padding-bottom: 48px; }
+    .cd-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--slate); margin: 0 0 16px 0; }
+    .cd-subtopic-title { font-size: 13px; font-weight: 700; color: var(--navy); margin: 20px 0 12px 0; }
+    .cd-subtopic-title:first-of-type { margin-top: 0; }
+    .cd-tabs { display: flex; flex-wrap: wrap; gap: 10px; padding: 24px 56px 0; max-width: 1200px; }
+    .cd-tab {
+      padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border); background: #fff;
+      color: var(--navy); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .cd-tab:hover { border-color: var(--blue-mid); }
+    .cd-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .cd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .cd-video-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .cd-video-card:hover { border-color: var(--blue-mid); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); transform: translateY(-2px); }
+    .cd-video-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #0f172a; }
+    .cd-video-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cd-video-overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.2);
+      display: flex; align-items: center; justify-content: center; transition: background 0.15s;
+    }
+    .cd-video-card:hover .cd-video-overlay { background: rgba(15, 23, 42, 0.4); }
+    .cd-play-pill {
+      background: rgba(255, 255, 255, 0.95); color: var(--navy); width: 48px; height: 48px;
+      border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.15s;
+    }
+    .cd-video-card:hover .cd-play-pill { transform: scale(1.08); }
+    .cd-video-body { padding: 14px 16px; }
+    .cd-card-title { font-size: 14.5px; font-weight: 700; color: var(--navy); margin: 0 0 2px 0; }
+    .cd-card-meta { font-size: 12px; color: var(--slate); margin: 0; }
+    /* In-App Video Modal */
+    .vid-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 500; padding: 24px; align-items: center; justify-content: center;
+    }
+    .vid-modal.open { display: flex; }
+    .vid-modal-box {
+      background: #0f172a; width: 100%; max-width: 1000px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .vid-modal-hdr {
+      padding: 14px 20px; background: #0f172a; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .vid-modal-frame-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+    .vid-modal-frame-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 900px) {
+      .cd-hero { margin: 16px 20px 0 !important; padding: 24px 20px !important; }
+      .cd-section { padding: 24px 20px 8px !important; }
+      .vid-modal { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="sidebar-container"></nav>
+  <div class="main">
+    <div class="cd-hero">
+      <div>
+        <h1>Demo Videos</h1>
+        <p>Click any video to play it directly inside the portal.</p>
+      </div>
+      <a href="index.html" class="cd-back-btn">← Counsellor Desk</a>
+    </div>
+
+    <!-- Course Filter Tabs -->
+    <div class="cd-tabs">
+      <button class="cd-tab active" onclick="filterCourse('all', this)">All Courses</button>
+      <button class="cd-tab" onclick="filterCourse('jfs', this)">Java Full Stack (5)</button>
+      <button class="cd-tab" onclick="filterCourse('pfs', this)">Python Full Stack (6)</button>
+      <button class="cd-tab" onclick="filterCourse('edge', this)">Edge (5)</button>
+    </div>
+
+    <!-- AI Powered Java Full Stack -->
+    <div class="cd-section" data-course="jfs">
+      <h2 class="cd-section-title">AI Powered Java Full Stack</h2>
+      <div class="cd-grid">
+        <div class="cd-video-card" onclick="openVideoModal('Thread Demo', 'https://drive.google.com/file/d/1TU3fGHhGTt-TphgKMndlfHaAKvtY8m9e/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1TU3fGHhGTt-TphgKMndlfHaAKvtY8m9e&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Thread Demo</h3>
+            <p class="cd-card-meta">AI Powered Java Full Stack</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('File Handling Demo', 'https://drive.google.com/file/d/15inNzSWoWXJXLUH5siFyzehisy0n2Cgo/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=15inNzSWoWXJXLUH5siFyzehisy0n2Cgo&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">File Handling Demo</h3>
+            <p class="cd-card-meta">AI Powered Java Full Stack</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('SQL + JDBC Introduction', 'https://drive.google.com/file/d/1xeoDs6sUIZe55HfGMMmJJwd5ZCinM26L/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1xeoDs6sUIZe55HfGMMmJJwd5ZCinM26L&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">SQL + JDBC Introduction</h3>
+            <p class="cd-card-meta">AI Powered Java Full Stack</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('SpringBoot - REST API Demo', 'https://drive.google.com/file/d/1unnH0mTP6PPJwCTdP0UFbMuaoJwaqe9b/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1unnH0mTP6PPJwCTdP0UFbMuaoJwaqe9b&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">SpringBoot - REST API Demo</h3>
+            <p class="cd-card-meta">AI Powered Java Full Stack</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('Spring AI - Chatclient Demo', 'https://drive.google.com/file/d/1VohJh7hgqgNQJPVwH8Voz7EiCI5_w2yY/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1VohJh7hgqgNQJPVwH8Voz7EiCI5_w2yY&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Spring AI - Chatclient Demo</h3>
+            <p class="cd-card-meta">AI Powered Java Full Stack</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Python Full Stack -->
+    <div class="cd-section" data-course="pfs">
+      <h2 class="cd-section-title">Python Full Stack</h2>
+      <h3 class="cd-subtopic-title">Python (3)</h3>
+      <div class="cd-grid">
+        <div class="cd-video-card" onclick="openVideoModal('Python Full Stack Demo', 'https://drive.google.com/file/d/1BPXiNLhlShNejgAddL3OfSPfIqXGHn0k/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1BPXiNLhlShNejgAddL3OfSPfIqXGHn0k&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Python Full Stack Demo</h3>
+            <p class="cd-card-meta">Python Full Stack</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('Python Demo Class A', 'https://drive.google.com/file/d/1z63zUFDmqYZshjDmcL6A9O9UrFTDVLcl/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1z63zUFDmqYZshjDmcL6A9O9UrFTDVLcl&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Python Demo Class A</h3>
+            <p class="cd-card-meta">Python Full Stack</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('Python Demo Class B', 'https://drive.google.com/file/d/1r7s3lAAtLR-xOJx64cetN8pUmU9s1qWX/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1r7s3lAAtLR-xOJx64cetN8pUmU9s1qWX&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Python Demo Class B</h3>
+            <p class="cd-card-meta">Python Full Stack</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cd-subtopic-title">MySQL (1)</h3>
+      <div class="cd-grid">
+        <div class="cd-video-card" onclick="openVideoModal('MySQL', 'https://drive.google.com/file/d/19--pRIIF34Ae_r9W_QevPl-1ms-am1sP/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=19--pRIIF34Ae_r9W_QevPl-1ms-am1sP&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">MySQL</h3>
+            <p class="cd-card-meta">Python Full Stack</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cd-subtopic-title">Flask (1)</h3>
+      <div class="cd-grid">
+        <div class="cd-video-card" onclick="openVideoModal('Flask', 'https://drive.google.com/file/d/1n1GmYjtnJYOkMSUJ7IAcdWWVfELjYak9/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1n1GmYjtnJYOkMSUJ7IAcdWWVfELjYak9&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Flask</h3>
+            <p class="cd-card-meta">Python Full Stack</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cd-subtopic-title">FastAPI (1)</h3>
+      <div class="cd-grid">
+        <div class="cd-video-card" onclick="openVideoModal('FastAPI', 'https://drive.google.com/file/d/1pzHMKaC8la5JFH6cPijU2WlQpw9LPY8x/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1pzHMKaC8la5JFH6cPijU2WlQpw9LPY8x&sz=w800" alt="Video thumbnail" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">FastAPI</h3>
+            <p class="cd-card-meta">Python Full Stack</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Edge -->
+    <div class="cd-section" data-course="edge">
+      <h2 class="cd-section-title">Edge</h2>
+      <h3 class="cd-subtopic-title">C Programming (2)</h3>
+      <div class="cd-grid">
+        <div class="cd-video-card" onclick="openVideoModal('C Programming — Part 1', 'https://drive.google.com/file/d/1lQYoLtGOoSMB7MNTHSTpFF-123r5NDGA/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1lQYoLtGOoSMB7MNTHSTpFF-123r5NDGA&sz=w800" alt="C Programming — Part 1" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">C Programming — Part 1</h3>
+            <p class="cd-card-meta">Edge · C Programming</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('C Programming — Part 2', 'https://drive.google.com/file/d/1QI28PxOGqKEoEPNE7z8EpymYHoNgVj4l/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1QI28PxOGqKEoEPNE7z8EpymYHoNgVj4l&sz=w800" alt="C Programming — Part 2" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">C Programming — Part 2</h3>
+            <p class="cd-card-meta">Edge · C Programming</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cd-subtopic-title">Python Fundamentals (3)</h3>
+      <div class="cd-grid">
+
+        <div class="cd-video-card" onclick="openVideoModal('Python Fundamentals — Part 1', 'https://drive.google.com/file/d/1LU6NE4rKDYSgu-5sIIODsvTjdF0kXlFD/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1LU6NE4rKDYSgu-5sIIODsvTjdF0kXlFD&sz=w800" alt="Python Fundamentals — Part 1" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Python Fundamentals — Part 1</h3>
+            <p class="cd-card-meta">Edge · Python Fundamentals</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('Python Fundamentals — Part 2', 'https://drive.google.com/file/d/1QFy734lrB3LzmywKjmwMmKgBVOsukBBH/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1QFy734lrB3LzmywKjmwMmKgBVOsukBBH&sz=w800" alt="Python Fundamentals — Part 2" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Python Fundamentals — Part 2</h3>
+            <p class="cd-card-meta">Edge · Python Fundamentals</p>
+          </div>
+        </div>
+
+        <div class="cd-video-card" onclick="openVideoModal('Python Fundamentals — Part 3', 'https://drive.google.com/file/d/1bxDhrSvVNahjsmIMMdszmhGhp5gUI8X5/preview')">
+          <div class="cd-video-wrap">
+            <img src="https://drive.google.com/thumbnail?id=1bxDhrSvVNahjsmIMMdszmhGhp5gUI8X5&sz=w800" alt="Python Fundamentals — Part 3" loading="lazy"/>
+            <div class="cd-video-overlay"><span class="cd-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="cd-video-body">
+            <h3 class="cd-card-title">Python Fundamentals — Part 3</h3>
+            <p class="cd-card-meta">Edge · Python Fundamentals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- In-App Video Player Modal -->
+  <div class="vid-modal" id="vid-modal" onclick="closeVideoModal(event)">
+    <div class="vid-modal-box" onclick="event.stopPropagation()">
+      <div class="vid-modal-hdr">
+        <h3 id="vid-modal-title" style="margin: 0; font-size: 15px; font-weight: 700; color: #fff;">Video</h3>
+        <button onclick="closeVideoModal()" aria-label="Close" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">✕</button>
+      </div>
+      <div class="vid-modal-frame-wrap">
+        <iframe id="vid-modal-frame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
+  <script>
+    function filterCourse(course, btn) {
+      document.querySelectorAll('.cd-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.cd-section[data-course]').forEach(sec => {
+        sec.style.display = (course === 'all' || sec.dataset.course === course) ? 'block' : 'none';
+      });
+    }
+
+    function openVideoModal(title, url) {
+      document.getElementById('vid-modal-title').textContent = title;
+      document.getElementById('vid-modal-frame').src = url;
+      document.getElementById('vid-modal').classList.add('open');
+    }
+    function closeVideoModal(e) {
+      if (e && e.target !== document.getElementById('vid-modal')) return;
+      document.getElementById('vid-modal').classList.remove('open');
+      document.getElementById('vid-modal-frame').src = '';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Placement Reports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .cd-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      margin: 24px 56px 0;
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cd-hero h1 { margin: 0 0 8px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .cd-hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); max-width: 560px; line-height: 1.5; }
+    .cd-back-btn {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--navy);
+      padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    }
+    .cd-section { padding: 36px 56px; max-width: 1200px; }
+    .cd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+    .cd-grid-landscape { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .cd-sub-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--slate); margin: 0 0 14px 0; }
+    .cd-tabs { display: flex; flex-wrap: wrap; gap: 10px; padding: 24px 56px 0; max-width: 1200px; }
+    .cd-tab {
+      padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border); background: #fff;
+      color: var(--navy); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .cd-tab:hover { border-color: var(--blue-mid); }
+    .cd-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .pdf-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      overflow: visible; display: flex; flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; position: relative;
+    }
+    .pdf-card:hover { border-color: var(--blue-mid); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); transform: translateY(-2px); }
+    .pdf-card.menu-open { z-index: 100; }
+    .pdf-thumb {
+      position: relative; aspect-ratio: 3 / 4; width: 100%; background: #f1f5f9;
+      border-radius: 12px 12px 0 0; overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--border);
+    }
+    .pdf-thumb iframe { width: calc(100% + 18px); height: calc(100% + 18px); border: 0; pointer-events: none; overflow: hidden; }
+    .pdf-thumb-overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0);
+      display: flex; align-items: center; justify-content: center; transition: background 0.15s;
+    }
+    .pdf-thumb:hover .pdf-thumb-overlay { background: rgba(15, 23, 42, 0.25); }
+    .pdf-thumb-pill {
+      opacity: 0; background: #fff; color: var(--navy); font-size: 12px; font-weight: 600;
+      padding: 6px 14px; border-radius: 99px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: opacity 0.15s, transform 0.15s; transform: translateY(4px);
+    }
+    .pdf-thumb:hover .pdf-thumb-pill { opacity: 1; transform: translateY(0); }
+    .pdf-card-body { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pdf-card-info { cursor: pointer; flex: 1; min-width: 0; }
+    .pdf-card-title { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-card-meta { font-size: 11px; color: var(--slate); margin: 0; }
+    .pdf-menu-wrap { position: relative; }
+    .pdf-dots-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+      color: var(--slate); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px;
+    }
+    .pdf-dots-btn:hover { background: var(--bg); color: var(--navy); border-color: var(--border); }
+    .pdf-dropdown {
+      display: none; position: absolute; right: 0; top: calc(100% + 4px); min-width: 150px; background: #fff;
+      border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); z-index: 50;
+    }
+    .pdf-dropdown.open { display: block; }
+    .pdf-dropdown-item {
+      display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: none; background: transparent;
+      color: var(--navy); font-size: 12.5px; font-weight: 500; text-align: left; border-radius: 6px; cursor: pointer; text-decoration: none;
+    }
+    .pdf-dropdown-item:hover { background: var(--bg); }
+    .pdf-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 500; padding: 24px; align-items: center; justify-content: center;
+    }
+    .pdf-modal.open { display: flex; }
+    .pdf-modal-box {
+      background: #fff; width: 100%; max-width: 1040px; height: 90vh; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .pdf-modal-hdr {
+      padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: space-between; gap: 16px; background: #fff;
+    }
+    .pdf-modal-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0; }
+    .pdf-modal-actions { display: flex; align-items: center; gap: 10px; }
+    .pdf-modal-btn {
+      padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; text-decoration: none;
+    }
+    .pdf-modal-btn:hover { background: var(--bg); }
+    .pdf-modal-close {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+      color: var(--navy); font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pdf-modal-frame { flex: 1; width: 100%; border: 0; background: #f1f5f9; }
+    .cd-toast {
+      position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 10px 16px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s; z-index: 600;
+    }
+    .cd-toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .cd-hero { margin: 16px 20px 0 !important; padding: 24px 20px !important; }
+      .cd-section { padding: 24px 20px !important; }
+      .pdf-modal { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="sidebar-container"></nav>
+  <div class="main">
+    <div class="cd-hero">
+      <div>
+        <h1>Placement Reports (2026)</h1>
+        <p>Monthly placement reports and master summary to share with students and clients.</p>
+      </div>
+      <a href="index.html" class="cd-back-btn">← Counsellor Desk</a>
+    </div>
+
+    <div class="cd-tabs">
+      <button class="cd-tab active" onclick="filterReports('all', this)">All Reports (17)</button>
+      <button class="cd-tab" onclick="filterReports('course', this)">Course-wise (5)</button>
+      <button class="cd-tab" onclick="filterReports('month', this)">Month-wise (12)</button>
+    </div>
+
+    <div class="cd-section">
+      <div data-group="course">
+        <h2 class="cd-sub-title">Course-wise Placements (2026)</h2>
+        <div class="cd-grid" id="placements-grid-course" style="margin-bottom: 32px;"></div>
+      </div>
+
+      <div data-group="month">
+        <h2 class="cd-sub-title">Q1 Reports (Jan – Mar 2026)</h2>
+        <div class="cd-grid-landscape" id="placements-grid-landscape"></div>
+
+        <h2 class="cd-sub-title">Monthly &amp; Master Reports (Apr – Nov 2026)</h2>
+        <div class="cd-grid" id="placements-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App PDF Viewer Modal -->
+  <div class="pdf-modal" id="pdf-modal" onclick="closePdfModal(event)">
+    <div class="pdf-modal-box" onclick="event.stopPropagation()">
+      <div class="pdf-modal-hdr">
+        <h3 class="pdf-modal-title" id="pdf-modal-title">Report</h3>
+        <div class="pdf-modal-actions">
+          <a id="pdf-modal-download" href="#" download class="pdf-modal-btn">⬇ Download</a>
+          <button id="pdf-modal-share" class="pdf-modal-btn" onclick="shareCurrentPdf()">🔗 Share</button>
+          <button class="pdf-modal-close" onclick="closePdfModal()" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <iframe id="pdf-modal-frame" class="pdf-modal-frame" src=""></iframe>
+    </div>
+  </div>
+
+  <div class="cd-toast" id="cd-toast">Link copied to clipboard!</div>
+
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
+  <script>
+    const courseReports = [
+      { title: "CX — Placed Students", file: "Placements/Course wise Placements /Codegnan CX - Placed Student (2026) - Placement Report.png" },
+      { title: "DA — Placed Students", file: "Placements/Course wise Placements /Codegnan DA - Placed Student (2026) - Placement Report.png" },
+      { title: "JFS — Placed Students", file: "Placements/Course wise Placements /Codegnan JFS - Placed Student (2026) - Placement Report.png" },
+      { title: "PFS — Placed Students (1)", file: "Placements/Course wise Placements /Codegnan PFS - Placed Student (2026) - Placement Report.png" },
+      { title: "PFS — Placed Students (2)", file: "Placements/Course wise Placements /Codegnan PFS - Placed Student (2026) - Placement Report 1.png" }
+    ];
+
+    const courseGrid = document.getElementById('placements-grid-course');
+    courseReports.forEach(r => {
+      const encoded = encodeURI(r.file);
+      const card = document.createElement('div');
+      card.className = 'pdf-card';
+      card.innerHTML = `
+        <div class="pdf-thumb" style="aspect-ratio: 3 / 4;" onclick="openPdfModal('${r.title}', '${encoded}')">
+          <img src="${encoded}" alt="${r.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;"/>
+        </div>
+        <div class="pdf-card-body">
+          <div class="pdf-card-info" onclick="openPdfModal('${r.title}', '${encoded}')">
+            <h3 class="pdf-card-title" title="${r.title}">${r.title}</h3>
+            <p class="pdf-card-meta">Course-wise Report</p>
+          </div>
+          <div class="pdf-menu-wrap">
+            <button class="pdf-dots-btn" onclick="togglePdfMenu(event, this)" aria-label="More options">⋮</button>
+            <div class="pdf-dropdown">
+              <a href="${encoded}" download class="pdf-dropdown-item">⬇ Download</a>
+              <button class="pdf-dropdown-item" onclick="sharePdf('${r.title}', '${encoded}')">🔗 Share Link</button>
+            </div>
+          </div>
+        </div>
+      `;
+      courseGrid.appendChild(card);
+    });
+
+    const reports = [
+      { title: "January 2026", file: "Placements/Codegnan January (2026) - Placement Report.pdf", aspect: "16 / 10" },
+      { title: "February 2026", file: "Placements/Codegnan February (2026) - Placement Report.pdf", aspect: "16 / 10" },
+      { title: "March 2026", file: "Placements/Codegnan March (2026) - Placement Report.pdf", aspect: "16 / 10" },
+      { title: "April 2026", file: "Placements/Codegnan April (2026) - Placement Report.pdf" },
+      { title: "May 2026", file: "Placements/Codegnan May (2026) - Placement Report.pdf" },
+      { title: "June 2026", file: "Placements/Codegnan JUNE (2026) - Placement Report.pdf" },
+      { title: "July 2026", file: "Placements/Codegnan JULY (2026) - Placement Report.pdf" },
+      { title: "August 2026", file: "Placements/Codegnan AUGUST (2026) - Placement Report.pdf" },
+      { title: "September 2026", file: "Placements/Codegnan SEPTEMBER (2026) - Placement Report.pdf" },
+      { title: "October 2026", file: "Placements/Codegnan OCTOBER (2026) - Placement Report.pdf" },
+      { title: "November 2026", file: "Placements/Codegnan NOVEMBER (2026) - Placement Report.PDF" },
+      { title: "Master Report (Till Nov 2026)", file: "Placements/Placement Master Report 2026 till NOV.pdf" }
+    ];
+
+    const landscapeGrid = document.getElementById('placements-grid-landscape');
+    const grid = document.getElementById('placements-grid');
+    reports.forEach(r => {
+      const encoded = encodeURI(r.file);
+      const card = document.createElement('div');
+      card.className = 'pdf-card';
+      card.innerHTML = `
+        <div class="pdf-thumb" style="aspect-ratio: ${r.aspect || '3 / 4'};" onclick="openPdfModal('${r.title}', '${encoded}')">
+          <iframe src="${encoded}#toolbar=0&navpanes=0&scrollbar=0&view=Fit" scrolling="no" title="${r.title}" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-card-body">
+          <div class="pdf-card-info" onclick="openPdfModal('${r.title}', '${encoded}')">
+            <h3 class="pdf-card-title" title="${r.title}">${r.title}</h3>
+            <p class="pdf-card-meta">Placement Report</p>
+          </div>
+          <div class="pdf-menu-wrap">
+            <button class="pdf-dots-btn" onclick="togglePdfMenu(event, this)" aria-label="More options">⋮</button>
+            <div class="pdf-dropdown">
+              <a href="${encoded}" download class="pdf-dropdown-item">⬇ Download</a>
+              <button class="pdf-dropdown-item" onclick="sharePdf('${r.title}', '${encoded}')">🔗 Share Link</button>
+            </div>
+          </div>
+        </div>
+      `;
+      if (r.aspect) {
+        landscapeGrid.appendChild(card);
+      } else {
+        grid.appendChild(card);
+      }
+    });
+
+    let currentPdfTitle = '';
+    let currentPdfUrl = '';
+
+    function filterReports(group, btn) {
+      document.querySelectorAll('.cd-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-group]').forEach(el => {
+        el.style.display = (group === 'all' || el.dataset.group === group) ? 'block' : 'none';
+      });
+    }
+
+    function openPdfModal(title, url) {
+      currentPdfTitle = title;
+      currentPdfUrl = url;
+      document.getElementById('pdf-modal-title').textContent = title;
+      document.getElementById('pdf-modal-frame').src = url;
+      document.getElementById('pdf-modal-download').href = url;
+      document.getElementById('pdf-modal').classList.add('open');
+    }
+
+    function closePdfModal(e) {
+      if (e && e.target !== document.getElementById('pdf-modal')) return;
+      document.getElementById('pdf-modal').classList.remove('open');
+      document.getElementById('pdf-modal-frame').src = '';
+    }
+
+    function togglePdfMenu(e, btn) {
+      e.stopPropagation();
+      const card = btn.closest('.pdf-card');
+      const dropdown = btn.nextElementSibling;
+      const isOpen = dropdown.classList.contains('open');
+      document.querySelectorAll('.pdf-dropdown.open').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.pdf-card.menu-open').forEach(c => c.classList.remove('menu-open'));
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        if (card) card.classList.add('menu-open');
+      }
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.pdf-dropdown.open').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.pdf-card.menu-open').forEach(c => c.classList.remove('menu-open'));
+    });
+
+    function sharePdf(title, url) {
+      const fullUrl = new URL(url, window.location.href).href;
+      if (navigator.share) {
+        navigator.share({ title, url: fullUrl }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullUrl).then(() => showToast('Link copied to clipboard!'));
+      }
+    }
+
+    function shareCurrentPdf() {
+      sharePdf(currentPdfTitle, currentPdfUrl);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('cd-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

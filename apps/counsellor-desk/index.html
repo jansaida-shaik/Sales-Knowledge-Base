@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Counsellor Desk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .cd-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      margin: 24px 56px 0;
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cd-lms-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cd-lms-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .cd-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cd-hero h1 { margin: 0 0 8px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .cd-hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); max-width: 620px; line-height: 1.5; }
+    .cd-section { padding: 36px 56px; max-width: 1056px; }
+    .cd-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--slate); margin: 0 0 16px 0; }
+    .cd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .cd-home-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+      display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .cd-home-card:hover { border-color: var(--blue-mid); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); transform: translateY(-2px); }
+    .cd-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; padding: 3px 9px; border-radius: 99px; width: fit-content;
+    }
+    .cd-tag-pdf { background: #fee2e2; color: #b91c1c; }
+    .cd-tag-video { background: #dbeafe; color: #1d4ed8; }
+    .cd-tag-testi { background: #fef3c7; color: #b45309; }
+    .cd-tag-lms { background: #ede9fe; color: #6d28d9; }
+    .cd-tag-place { background: #dcfce7; color: #15803d; }
+    .cd-card-title { font-size: 16px; font-weight: 700; color: var(--navy); margin: 0; }
+    .cd-card-desc { font-size: 13px; color: var(--slate); line-height: 1.5; margin: 0; flex: 1; }
+    .cd-card-footer {
+      font-size: 12.5px; font-weight: 600; color: var(--blue); display: flex; align-items: center;
+      justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 900px) {
+      .cd-hero { margin: 16px 20px 0 !important; padding: 24px 20px !important; }
+      .cd-section { padding: 24px 20px !important; }
+      .lms-modal { padding: 10px !important; }
+    }
+    .lms-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      z-index: 500; padding: 24px; align-items: center; justify-content: center;
+    }
+    .lms-modal.open { display: flex; }
+    .lms-modal-box {
+      background: #fff; width: 100%; max-width: 1200px; height: 90vh; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .lms-modal-hdr {
+      padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: space-between; gap: 16px; background: #fff;
+    }
+    .lms-modal-frame { flex: 1; width: 100%; border: 0; background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <nav id="sidebar-container"></nav>
+  <div class="main">
+    <div class="cd-hero">
+      <div>
+        <div class="cd-hero-badge">
+          <img src="../../assets/logos/codegnan-square.png" alt="Counsellor Desk" style="width: 14px; height: 14px; object-fit: contain;"/>
+          Counsellor Desk
+        </div>
+        <h1>Counsellor Desk</h1>
+        <p>Client-facing brochures, PDFs, and demo videos organized for quick sharing during counselling sessions.</p>
+      </div>
+      <a href="lms.html" class="cd-lms-btn">
+        Login to LMS →
+      </a>
+    </div>
+
+    <div class="cd-section">
+      <h2 class="cd-section-title">Categories</h2>
+      <div class="cd-grid">
+        <a href="brochures.html" class="cd-home-card">
+          <span class="cd-tag cd-tag-pdf">PDFs · 4</span>
+          <h3 class="cd-card-title">Course Brochures</h3>
+          <p class="cd-card-desc">Data Analytics, Java Full Stack, Python Full Stack, and Data Science with GenAI brochures.</p>
+          <div class="cd-card-footer">
+            <span>Open Brochures</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="videos.html" class="cd-home-card">
+          <span class="cd-tag cd-tag-video">Videos · 16</span>
+          <h3 class="cd-card-title">Demo Videos</h3>
+          <p class="cd-card-desc">YouTube overview, Java Full Stack demos, Data Analytics folders, and Python Full Stack classes.</p>
+          <div class="cd-card-footer">
+            <span>Open Videos</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="testimonials.html" class="cd-home-card">
+          <span class="cd-tag cd-tag-testi">Reviews · 122</span>
+          <h3 class="cd-card-title">Testimonials</h3>
+          <p class="cd-card-desc">Student success stories, placement reviews, and video testimonials.</p>
+          <div class="cd-card-footer">
+            <span>Open Testimonials</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="lms-videos.html" class="cd-home-card">
+          <span class="cd-tag cd-tag-lms">LMS · 0</span>
+          <h3 class="cd-card-title">LMS Videos</h3>
+          <p class="cd-card-desc">LMS walkthroughs, portal guides, and recorded training videos.</p>
+          <div class="cd-card-footer">
+            <span>Open LMS Videos</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <a href="placements.html" class="cd-home-card">
+          <span class="cd-tag cd-tag-place">Reports · 17</span>
+          <h3 class="cd-card-title">Placement Reports</h3>
+          <p class="cd-card-desc">2026 monthly placement reports and master summary PDFs.</p>
+          <div class="cd-card-footer">
+            <span>Open Reports</span>
+            <span>→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>

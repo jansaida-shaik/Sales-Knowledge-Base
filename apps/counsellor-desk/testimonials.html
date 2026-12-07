@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan — Student Testimonials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .testi-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      margin: 24px 56px 0;
+      padding: 32px 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .testi-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .testi-hero h1 { margin: 0 0 8px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .testi-hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); max-width: 600px; line-height: 1.5; }
+    .testi-section { padding: 28px 56px 8px; max-width: 1200px; }
+    .testi-section:last-of-type { padding-bottom: 48px; }
+    .testi-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--slate); margin: 0 0 16px 0; }
+    .testi-tabs {
+      display: flex; flex-wrap: wrap; gap: 10px; padding: 24px 56px 0; max-width: 1200px;
+    }
+    .testi-tab {
+      padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border); background: #fff;
+      color: var(--navy); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .testi-tab:hover { border-color: var(--blue-mid); }
+    .testi-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .testi-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .testi-card:hover { border-color: var(--blue-mid); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); transform: translateY(-2px); }
+    .testi-video-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #0f172a; }
+    .testi-video-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .testi-video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .testi-video-overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.2);
+      display: flex; align-items: center; justify-content: center; transition: background 0.15s;
+    }
+    .testi-card:hover .testi-video-overlay { background: rgba(15, 23, 42, 0.4); }
+    .testi-play-pill {
+      background: rgba(255, 255, 255, 0.95); color: var(--navy); width: 46px; height: 46px;
+      border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      display: inline-flex; align-items: center; justify-content: center; transition: transform 0.15s;
+    }
+    .testi-card:hover .testi-play-pill { transform: scale(1.08); }
+    .testi-card-body { padding: 14px 16px; }
+    .testi-card-title { font-size: 14.5px; font-weight: 700; color: var(--navy); margin: 0 0 2px 0; }
+    .testi-card-meta { font-size: 12px; color: var(--slate); margin: 0; }
+    /* In-App Video Modal */
+    .vid-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 500; padding: 24px; align-items: center; justify-content: center;
+    }
+    .vid-modal.open { display: flex; }
+    .vid-modal-box {
+      background: #0f172a; width: 100%; max-width: 1000px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .vid-modal-hdr {
+      padding: 14px 20px; background: #0f172a; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .vid-modal-frame-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+    .vid-modal-frame-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 900px) {
+      .testi-hero { margin: 16px 20px 0 !important; padding: 24px 20px !important; }
+      .testi-section { padding: 24px 20px 8px !important; }
+      .vid-modal { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="sidebar-container"></nav>
+
+  <div class="main">
+    <div class="testi-hero">
+      <div>
+        <div class="testi-hero-badge">
+          <img src="../../assets/logos/codegnan-square.png" alt="Testimonials" style="width: 14px; height: 14px; object-fit: contain;"/>
+          Testimonials
+        </div>
+        <h1>Student Testimonials</h1>
+        <p>Success stories, placement journeys, and video reviews from Codegnan students.</p>
+      </div>
+      <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--navy); padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;">← Counsellor Desk</a>
+    </div>
+
+    <!-- Course Filter Tabs -->
+    <div class="testi-tabs">
+      <button class="testi-tab active" onclick="filterCourse('all', this)">All Courses</button>
+      <button class="testi-tab" onclick="filterCourse('pfs', this)">Python Full Stack (74)</button>
+      <button class="testi-tab" onclick="filterCourse('jfs', this)">Java Full Stack (47)</button>
+      <button class="testi-tab" onclick="filterCourse('featured', this)">Featured (1)</button>
+    </div>
+
+    <!-- Featured YouTube Testimonial -->
+    <div class="testi-section" data-course="featured">
+      <h2 class="testi-section-title">Featured Testimonial</h2>
+      <div class="testi-grid">
+        <div class="testi-card" onclick="openVideoModal('Student Testimonial', 'https://www.youtube.com/embed/SXGEvyo2sqE?autoplay=1')">
+          <div class="testi-video-wrap">
+            <img src="https://img.youtube.com/vi/SXGEvyo2sqE/hqdefault.jpg" alt="Student Testimonial" loading="lazy"/>
+            <div class="testi-video-overlay"><span class="testi-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+          </div>
+          <div class="testi-card-body">
+            <h3 class="testi-card-title">Student Testimonial</h3>
+            <p class="testi-card-meta">Codegnan Success Story</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PFS Testimonials -->
+    <div class="testi-section" data-course="pfs">
+      <h2 class="testi-section-title">Python Full Stack (74)</h2>
+      <div class="testi-grid" id="pfs-testimonials-grid"></div>
+    </div>
+
+    <!-- JFS Testimonials -->
+    <div class="testi-section" data-course="jfs">
+      <h2 class="testi-section-title">Java Full Stack (47)</h2>
+      <div class="testi-grid" id="jfs-testimonials-grid"></div>
+    </div>
+  </div>
+
+  <!-- In-App Video Player Modal -->
+  <div class="vid-modal" id="vid-modal" onclick="closeVideoModal(event)">
+    <div class="vid-modal-box" onclick="event.stopPropagation()">
+      <div class="vid-modal-hdr">
+        <h3 id="vid-modal-title" style="margin: 0; font-size: 15px; font-weight: 700; color: #fff;">Testimonial</h3>
+        <button onclick="closeVideoModal()" aria-label="Close" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">✕</button>
+      </div>
+      <div class="vid-modal-frame-wrap">
+        <iframe id="vid-modal-frame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
+  <script>
+    const pfsIds = [
+      "1W-BH-b0cs63iqJYo50TaNlrzgKcsRfMI","1q61-JIWHcEUXBiU223CCf3FOkwuwPFXd","1WGj2KzcSyAw4kCk3Z9LZztL-xAd8KdOU",
+      "1yfouOz3OiiiBN3OOeusyt3oV4qR1-jnF","1jpbOsOYVSoXAdzB31eGFkm_RVt5AUzLE","1XPfFZ-4sqUSMi88bL_cwyS3X7WGOszCI",
+      "1nJHn3OqMLOszoH8jHfgHIlQ8VtKycpA3","1j1I8Q2VPzRFxuZIhWydR56pw7Tvg3lHW","1aXZqGLtstByiZW6d7z2jsWY3CcaafoA9",
+      "1gmtPaiGa-0QJchp1UTpY2VBY1I8Z4nDr","1zx0WLK7x4f7XdwQxPfkq3R9fGEi0a7AL","1G5Eu4fE6fKZIVBgGUzB7zJexJPm2_7Ty",
+      "11t3RoDNi9sZADCKhqSa0fgy-zwF4EdUc","1xIEDZDQ31Vn61vvPyFwHTp1yrST0AyMS","1psMAMVI7Q-16WN_sGblvWy6L59Sl6LXV",
+      "1gwBxUsxz5R080Jw-2I9WjBArA-FAvxUG","18MHWqQIaI8w1YdwBFdWZxuCg4k8sThfN","1Igsr_btPH555eEEEcUrt6gTgxi-u03fb",
+      "106NHZfePSTGsLgsUKLMYMEcDjpfNUxLr","1ESjZCRzgHZ4PdlkRyFO9azt4_O7F1n-2","1FO7iH5vc1tDtnlGUerhAnqp_OfEl2QSD",
+      "1mYN1OOaa7kfm8UH6kfA3tkO7TkR_gDKu","1bwdYCrUeSfqY_NhS-HAkFTp0MQl-qAlA","189bCxLB0MUqBKZRINLYlLiyH7Af3HlNU",
+      "1yKrBqAkkXLpe445-ZOepR2MnqA5sOUOR","1SknuyDOHFNsHl9i56-s7f40hYUyCRXmu","1ks3LZeCJM6xByhIksFUwfoj2AxGN-lro",
+      "1MEHLFePOWhVBdFm2T_fhk9dryWoceaWu","1yrfQ-9ngYyFt44kD6mPoa1_gCFnCDAtE","1Ip_ckvfARnCGZyrAP87uhSbHMGqQlCNT",
+      "1vKSF9u8RjmpydfQ-Nvk-Afyl7Ah-g2jL","175THwBxCscY2b_ldl3I_9UQVZHwFX9D8","10OuWgZk6KrH0E3BHjYJGn90A2DOzcm1d",
+      "1O_xEZly3S_IHUwjKcCb1RirbH5qUja8v","1v7p1HRY9TBwkBp2jYLs9YqK6xexKs7Rc","1aYGw-5DI3xkkx4y3-mLbRoxbP5ZVYhS7",
+      "1Gqt5ptIuomr9NEUw4rjAqtUiiQk6uKj4","1cCJAgWztL9FdmFrTHFdkzcW_JzyPwjt0","1bpAJfeqSD-H1a9JcBbPlca5haCKql8ME",
+      "1GnC9DHvvFWKb5jNLvm9Wh4gAivbAxatE","1dLMzydNsqcVtgsfi2nKFgY0DugIzm4D8","1QoS7atSlx3B_8wM1rhs2-1Afu_Yi6KDM",
+      "1XuRrPJ_megTX8rY7ivjlhLcxNVJrS3DO","1Mu9TN2jzIj88WI0EEL7VQJQlOWqWgetA","1uC9a1yvQdfOJybQG2rpnzLxXRfyDwpPk",
+      "1eRHmbUku41_gulopjHq_MIUJLbiW61HE","1b3fMEGFKKgk_yc70KOo3TBd4_w0mrerS","1ZEQxHBKpvM5t3JoIn0T7c8290aJlg1Sb",
+      "1S4cMzCVRv0Lyw4M07HGEBizLDUgWPF24","1PR7Bf6P9fgeXnxoXg9YmNbwCj-llJ4EM","1-bI2A3RF2mnvIXZ7WWA1QNB7axKMz6UA",
+      "15e8exSFt2OJPVaM-goN773rlvMT7X7-R","1T82D2A8HegF9vWQ6eoiaUuRGsFPaUCXz","1huUMNiwLM0t-jI1lmoUU6D3-WYzfaG_y",
+      "1uwtANh8FR1w25DRn-qvhF0JQ-LPity0M","1jWVQvXLKVWg0gSLOjMnASLnrIFMJDJdE","1wDr7jpgDc19itD6Ra9jui8Uogk2HRxFQ",
+      "1W3dbNhCaEIPRnj_qdTDXx6TFJvmAmsOF","1qDnVavoWprNUGMtcPZ75zxzQ1uvDPIb5","12cZoApICCdwNk5zBXB_EG5uj8F_aGESF",
+      "1ncD2Qrd8yeEFP1MNYksyXXc78i6BtYkw","1PNpW4cD--vp2_7N4nOjbjd07MgLROEj8","1OixFOOSD-EaczrmV4WyYJ6zh2KUOOjx5",
+      "1WVxW2wGRdZwEii70qETDEG_rWT9UQ1G9","1APWKO_9WV7FVlyLBep67ZHh9XLzXu81Q","1z0VJxH1xBhw47saXWrg5WLsoMYMiyBEv",
+      "1i8rJUv2K26yz8ksiBWDNaFQcOMLjmKv8","1UDUe7lF1qQ0zIyrn-QGpx5bRijZ9Iuk1","1HwHqpCY0g1svjB6RIjJpx8wf_KZpKFgN",
+      "1DOAdvFtEz020BFmWsNkTuozXxct3_pIt","1zuE4zQkWEL7Bzf8qfNValF1vxm5RJKde","1nqbYo3I164BI9L8Wlf4-x26BEhLMtCt7",
+      "1fjey5rD78pMfSo9m3G8l4ZZI13PGpekk","1syba7gVBfJVlMtKSKO7in8fSH_iW2PJn"
+    ];
+
+    const pfsGrid = document.getElementById('pfs-testimonials-grid');
+    pfsIds.forEach((id, idx) => {
+      const card = document.createElement('div');
+      card.className = 'testi-card';
+      const title = `PFS Student Testimonial #${idx + 1}`;
+      card.onclick = () => openVideoModal(title, `https://drive.google.com/file/d/${id}/preview`);
+      card.innerHTML = `
+        <div class="testi-video-wrap">
+          <img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" alt="${title}" loading="lazy"/>
+          <div class="testi-video-overlay"><span class="testi-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+        </div>
+        <div class="testi-card-body">
+          <h3 class="testi-card-title">${title}</h3>
+          <p class="testi-card-meta">Python Full Stack</p>
+        </div>
+      `;
+      pfsGrid.appendChild(card);
+    });
+
+    const jfsIds = [
+      "1el48THcwdyEirDxZQoVbEutpOlDAAhms","1jirzL5CczEoxC8U1AHkNST4F4pKDT3o2","1fQJGpuhvcYTIWBypWtUjwNVmw4RHeZIz",
+      "1328nqyE3bsDXBXx6gkXrd1z31HVN_Pi9","1aehmmcfL1Zcpv53yixQOwzjva3n_eeW2","1YWKog2zeH2K2vjwV0dchZUsDPwbXvUED",
+      "1zMm061-19olruPUWQf1F8ftRnQXeyZnB","1PnEH-4onBIf21LEQjhRcCZJqXFb_F32w","1o8VwzNR9Hn04FxKKWVmGItwAwB8IBzdd",
+      "1fSplyIhJh3h2yFlO-HloUQif3yo6sUuC","1-t5xb9wVO_JEwbQdcQ3S9W5MHmnD2vJN","1ZvJ2UODIWPNH1cPIdTFVEqoXzFwJaxcc",
+      "1FNbj-hgZrDEe2Zn0DgTP8rg_FJ2_BgsC","11W4L0a6aM-fPiR-ouCIqOHB1wdu9TGgl","12osoFPSG_dSbOGoO9chpkwV_BjIIBjK3",
+      "1yC74i9FBazQq-njsrT2CRChFg5F6FA5A","1PVDKIOv_WAtlxOUvr9Lrk7MLxBqUhhJM","1DNLHZtN7yNEV5ovuGqkuvzy3OM_5UAWR",
+      "1i3EgTyIojZkWpjslXTN0m52xgz4Z4anX","1iEdr5aaZ1oSpwnB9iBNHqSEYfcu1WyTl","1nrOJNha3tzslaaCQP76s3JPoL19QW1B1",
+      "1tGfZ2PziEpGXDiqCwdJewrxGXOOc7Oe4","1yGqJjYe7A9W4wwKW3vYpjnKX_BlLwX4g","1_2gI-K5mcd8p2y35MCHuyLRCzm4lrVr5",
+      "1034w_nHSa4JIGv7k5ithtGsZB-T0AyQ0","1AvFjdWjw0ZMZVJ8kvgGdxPexPdGnRzBv","1AEP8XpukGrpGMYdlLjB_uTHMGJHdmvM-",
+      "1BX_KSxseISLnByNrTTBe63iGbLHjYVxn","114CLn7xkisYmVFDm42CdpQEqFRFHi-Jj","1kcpfeF7CDLCF933ES4HBmOGBffcg3qcJ",
+      "1OnbuVHmZ1tUli0Jk_DKWjKBijn8GMevQ","1qQhN58aFNMSHaIlAGJUzg5pKXVl852wJ","1IbKnkOLSvrCDwgCnZPrWfFFAuasQWxCV",
+      "1lifMzcsIA1pLCDvH4cexjd6i5JHQUqoy","1hxzzRhMEJRyIR4_6_lWFtCAl6jKBDLtP","1upO-XkDDTnapZ5PL0XwsW2w937TMs_tA",
+      "1JE4px-Jo_1P41z3dwcEzCVe-wnmQBVuv","1Z7bSYiwO7EGcYux9snuuwbiF1bke-BW5","1R0a-XiuhBpVoUuWo8nt8XLFkUx6xmm4i",
+      "1d7oguWvd3W2Y7aC-bhOeLEUsidKD4k68","1yAwhnvZZMRSySO2ChK3M9UrEzfxudEBe","1OxYx39Q-_opS2r0vUt-c_dTUK7_sv-Su",
+      "1Mf8_oH96bYSCxvmjtb8zbYPqTRRIIwQ5","1HzltwB-eHEzOopZYgS1N-9jIDEWqfcM2","1uNVAwGqX5krcsVOQgPoEvgB0cmqO3xXg",
+      "1qznPl_3_uK6TtO8bXY6iDSDH32gFiayF","15epk7dCF26TNoleYaIWU68QR6bP53z_H"
+    ];
+
+    const jfsGrid = document.getElementById('jfs-testimonials-grid');
+    jfsIds.forEach((id, idx) => {
+      const card = document.createElement('div');
+      card.className = 'testi-card';
+      const title = `JFS Student Testimonial #${idx + 1}`;
+      card.onclick = () => openVideoModal(title, `https://drive.google.com/file/d/${id}/preview`);
+      card.innerHTML = `
+        <div class="testi-video-wrap">
+          <img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" alt="${title}" loading="lazy"/>
+          <div class="testi-video-overlay"><span class="testi-play-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></div>
+        </div>
+        <div class="testi-card-body">
+          <h3 class="testi-card-title">${title}</h3>
+          <p class="testi-card-meta">Java Full Stack</p>
+        </div>
+      `;
+      jfsGrid.appendChild(card);
+    });
+
+    function filterCourse(course, btn) {
+      document.querySelectorAll('.testi-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.testi-section[data-course]').forEach(sec => {
+        sec.style.display = (course === 'all' || sec.dataset.course === course) ? 'block' : 'none';
+      });
+    }
+
+    function openVideoModal(title, url) {
+      document.getElementById('vid-modal-title').textContent = title;
+      document.getElementById('vid-modal-frame').src = url;
+      document.getElementById('vid-modal').classList.add('open');
+    }
+    function closeVideoModal(e) {
+      if (e && e.target !== document.getElementById('vid-modal')) return;
+      document.getElementById('vid-modal').classList.remove('open');
+      document.getElementById('vid-modal-frame').src = '';
+    }
+  </script>
+</body>
+</html>

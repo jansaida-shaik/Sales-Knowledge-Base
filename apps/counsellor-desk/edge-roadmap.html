@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpeg" href="../../favicon.jpg"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codegnan Edge — Learning Roadmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../styles.css?v=4"/>
+  <style>
+    .rm-wrap { padding: 32px 48px; max-width: 960px; margin: 0 auto; }
+    .rm-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff; padding: 28px 36px; border-radius: 14px; margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .rm-hero h1 { margin: 0 0 6px 0; font-size: 24px; font-weight: 800; }
+    .rm-hero p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.8); }
+    .rm-steps { display: flex; flex-direction: column; gap: 16px; }
+    .rm-step {
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .rm-step-num { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--blue); letter-spacing: 0.5px; margin-bottom: 4px; }
+    .rm-step h3 { margin: 0 0 8px 0; font-size: 16px; font-weight: 700; color: var(--navy); }
+    .rm-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rm-tag {
+      background: var(--bg); border: 1px solid var(--border); color: var(--navy);
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+    }
+    @media (max-width: 900px) { .rm-wrap { padding: 20px; } }
+  </style>
+</head>
+<body style="background: var(--bg);">
+  <nav id="sidebar-container"></nav>
+  <div class="main">
+  <div class="rm-wrap">
+    <div class="rm-hero">
+      <div>
+        <h1>Codegnan Edge — Learning Roadmap</h1>
+        <p>Structured skill-building path from programming fundamentals to placement readiness.</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="https://codegnanedge.com/roadmap" target="_blank" rel="noopener" style="background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; text-decoration: none;">Open Live Site ↗</a>
+        <a href="brochures.html" style="background: #fff; color: var(--navy); padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; text-decoration: none;">← Brochures</a>
+      </div>
+    </div>
+
+    <div class="rm-steps">
+      <div class="rm-step">
+        <div class="rm-step-num">Phase 1 · Programming Foundations</div>
+        <h3>C Programming &amp; Python Fundamentals</h3>
+        <div class="rm-tags">
+          <span class="rm-tag">C Basics &amp; Pointers</span>
+          <span class="rm-tag">Control Flow &amp; Functions</span>
+          <span class="rm-tag">Python Syntax &amp; Data Types</span>
+          <span class="rm-tag">Loops &amp; Problem Solving</span>
+        </div>
+      </div>
+
+      <div class="rm-step">
+        <div class="rm-step-num">Phase 2 · Core Computer Science</div>
+        <h3>Data Structures &amp; Logic Building</h3>
+        <div class="rm-tags">
+          <span class="rm-tag">Arrays &amp; Strings</span>
+          <span class="rm-tag">Recursion</span>
+          <span class="rm-tag">Searching &amp; Sorting</span>
+          <span class="rm-tag">Coding Practice</span>
+        </div>
+      </div>
+
+      <div class="rm-step">
+        <div class="rm-step-num">Phase 3 · Application Development</div>
+        <h3>Databases &amp; Web Basics</h3>
+        <div class="rm-tags">
+          <span class="rm-tag">SQL &amp; MySQL</span>
+          <span class="rm-tag">HTML &amp; CSS</span>
+          <span class="rm-tag">JavaScript Basics</span>
+          <span class="rm-tag">Mini Projects</span>
+        </div>
+      </div>
+
+      <div class="rm-step">
+        <div class="rm-step-num">Phase 4 · Career Readiness</div>
+        <h3>Aptitude, Mock Interviews &amp; Placements</h3>
+        <div class="rm-tags">
+          <span class="rm-tag">Aptitude &amp; Reasoning</span>
+          <span class="rm-tag">Resume Building</span>
+          <span class="rm-tag">Technical Mock Interviews</span>
+          <span class="rm-tag">Placement Drives</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <script>window.ROOT_PATH = '../../';</script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>
