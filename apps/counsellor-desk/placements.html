@@ -216,9 +216,9 @@
       { title: "January 2026", file: "Placements/Codegnan January (2026) - Placement Report.pdf", aspect: "16 / 10" },
       { title: "February 2026", file: "Placements/Codegnan February (2026) - Placement Report.pdf", aspect: "16 / 10" },
       { title: "March 2026", file: "Placements/Codegnan March (2026) - Placement Report.pdf", aspect: "16 / 10" },
-      { title: "April 2026", file: "Placements/Codegnan April (2026) - Placement Report.pdf" },
+      { title: "April 2026", file: "Placements/Codegnan April (2026) - Placement Report.pdf", useIframe: true },
       { title: "May 2026", file: "Placements/Codegnan May (2026) - Placement Report.pdf" },
-      { title: "June 2026", file: "Placements/Codegnan JUNE (2026) - Placement Report.pdf" },
+      { title: "June 2026", file: "Placements/Codegnan JUNE (2026) - Placement Report.pdf", useIframe: true },
       { title: "July 2026", file: "Placements/Codegnan JULY (2026) - Placement Report.pdf" },
       { title: "August 2026", file: "Placements/Codegnan AUGUST (2026) - Placement Report.pdf" },
       { title: "September 2026", file: "Placements/Codegnan SEPTEMBER (2026) - Placement Report.pdf" },
@@ -234,9 +234,12 @@
       card.className = 'pdf-card';
       const fileName = r.file.split('/').pop();
       const thumbUrl = encodeURI(`thumbs/${fileName}.png`);
+      const thumbHtml = r.useIframe
+        ? `<iframe src="${encoded}#toolbar=0&navpanes=0&scrollbar=0&view=Fit" scrolling="no" title="${r.title}" loading="lazy"></iframe>`
+        : `<img src="${thumbUrl}" alt="${r.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>`;
       card.innerHTML = `
         <div class="pdf-thumb" style="aspect-ratio: ${r.aspect || '1 / 1.414'};" onclick="openPdfModal('${r.title}', '${encoded}')">
-          <img src="${thumbUrl}" alt="${r.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
+          ${thumbHtml}
         </div>
         <div class="pdf-card-body">
           <div class="pdf-card-info" onclick="openPdfModal('${r.title}', '${encoded}')">
