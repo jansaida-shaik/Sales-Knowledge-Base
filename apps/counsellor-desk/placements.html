@@ -63,7 +63,7 @@
     .pdf-thumb:hover .pdf-thumb-pill { opacity: 1; transform: translateY(0); }
     .pdf-card-body { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pdf-card-info { cursor: pointer; flex: 1; min-width: 0; }
-    .pdf-card-title { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-card-title { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 3px 0; line-height: 1.35; }
     .pdf-card-meta { font-size: 11px; color: var(--slate); margin: 0; }
     .pdf-menu-wrap { position: relative; }
     .pdf-dots-btn {
@@ -88,23 +88,25 @@
     }
     .pdf-modal.open { display: flex; }
     .pdf-modal-box {
-      background: #fff; width: 100%; max-width: 1040px; height: 90vh; border-radius: 14px;
+      background: #fff; width: 100%; max-width: 760px; height: 90vh; border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
     .pdf-modal-hdr {
-      padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex;
-      align-items: center; justify-content: space-between; gap: 16px; background: #fff;
+      padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex;
+      align-items: center; justify-content: space-between; gap: 16px; background: #0f172a;
     }
-    .pdf-modal-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0; }
-    .pdf-modal-actions { display: flex; align-items: center; gap: 10px; }
+    .pdf-modal-title { font-size: 15px; font-weight: 700; color: #fff; margin: 0; }
+    .pdf-modal-actions { display: flex; align-items: center; gap: 8px; }
     .pdf-modal-btn {
-      padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; text-decoration: none;
+      padding: 7px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; text-decoration: none;
     }
-    .pdf-modal-btn:hover { background: var(--bg); }
+    .pdf-modal-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .pdf-modal-btn-primary { background: #2563eb; border-color: #2563eb; }
+    .pdf-modal-btn-primary:hover { background: #1d4ed8; }
     .pdf-modal-close {
-      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
-      color: var(--navy); font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .pdf-modal-frame { flex: 1; width: 100%; border: 0; background: #f1f5f9; }
     .cd-toast {
@@ -159,12 +161,15 @@
       <div class="pdf-modal-hdr">
         <h3 class="pdf-modal-title" id="pdf-modal-title">Report</h3>
         <div class="pdf-modal-actions">
-          <a id="pdf-modal-download" href="#" download class="pdf-modal-btn">⬇ Download</a>
-          <button id="pdf-modal-share" class="pdf-modal-btn" onclick="shareCurrentPdf()">🔗 Share</button>
+          <a id="pdf-modal-download" href="#" download class="pdf-modal-btn pdf-modal-btn-primary">⬇ Download</a>
+          <button id="pdf-modal-share" class="pdf-modal-btn" onclick="shareCurrentPdf()" style="display: inline-flex; align-items: center; gap: 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Share</button>
           <button class="pdf-modal-close" onclick="closePdfModal()" aria-label="Close">✕</button>
         </div>
       </div>
       <iframe id="pdf-modal-frame" class="pdf-modal-frame" src=""></iframe>
+      <div id="img-modal-wrap" style="display: none; flex: 1; background: #0f172a; align-items: center; justify-content: center; overflow: auto; padding: 16px;">
+        <img id="img-modal-view" src="" alt="Preview" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;"/>
+      </div>
     </div>
   </div>
 
@@ -268,8 +273,24 @@
       currentPdfTitle = title;
       currentPdfUrl = url;
       document.getElementById('pdf-modal-title').textContent = title;
-      document.getElementById('pdf-modal-frame').src = url;
       document.getElementById('pdf-modal-download').href = url;
+      const frame = document.getElementById('pdf-modal-frame');
+      const imgWrap = document.getElementById('img-modal-wrap');
+      const imgView = document.getElementById('img-modal-view');
+      const modalBox = document.querySelector('.pdf-modal-box');
+      const isLandscape = /^(January|February|March)\s+2026$/i.test(title);
+      modalBox.style.maxWidth = isLandscape ? '1120px' : '760px';
+      if (/\.(png|jpe?g|webp)$/i.test(url)) {
+        frame.style.display = 'none';
+        frame.src = '';
+        imgView.src = url;
+        imgWrap.style.display = 'flex';
+      } else {
+        imgWrap.style.display = 'none';
+        imgView.src = '';
+        frame.style.display = 'block';
+        frame.src = url.toLowerCase().endsWith('.pdf') ? `${url}#zoom=55` : url;
+      }
       document.getElementById('pdf-modal').classList.add('open');
     }
 

@@ -28,7 +28,7 @@
       padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
     }
     .cd-section { padding: 36px 56px; max-width: 1200px; }
-    .cd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+    .cd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
     .pdf-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -47,7 +47,7 @@
     .pdf-card.menu-open { z-index: 100; }
     .pdf-thumb {
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 1 / 1.414;
       width: 100%;
       background: #f1f5f9;
       border-radius: 12px 12px 0 0;
@@ -103,13 +103,11 @@
       min-width: 0;
     }
     .pdf-card-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--navy);
-      margin: 0 0 2px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0 0 3px 0;
+      line-height: 1.35;
     }
     .pdf-card-meta {
       font-size: 11.5px;
@@ -192,7 +190,7 @@
     .pdf-modal-box {
       background: #fff;
       width: 100%;
-      max-width: 1040px;
+      max-width: 760px;
       height: 90vh;
       border-radius: 14px;
       overflow: hidden;
@@ -202,46 +200,54 @@
     }
     .pdf-modal-hdr {
       padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: #fff;
+      background: #0f172a;
     }
     .pdf-modal-title {
       font-size: 15px;
       font-weight: 700;
-      color: var(--navy);
+      color: #fff;
       margin: 0;
     }
     .pdf-modal-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .pdf-modal-btn {
       padding: 7px 14px;
-      border-radius: 8px;
+      border-radius: 99px;
       font-size: 12.5px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
       cursor: pointer;
       text-decoration: none;
+      transition: background 0.15s;
     }
     .pdf-modal-btn:hover {
-      background: var(--bg);
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .pdf-modal-btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .pdf-modal-btn-primary:hover {
+      background: #1d4ed8;
     }
     .pdf-modal-close {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      font-size: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -289,7 +295,10 @@
         <h1>Course Brochures</h1>
         <p>Click any brochure to view it inside the app, or use the menu to download and share.</p>
       </div>
-      <a href="index.html" class="cd-back-btn">← Counsellor Desk</a>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="https://codegnanedge.com/roadmap" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);">Edge Roadmap ↗</a>
+        <a href="index.html" class="cd-back-btn">← Counsellor Desk</a>
+      </div>
     </div>
 
     <div class="cd-section">
@@ -298,7 +307,7 @@
         <!-- 1. AI Powered Data Analytics -->
         <div class="pdf-card">
           <div class="pdf-thumb" onclick="openPdfModal('AI Powered Data Analytics', 'AI%20Powered%20Data%20Analytics.pdf')">
-            <iframe src="AI%20Powered%20Data%20Analytics.pdf#toolbar=0&navpanes=0&scrollbar=0" title="AI Powered Data Analytics"></iframe>
+            <img src="thumbs/AI%20Powered%20Data%20Analytics.pdf.png" alt="AI Powered Data Analytics" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
             <div class="pdf-thumb-overlay"><span class="pdf-thumb-pill">Preview Brochure</span></div>
           </div>
           <div class="pdf-card-body">
@@ -319,7 +328,7 @@
         <!-- 2. AI Powered Java Full Stack Development -->
         <div class="pdf-card">
           <div class="pdf-thumb" onclick="openPdfModal('AI Powered Java Full Stack Development', 'AI%20Powered%20Java%20Full%20Stack%20Development.pdf')">
-            <iframe src="AI%20Powered%20Java%20Full%20Stack%20Development.pdf#toolbar=0&navpanes=0&scrollbar=0" title="AI Powered Java Full Stack Development"></iframe>
+            <img src="thumbs/AI%20Powered%20Java%20Full%20Stack%20Development.pdf.png" alt="AI Powered Java Full Stack Development" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
             <div class="pdf-thumb-overlay"><span class="pdf-thumb-pill">Preview Brochure</span></div>
           </div>
           <div class="pdf-card-body">
@@ -340,7 +349,7 @@
         <!-- 3. AI Powered Python Full Stack Development -->
         <div class="pdf-card">
           <div class="pdf-thumb" onclick="openPdfModal('AI Powered Python Full Stack Development', 'AI%20Powered%20Python%20Full%20Stack%20Development.pdf')">
-            <iframe src="AI%20Powered%20Python%20Full%20Stack%20Development.pdf#toolbar=0&navpanes=0&scrollbar=0" title="AI Powered Python Full Stack Development"></iframe>
+            <img src="thumbs/AI%20Powered%20Python%20Full%20Stack%20Development.pdf.png" alt="AI Powered Python Full Stack Development" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
             <div class="pdf-thumb-overlay"><span class="pdf-thumb-pill">Preview Brochure</span></div>
           </div>
           <div class="pdf-card-body">
@@ -361,7 +370,7 @@
         <!-- 4. Data Science with GenAI and Agentic AI -->
         <div class="pdf-card">
           <div class="pdf-thumb" onclick="openPdfModal('Data Science with GenAI and Agentic AI', 'Data%20Science%20with%20GenAI%20and%20Agentic%20AI.pdf')">
-            <iframe src="Data%20Science%20with%20GenAI%20and%20Agentic%20AI.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Data Science with GenAI and Agentic AI"></iframe>
+            <img src="thumbs/Data%20Science%20with%20GenAI%20and%20Agentic%20AI.pdf.png" alt="Data Science with GenAI and Agentic AI" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
             <div class="pdf-thumb-overlay"><span class="pdf-thumb-pill">Preview Brochure</span></div>
           </div>
           <div class="pdf-card-body">
@@ -379,6 +388,27 @@
           </div>
         </div>
 
+        <!-- 5. Career Restart Data Analytics Curriculum -->
+        <div class="pdf-card">
+          <div class="pdf-thumb" onclick="openPdfModal('Career Restart — Data Analytics Curriculum', 'Codegnan_Career_Restart_Data_Analytics_Student_Curriculum.pdf')">
+            <img src="thumbs/Codegnan_Career_Restart_Data_Analytics_Student_Curriculum.pdf.png" alt="Career Restart — Data Analytics Curriculum" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
+            <div class="pdf-thumb-overlay"><span class="pdf-thumb-pill">Preview Brochure</span></div>
+          </div>
+          <div class="pdf-card-body">
+            <div class="pdf-card-info" onclick="openPdfModal('Career Restart — Data Analytics Curriculum', 'Codegnan_Career_Restart_Data_Analytics_Student_Curriculum.pdf')">
+              <h3 class="pdf-card-title" title="Career Restart — Data Analytics Curriculum">Career Restart — Data Analytics Curriculum</h3>
+              <p class="pdf-card-meta">Student Curriculum · PDF</p>
+            </div>
+            <div class="pdf-menu-wrap">
+              <button class="pdf-dots-btn" onclick="togglePdfMenu(event, this)" aria-label="More options">⋮</button>
+              <div class="pdf-dropdown">
+                <a href="Codegnan_Career_Restart_Data_Analytics_Student_Curriculum.pdf" download class="pdf-dropdown-item">⬇ Download</a>
+                <button class="pdf-dropdown-item" onclick="sharePdf('Career Restart — Data Analytics Curriculum', 'Codegnan_Career_Restart_Data_Analytics_Student_Curriculum.pdf')">🔗 Share Link</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -389,8 +419,8 @@
       <div class="pdf-modal-hdr">
         <h3 class="pdf-modal-title" id="pdf-modal-title">Brochure</h3>
         <div class="pdf-modal-actions">
-          <a id="pdf-modal-download" href="#" download class="pdf-modal-btn">⬇ Download</a>
-          <button id="pdf-modal-share" class="pdf-modal-btn" onclick="shareCurrentPdf()">🔗 Share</button>
+          <a id="pdf-modal-download" href="#" download class="pdf-modal-btn pdf-modal-btn-primary">⬇ Download</a>
+          <button id="pdf-modal-share" class="pdf-modal-btn" onclick="shareCurrentPdf()" style="display: inline-flex; align-items: center; gap: 6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Share</button>
           <button class="pdf-modal-close" onclick="closePdfModal()" aria-label="Close">✕</button>
         </div>
       </div>
@@ -410,7 +440,7 @@
       currentPdfTitle = title;
       currentPdfUrl = url;
       document.getElementById('pdf-modal-title').textContent = title;
-      document.getElementById('pdf-modal-frame').src = url;
+      document.getElementById('pdf-modal-frame').src = url.toLowerCase().endsWith('.pdf') ? `${url}#zoom=55` : url;
       document.getElementById('pdf-modal-download').href = url;
       document.getElementById('pdf-modal').classList.add('open');
     }
