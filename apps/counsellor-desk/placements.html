@@ -134,9 +134,9 @@
     </div>
 
     <div class="cd-tabs">
-      <button class="cd-tab active" onclick="filterReports('all', this)">All Reports (17)</button>
+      <button class="cd-tab active" onclick="filterReports('all', this)">All Reports (16)</button>
       <button class="cd-tab" onclick="filterReports('course', this)">Course-wise (5)</button>
-      <button class="cd-tab" onclick="filterReports('month', this)">Month-wise (12)</button>
+      <button class="cd-tab" onclick="filterReports('month', this)">Month-wise (11)</button>
     </div>
 
     <div class="cd-section">
@@ -223,8 +223,7 @@
       { title: "August 2026", file: "Placements/Codegnan AUGUST (2026) - Placement Report.pdf" },
       { title: "September 2026", file: "Placements/Codegnan SEPTEMBER (2026) - Placement Report.pdf" },
       { title: "October 2026", file: "Placements/Codegnan OCTOBER (2026) - Placement Report.pdf" },
-      { title: "November 2026", file: "Placements/Codegnan NOVEMBER (2026) - Placement Report.PDF" },
-      { title: "Master Report (Till Nov 2026)", file: "Placements/Placement Master Report 2026 till NOV.pdf" }
+      { title: "November 2026", file: "Placements/Codegnan NOVEMBER (2026) - Placement Report.PDF" }
     ];
 
     const landscapeGrid = document.getElementById('placements-grid-landscape');
@@ -233,9 +232,11 @@
       const encoded = encodeURI(r.file);
       const card = document.createElement('div');
       card.className = 'pdf-card';
+      const fileName = r.file.split('/').pop();
+      const thumbUrl = encodeURI(`thumbs/${fileName}.png`);
       card.innerHTML = `
-        <div class="pdf-thumb" style="aspect-ratio: ${r.aspect || '3 / 4'};" onclick="openPdfModal('${r.title}', '${encoded}')">
-          <iframe src="${encoded}#toolbar=0&navpanes=0&scrollbar=0&view=Fit" scrolling="no" title="${r.title}" loading="lazy"></iframe>
+        <div class="pdf-thumb" style="aspect-ratio: ${r.aspect || '1 / 1.414'};" onclick="openPdfModal('${r.title}', '${encoded}')">
+          <img src="${thumbUrl}" alt="${r.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
         </div>
         <div class="pdf-card-body">
           <div class="pdf-card-info" onclick="openPdfModal('${r.title}', '${encoded}')">
