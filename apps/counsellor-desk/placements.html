@@ -232,11 +232,7 @@
       const encoded = encodeURI(r.file);
       const card = document.createElement('div');
       card.className = 'pdf-card';
-      const fileName = r.file.split('/').pop();
-      const thumbUrl = encodeURI(`thumbs/${fileName}.png`);
-      const thumbHtml = r.useIframe
-        ? `<iframe src="${encoded}#toolbar=0&navpanes=0&scrollbar=0&view=Fit" scrolling="no" title="${r.title}" loading="lazy"></iframe>`
-        : `<img src="${thumbUrl}" alt="${r.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"/>`;
+      const thumbHtml = `<iframe src="${encoded}#toolbar=0&navpanes=0&scrollbar=0&view=Fit" scrolling="no" title="${r.title}" loading="lazy"></iframe>`;
       card.innerHTML = `
         <div class="pdf-thumb" style="aspect-ratio: ${r.aspect || '1 / 1.414'};" onclick="openPdfModal('${r.title}', '${encoded}')">
           ${thumbHtml}
