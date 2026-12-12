@@ -68,7 +68,7 @@
 
       <!-- Section 1: Overview -->
       <div class="section">
-        <div class="overview-hero" style="background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%); border: 1px solid #bfdbfe; border-left: 4px solid var(--blue); border-radius: 10px;">
+        <div class="overview-hero" style="background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%); border: 1px solid #bfdbfe; border-left: 4px solid var(--blue); border-radius: 10px; padding: 12px 18px;">
           <p style="color: var(--navy); font-size: 14.5px; font-weight: 500; line-height: 1.6; margin-bottom: 0;">
             Payout eligibility is strictly bound to program fee thresholds and payment clearances.
           </p>
@@ -84,59 +84,203 @@
         <div class="table-responsive"><table class="payout-table">
           <thead>
             <tr>
-              <th style="width: 30%;">Total Program Fee</th>
+              <th style="width: 30%;">Payment Mode / Program</th>
               <th style="width: 25%;">Referral Payout</th>
               <th style="width: 45%;">Payout Condition</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Less than ₹44,999</td>
-              <td class="payout-zero">₹0</td>
-              <td style="color: var(--slate-lt);">No referral tag to be added.</td>
-            </tr>
-            <tr>
-              <td style="font-weight: 600;">₹45,000 and Above</td>
+              <td style="font-weight: 600;">All Offline &amp; Online Programs<br/><span style="font-weight: 400; font-size: 12px; color: var(--slate);">Single Shot, Part Payment, EMI, including Upskilling</span></td>
               <td class="payout-amount">₹2,000</td>
-              <td>Payout authorized only after both/total clients' <strong>full payment</strong> is completed within the due date specified at registration.</td>
+              <td>Authorized for <strong>every full payment</strong> completed within the due date specified at registration (applies to both Online &amp; Offline programs).</td>
             </tr>
           </tbody>
         </table></div>
       </div>
 
-      <!-- Section 3: Tagging & Source Rules -->
+      <!-- Course Pricing Sheet -->
       <div class="section">
-        <h2 class="section-title">2. Tagging & Source Rules</h2>
+        <h2 class="section-title">Codegnan Course Pricing Sheet</h2>
+        <p style="color: var(--slate); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
+          Flexible pricing structures for Offline classroom programs and Online learning paths (Prices in ₹ Thousands).
+        </p>
+
+        <style>
+          .pricing-mini-table th, .pricing-mini-table td {
+            padding: 8px 6px !important;
+            font-size: 11.5px !important;
+            text-align: center;
+            white-space: nowrap;
+          }
+          .pricing-mini-table th:first-child, .pricing-mini-table td:first-child {
+            text-align: left;
+          }
+        </style>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px;">
+          <!-- Table 1: Offline Course Pricing -->
+          <div style="background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; overflow: hidden;">
+            <div style="font-size: 13.5px; font-weight: 700; color: #b45309; margin-bottom: 12px;">🏛️ Table 1: Offline Course Pricing</div>
+            <div class="table-responsive">
+              <table class="payout-table pricing-mini-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Price</th>
+                    <th>Single Shot</th>
+                    <th>Part Payment</th>
+                    <th>EMI</th>
+                    <th>Upskilling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight: 700;">PFS</td>
+                    <td>₹50k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹43k</td>
+                    <td>₹45k</td>
+                    <td>₹48k</td>
+                    <td>₹40k</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700;">JFS</td>
+                    <td>₹50k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹43k</td>
+                    <td>₹45k</td>
+                    <td>₹48k</td>
+                    <td>₹40k</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700;">DA</td>
+                    <td>₹50k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹43k</td>
+                    <td>₹45k</td>
+                    <td>₹48k</td>
+                    <td>₹40k</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700;">DS</td>
+                    <td>₹65k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹57k</td>
+                    <td>₹60k</td>
+                    <td>₹62k</td>
+                    <td>₹45k</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Table 2: Online Pricing -->
+          <div style="background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; overflow: hidden;">
+            <div style="font-size: 13.5px; font-weight: 700; color: #1e40af; margin-bottom: 12px;">💻 Table 2: Online Pricing</div>
+            <div class="table-responsive">
+              <table class="payout-table pricing-mini-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Price</th>
+                    <th>Single Shot</th>
+                    <th>Part Payment</th>
+                    <th>EMI</th>
+                    <th>Upskilling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight: 700;">PFS</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹35k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹35k</td>
+                    <td>—</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹35k</td>
+                    <td>₹30k</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700;">JFS</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹35k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹35k</td>
+                    <td>—</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹35k</td>
+                    <td>₹30k</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700;">DA</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹35k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹35k</td>
+                    <td>—</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹35k</td>
+                    <td>₹30k</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700;">DS</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹40k</td>
+                    <td style="color: #15803d; font-weight: 700;">₹40k</td>
+                    <td>—</td>
+                    <td style="color: #1e40af; font-weight: 600;">₹40k</td>
+                    <td>₹35k</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 11.5px; color: var(--slate); font-style: italic; margin: 10px 0 0 0;">
+              *Online Remarks: No part payments. EMI and single shot prices are the same.
+            </p>
+          </div>
+        </div>
+
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--blue); border-radius: 10px; padding: 12px 16px; font-size: 13.5px; color: var(--navy); margin-bottom: 10px;">
+          ℹ️ <strong>Reference Amount: <span style="color: var(--blue);">₹2k</span></strong> for every full payment. Single shot, Part payment, EMI including Upskilling (Online &amp; Offline).
+        </div>
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--slate); padding: 8px 12px; background: var(--bg); border-radius: 8px;">
+          <span><strong>Courses Key:</strong> PFS: Python Full Stack | JFS: Java Full Stack | DA: Data Analytics | DS: Data Science</span>
+          <span style="color: #15803d; font-weight: 600;">Flexible Installment Options Available</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Tagging, Source & Verification Rules -->
+      <div class="section">
+        <h2 class="section-title">2. Tagging, Source &amp; Verification Rules</h2>
         <p style="color: var(--slate); font-size: 13.5px; margin-bottom: 16px;">Strict CRM compliance checks must be followed when logging leads and referrals:</p>
         
         <div class="grid-2">
           <div class="trouble-card">
-            <div class="trouble-card-title" style="color: #c2410c;">⚠️ &lt; ₹44,999 Programs</div>
+            <div class="trouble-card-title" style="color: #15803d;">✅ Eligible Programs (Online &amp; Offline)</div>
             <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
-              Absolutely no referral tag is to be added in the CRM. Any unauthorized addition binds the case exclusively to the Organisation’s final decision, resulting in a ₹0 payout and marking an official SOP breach.
+              Every full payment—whether Single Shot, Part Payment, EMI, or Upskilling (across both Online and Offline courses)—is eligible for the <strong>₹2,000</strong> referral payout.
             </p>
           </div>
 
           <div class="trouble-card">
             <div class="trouble-card-title">🛡️ Existing Source Integrity</div>
-            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
-              If a lead already exists in the CRM database, the original source name remains preserved. Referral tags will not override or overwrite the original source history.
-            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--navy-mid); line-height: 1.55;">
+              <div style="border-left: 3px solid #1d4ed8; padding-left: 10px;">
+                <strong style="color: #1d4ed8;">If a lead already exists:</strong> Preserve the original source, add reference details, and ask the <strong>CRM team</strong> to add <strong>Reference</strong> in <strong>Touch Points</strong>.
+              </div>
+              <div style="border-left: 3px solid #15803d; padding-left: 10px;">
+                <strong style="color: #15803d;">If no lead exists:</strong> Create a new lead with <strong>Lead Source</strong> as <strong>Reference</strong> and fill in all reference details.
+              </div>
+            </div>
+          </div>
+          <div class="trouble-card">
+            <div class="trouble-card-title" style="color: var(--navy);">📌 Mandatory CRM Fields &amp; Touch Points</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: var(--navy-mid); line-height: 1.8;">
+              <li><strong>Reference Type</strong></li>
+              <li><strong>Referred By</strong></li>
+              <li><strong>Referred Student ID</strong></li>
+              <li><strong>Touch Points</strong> (must include <span style="color: #dc2626; font-weight: 700;">Reference</span>)</li>
+            </ul>
           </div>
 
           <div class="trouble-card">
-            <div class="trouble-card-title">🚶‍♂️ Walk-in Referrals</div>
+            <div class="trouble-card-title" style="color: var(--blue);">🎓 Existing Student Referrals</div>
             <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
-              For walk-in prospects who were referred, a physical/digital Walk-in Form must be completely filled out by all parties involved. The CRM tag must be designated strictly as <code class="mono" style="font-size:11.5px; background:var(--blue-lt); color:var(--blue); padding:1px 4px; border-radius:3px;">Walk-in</code>. Referral payout eligibility remains bound to the ≥ ₹45,000 baseline fee threshold and core clearance conditions.
+              For an <strong>Existing Student</strong> reference, the referring student must have <strong>joined before</strong> the referred student. Payout is applicable only after <strong>both</strong> the referred and referring students have cleared their full fees.
             </p>
           </div>
+        </div>
 
-          <div class="trouble-card">
-            <div class="trouble-card-title">💻 Online Payment Adjustments</div>
-            <p style="font-size: 13px; color: var(--navy-mid); line-height: 1.6;">
-              For cases classified with No Walk-in (with Referral Applicable or Not Applicable status), the CRM tag must register as <code class="mono" style="font-size:11.5px; background:var(--border); color:var(--navy); padding:1px 4px; border-radius:3px;">Walk-in Not Visited</code>. Payout applicability directly depends on the finalized net closure amount.
-            </p>
-          </div>
+        <div style="margin-top: 14px; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--navy);">
+          ⚠️ <strong style="color: #dc2626;">Finance Team Policy:</strong> If any required reference details are missing or not entered, the referral payout will not be provided by the Finance team.
         </div>
       </div>
 
@@ -146,7 +290,6 @@
         <div class="callout-box" style="border-left-color: var(--amber);">
           <strong>📋 Payout Clearance Checkpoints:</strong>
           <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8; font-size: 13.5px;">
-            <li><strong>Total Client Capital Clearance:</strong> Both the original referrer and all referred admissions must be 100% fully paid up. EMIs, partial accounts, or token payment setups do not qualify under any circumstances.</li>
             <li><strong>Time-Bound Milestone Adherence:</strong> Final fee payments must be completed within the explicit due date committed at the time of registration. Any delay or default permanently cancels the payout.</li>
             <li><strong>Group Dynamics:</strong> Group walk-ins will not be classified as a referral case; separate strategic benefits are subjected strictly during counseling time.</li>
             <li><strong>Invoice Timing Rule:</strong> Same-day invoices generated for both a primary walk-in and their subsequent referral walk-in will not be considered eligible for the referral program.</li>
@@ -161,34 +304,45 @@
 
         <div class="timeline" style="border-left-color: var(--blue-mid);">
           <!-- Step 1 -->
-          <div class="timeline-step">
-            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">1</div>
-            <div class="timeline-content">
-              <div class="timeline-title">CRM Tagging</div>
+          <div class="timeline-step" style="margin-bottom: 12px;">
+            <div class="timeline-marker" style="border-color: #2563eb; color: #2563eb;">1</div>
+            <div class="timeline-content" style="border-left: 3px solid #2563eb; padding: 12px 16px;">
+              <div class="timeline-title" style="color: #1d4ed8;">CRM Tagging &amp; Attribution</div>
               <div class="timeline-body">
-                Log the exact, compliant CRM tag at the immediate time of registration as defined in Section 2.
+                Counsellor logs the lead in CRM with <strong style="color: var(--navy);">Reference Type</strong>, <strong style="color: var(--navy);">Referred By</strong>, <strong style="color: var(--navy);">Referred Student ID</strong>, and <strong style="color: #dc2626;">Touch Points (Reference)</strong>.
               </div>
             </div>
           </div>
 
           <!-- Step 2 -->
-          <div class="timeline-step">
-            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">2</div>
-            <div class="timeline-content">
-              <div class="timeline-title">Finance Verification</div>
+          <div class="timeline-step" style="margin-bottom: 12px;">
+            <div class="timeline-marker" style="border-color: #d97706; color: #d97706;">2</div>
+            <div class="timeline-content" style="border-left: 3px solid #d97706; padding: 12px 16px;">
+              <div class="timeline-title" style="color: #b45309;">Full Fee Clearance</div>
               <div class="timeline-body">
-                Finance departments audit and verify 100% absolute payment completion along with timeline/due date compliance.
+                Before submitting the referral form, <strong style="color: #b45309;">both</strong> the referred and referring (referee) students must clear <strong style="color: var(--navy);">100% of their fees</strong>.
               </div>
             </div>
           </div>
 
           <!-- Step 3 -->
-          <div class="timeline-step">
-            <div class="timeline-marker" style="border-color: var(--blue-mid); color: var(--blue-mid);">3</div>
-            <div class="timeline-content">
-              <div class="timeline-title">Disbursal Cycle</div>
+          <div class="timeline-step" style="margin-bottom: 12px;">
+            <div class="timeline-marker" style="border-color: #16a34a; color: #16a34a;">3</div>
+            <div class="timeline-content" style="border-left: 3px solid #16a34a; padding: 12px 16px;">
+              <div class="timeline-title" style="color: #15803d;">Referral Form Submission</div>
               <div class="timeline-body">
-                Eligible payouts of ₹2,000 are processed and disbursed within 7 working days via authorized UPI or Bank channels.
+                Once fees are cleared, the <strong style="color: #15803d;">referred student</strong> submits the referral form with <strong style="color: var(--navy);">referred &amp; referee student details</strong>, <strong style="color: var(--navy);">batch details</strong>, <strong style="color: var(--navy);">counsellor name</strong>, and <strong style="color: var(--navy);">referred student's bank details</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-step" style="margin-bottom: 0;">
+            <div class="timeline-marker" style="border-color: #0f172a; color: #0f172a;">4</div>
+            <div class="timeline-content" style="border-left: 3px solid #0f172a; padding: 12px 16px;">
+              <div class="timeline-title" style="color: var(--navy);">Finance Verification &amp; Disbursal (7 Working Days)</div>
+              <div class="timeline-body">
+                The <strong style="color: var(--navy);">Finance team</strong> cross-checks the submitted form against <strong style="color: var(--navy);">CRM details</strong> and <strong style="color: var(--navy);">fee clearance</strong>, and releases the <strong style="color: #15803d;">₹2,000</strong> payout within <strong style="color: #1d4ed8;">7 working days</strong>.
               </div>
             </div>
           </div>
